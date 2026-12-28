@@ -25,7 +25,15 @@ jobs:
       - run: uv run ruff check
       - run: uv run ruff format --check
       - run: uv run mypy
+      - name: Start the Firestore emulator
+        run: >
+          docker run --detach --publish 127.0.0.1:8080:8080
+          gcr.io/google.com/cloudsdktool/google-cloud-cli:596.0.2-emulators
+          gcloud emulators firestore start --host-port=0.0.0.0:8080
+      - run: curl --silent --show-error --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080
       - run: uv run pytest
+        env:
+          FIRESTORE_EMULATOR_HOST: 127.0.0.1:8080
 
   docker:
     runs-on: ubuntu-latest

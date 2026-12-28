@@ -1,8 +1,8 @@
 # Agent guide
 
 Public, read-only API with Mewgenics game data taken from https://mewgenics.wiki.gg/.
-Today the repository contains the data pipeline and the catalog API. Accounts, API keys, the website
-and the deployment do not exist yet. Check the code before describing a feature as available.
+Today the repository contains the data pipeline, the catalog API and the accounts with API keys. The
+website and the deployment do not exist yet. Check the code before describing a feature as available.
 
 ## Commands
 
@@ -17,9 +17,12 @@ and the deployment do not exist yet. Check the code before describing a feature 
 | Validate and build the database | `uv run mewgenics-ingest build` |
 | Run the API | `uv run uvicorn --factory mewgenics_api.app:create_app --reload` |
 | Run the container | `docker compose up --build` |
+| Run it with accounts | `docker compose -f compose.yaml -f compose.accounts.yaml up --build` |
 
 Before handing over a change, tests, `ruff check`, `ruff format --check` and `mypy` must pass. If
-you touched `ingest/` or `catalog/`, run `build` too.
+you touched `ingest/` or `catalog/`, run `build` too. If you touched `accounts/`, start the Firestore
+emulator (see `ci.yml`) and run the tests with `FIRESTORE_EMULATOR_HOST` set; without it they skip
+Firestore.
 
 ## Layout
 
@@ -29,6 +32,13 @@ you touched `ingest/` or `catalog/`, run `build` too.
 - `src/mewgenics_api/catalog/filters.py`: query parameters of each list endpoint.
 - `src/mewgenics_api/catalog/store.py`: read-only queries on the database.
 - `src/mewgenics_api/catalog/router.py`: the `/v1` endpoints.
+- `src/mewgenics_api/accounts/settings.py`: environment variables; accounts are off by default.
+- `src/mewgenics_api/accounts/router.py`: the `/auth` endpoints and the key check of `/v1`.
+- `src/mewgenics_api/accounts/service.py`: keys and limits of the running application.
+- `src/mewgenics_api/accounts/oauth.py`: sign-in with GitHub and Discord.
+- `src/mewgenics_api/accounts/tokens.py`: signed cookies and API keys.
+- `src/mewgenics_api/accounts/limits.py`: limits per minute and per day.
+- `src/mewgenics_api/accounts/store.py` and `firestore.py`: storage contract and its Firestore version.
 - `src/mewgenics_api/ingest/wiki.py`: downloads the wiki tables into `data/raw/`.
 - `src/mewgenics_api/ingest/markup.py`: wiki HTML and wikitext to plain text.
 - `src/mewgenics_api/ingest/values.py`: numbers, stat modifiers, slugs and ids.
@@ -58,6 +68,17 @@ you touched `ingest/` or `catalog/`, run `build` too.
   the models or the tables change shape.
 - Handlers are plain `def`: SQLite calls block, so they must run outside the event loop.
 - Reject unknown parameters and values with the common error shape; never ignore them.
+
+## Account rules
+
+- Without `MEWGENICS_ACCOUNTS=true` the API must work with no accounts, keys or Firestore.
+- Store only the provider id, the name and key hashes. Never store or log emails, access tokens or
+  whole keys.
+- Requests that change something need the session cookie and the `Origin` of the website.
+- The cookie must be called `__session`: Firebase Hosting drops any other.
+- Limits live in memory, so the service runs as one instance. Every new Firestore read or write per
+  request counts against its free quota.
+- `tests/memory_store.py` and `accounts/firestore.py` must pass the same tests.
 
 ## Working rules
 

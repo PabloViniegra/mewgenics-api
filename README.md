@@ -10,8 +10,8 @@
 Read-only HTTP API with structured game data for Mewgenics, taken from the
 [Mewgenics Wiki](https://mewgenics.wiki.gg/).
 
-**Status:** you can run the API yourself, without accounts or keys. There is no official public
-instance yet; see the [roadmap](#roadmap).
+**Status:** you can run the API yourself, without accounts or keys. The code of the accounts is ready,
+but there is no official public instance yet; see the [roadmap](#roadmap).
 
 ## Run it
 
@@ -88,6 +88,36 @@ uv run uvicorn --factory mewgenics_api.app:create_app
 `MEWGENICS_DATABASE` changes the path of the database, `data/mewgenics.sqlite` by default. Restart
 the API after building the database again.
 
+## Accounts and API keys
+
+They are off by default, and a copy for yourself does not need them. When they are on, every `/v1`
+request needs a key in the `X-API-Key` header:
+
+- Users sign in with GitHub or Discord at `/auth/github/login` or `/auth/discord/login`.
+- Each account can have 3 keys. A key is shown once; only its hash is stored.
+- Each key allows 60 requests per minute and 5,000 per UTC day. Responses say what is left in the
+  `X-RateLimit-*` headers, and a 429 says when to retry in `Retry-After`. Replacing a key does not
+  reset its limits.
+- The account stores the id and name from the provider, never the email. Users can delete it, which
+  revokes its keys. The daily request counters keep only that id; Firestore deletes them, usually
+  within a day after they expire at midnight UTC.
+
+To try it, register an OAuth application in [GitHub](https://github.com/settings/applications/new)
+and in [Discord](https://discord.com/developers/applications), copy `.env.example` to `.env`, fill it
+in and run:
+
+```sh
+docker compose -f compose.yaml -f compose.accounts.yaml up --build
+```
+
+This uses the Firestore emulator. Until the website exists, signing in ends in a page that is not
+found, `/account`; the session does work, and `/auth/account` shows it.
+
+To use a real Firestore database, set the variables of [.env.example](.env.example),
+`MEWGENICS_ACCOUNTS=true` and `GOOGLE_CLOUD_PROJECT`, and add a
+[TTL policy](https://firebase.google.com/docs/firestore/ttl) on the `expires_at` field of the `usage`
+collection. Run a single instance: the limits are counted in its memory.
+
 ## Game data
 
 `mewgenics-ingest build` creates `data/mewgenics.sqlite` from the snapshot included in the
@@ -126,13 +156,16 @@ uv run ruff format --check
 uv run mypy
 ```
 
+The tests of the Firestore storage are skipped unless `FIRESTORE_EMULATOR_HOST` points to an
+emulator; CI always runs them.
+
 [AGENTS.md](AGENTS.md) describes the code layout and the rules for data changes.
 
 ## Roadmap
 
 1. Data pipeline (done)
 2. Read-only HTTP API with filters and pagination, and a Docker image to host it yourself (done)
-3. Accounts and API keys for the official instance
+3. Accounts and API keys for the official instance (done)
 4. Website with interactive documentation
 5. Weekly data refresh and deployment
 

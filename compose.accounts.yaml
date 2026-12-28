@@ -1,0 +1,13 @@
+# Accounts and API keys on your machine. The emulator forgets everything when it stops.
+services:
+  api:
+    env_file: .env
+    environment:
+      MEWGENICS_ACCOUNTS: "true"
+      GOOGLE_CLOUD_PROJECT: local
+      FIRESTORE_EMULATOR_HOST: firestore:8080
+    depends_on: [firestore]
+
+  firestore:
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli:596.0.2-emulators
+    command: gcloud emulators firestore start --host-port=0.0.0.0:8080

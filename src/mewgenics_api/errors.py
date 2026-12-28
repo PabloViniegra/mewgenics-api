@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException
 
+from mewgenics_api.accounts.store import StoreUnavailable
 from mewgenics_api.catalog.store import UnknownValue
 
 
@@ -53,6 +54,10 @@ def _unknown_value(_: Request, error: UnknownValue) -> JSONResponse:
     return _respond(422, "Invalid request parameters", [detail])
 
 
+def _store_unavailable(_: Request, __: StoreUnavailable) -> JSONResponse:
+    return _respond(503, "Accounts are temporarily unavailable", [], {"Retry-After": "30"})
+
+
 def _unexpected(_: Request, __: Exception) -> JSONResponse:
     # This response is sent from outside the CORS middleware.
     return _respond(500, "Internal server error", [], {"Access-Control-Allow-Origin": "*"})
@@ -62,4 +67,5 @@ def add_error_handlers(app: FastAPI) -> None:
     app.exception_handler(HTTPException)(_http_error)
     app.exception_handler(RequestValidationError)(_invalid_request)
     app.exception_handler(UnknownValue)(_unknown_value)
+    app.exception_handler(StoreUnavailable)(_store_unavailable)
     app.exception_handler(Exception)(_unexpected)
