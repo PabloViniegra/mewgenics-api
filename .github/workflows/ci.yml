@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # On main this run also deploys, and a deployment must not stop halfway.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   checks:
@@ -69,3 +70,13 @@ jobs:
           persist-credentials: false
       - run: docker compose up --build --detach --wait
       - run: curl --fail --silent --show-error "http://localhost:8000/v1/abilities?class=mage&limit=1"
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: [checks, web, docker]
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ github.sha }}

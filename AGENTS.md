@@ -55,6 +55,10 @@ Firestore.
 - `web/src/data/catalog.ts`: counts and example responses taken from the database.
 - `web/src/data/resources.ts`: filters, pockets and texts of each resource page.
 - `web/src/scripts/`: what runs in the browser: the request panel and the account page.
+- `firebase.json`: what the website serves and what it passes to the API.
+- `.github/workflows/`: `ci.yml` checks and calls `deploy.yml`; `refresh.yml` updates the data weekly.
+- `docs/deployment.md`: how the official instance is set up on Google Cloud.
+- `tests/data/snapshot.zip`: fixed copy of the wiki data, so a refresh cannot break the tests.
 
 ## Data rules
 

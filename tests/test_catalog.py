@@ -1,6 +1,7 @@
-"""Checks against the wiki snapshot kept in the repository."""
+"""Checks against a fixed copy of the wiki snapshot."""
 
 import json
+import shutil
 import sqlite3
 from collections.abc import Iterator
 from contextlib import closing
@@ -14,12 +15,10 @@ from mewgenics_api.ingest.normalize import Catalog, normalize
 from mewgenics_api.ingest.validate import ValidationFailed, validate
 from mewgenics_api.ingest.wiki import TABLES
 
-RAW = Path(__file__).parent.parent / "data" / "raw"
-
 
 @pytest.fixture(scope="module")
-def catalog() -> Catalog:
-    return normalize({table: json.loads((RAW / f"{table}.json").read_text()) for table in TABLES})
+def catalog(raw: Path) -> Catalog:
+    return normalize({table: json.loads((raw / f"{table}.json").read_text()) for table in TABLES})
 
 
 @pytest.fixture
@@ -60,8 +59,8 @@ def test_set_and_items_link_to_each_other(catalog: Catalog) -> None:
 
 
 @pytest.mark.parametrize("table", ["Items", "Entities", "Mutations", "Disorders"])
-def test_unnamed_rows_are_left_out(catalog: Catalog, table: str) -> None:
-    tables = {name: json.loads((RAW / f"{name}.json").read_text()) for name in TABLES}
+def test_unnamed_rows_are_left_out(catalog: Catalog, raw: Path, table: str) -> None:
+    tables = {name: json.loads((raw / f"{name}.json").read_text()) for name in TABLES}
     field = "Name" if "Name" in TABLES[table] else "Title"
     unnamed = tables[table][0] | {field: ""}
     assert normalize({**tables, table: [*tables[table], unnamed]}) == catalog
@@ -110,19 +109,19 @@ def test_filter_by_class_and_mana(connection: sqlite3.Connection) -> None:
         assert ability.mana_cost is not None and (ability.mana_cost.min or 0) <= 3
 
 
-def test_build_is_repeatable(database: Path, tmp_path: Path) -> None:
-    build(RAW, tmp_path / "again.sqlite")
+def test_build_is_repeatable(raw: Path, database: Path, tmp_path: Path) -> None:
+    build(raw, tmp_path / "again.sqlite")
     assert (tmp_path / "again.sqlite").read_bytes() == database.read_bytes()
 
 
-def test_failed_build_keeps_the_previous_database(database: Path, tmp_path: Path) -> None:
-    raw = tmp_path / "raw"
-    raw.mkdir()
-    for file in RAW.iterdir():
-        (raw / file.name).write_bytes(file.read_bytes())
-    (raw / "Items.json").write_text("[]")
+def test_failed_build_keeps_the_previous_database(
+    raw: Path, database: Path, tmp_path: Path
+) -> None:
+    broken = tmp_path / "raw"
+    shutil.copytree(raw, broken)
+    (broken / "Items.json").write_text("[]")
     copy = tmp_path / "live.sqlite"
     copy.write_bytes(database.read_bytes())
     with pytest.raises(ValidationFailed):
-        build(raw, copy)
+        build(broken, copy)
     assert record_counts(copy) == record_counts(database)

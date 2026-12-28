@@ -1,0 +1,22 @@
+{
+  "hosting": {
+    "public": "web/dist",
+    "trailingSlash": false,
+    "headers": [
+      {
+        "source": "/_astro/**",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/@(v1|auth){,/**}",
+        "run": { "serviceId": "mewgenics-api", "region": "europe-west1" }
+      },
+      {
+        "source": "/@(docs|openapi.json)",
+        "run": { "serviceId": "mewgenics-api", "region": "europe-west1" }
+      }
+    ]
+  }
+}

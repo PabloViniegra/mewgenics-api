@@ -6,5 +6,7 @@ The files in `raw/` are structured tables downloaded from the
 licence of the code. Anything built from them, including `mewgenics.sqlite`, carries the same
 CC BY-SA 4.0 licence; the build cleans, filters and restructures the original data.
 
+The fixed copy that the tests use, `tests/data/snapshot.zip`, is under the same licence.
+
 Do not edit these files by hand: `uv run mewgenics-ingest download` replaces them. Corrections
 belong in the wiki.

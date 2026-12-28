@@ -178,6 +178,8 @@ The tests of the Firestore storage are skipped unless `FIRESTORE_EMULATOR_HOST` 
 emulator; CI always runs them.
 
 [AGENTS.md](AGENTS.md) describes the code layout and the rules for data changes.
+[docs/deployment.md](docs/deployment.md) explains how to run an instance with accounts and a website on
+Google Cloud.
 
 ## Roadmap
 
