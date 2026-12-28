@@ -1,0 +1,1026 @@
+[
+ {
+  "Description": "+10% Dodge chance. When you take damage, run away from the source.",
+  "ID": "Anxiety",
+  "Name": "Anxiety",
+  "Page": "Anxiety",
+  "Pools": "General,Hygiene,Mental,Crazy",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "+10% miss chance.<br>You can't equip face armor. Gain an eyeball trinket.",
+  "ID": "PuncturedEye",
+  "Name": "Punctured Eye",
+  "Page": "Punctured Eye",
+  "Pools": "General,Physical",
+  "StatusEffects": "Miss Chance=10%"
+ },
+ {
+  "Description": "+12 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span> , -2 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Strength.svg|26px|link=Strength|Strength|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Strength</span><span style=\"position: relative; z-index: 0;\"></span></span>, -2 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Dexterity.svg|26px|link=Dexterity|Dexterity|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Dexterity</span><span style=\"position: relative; z-index: 0;\"></span></span>, -2 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span>, -2 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Speed.svg|26px|link=Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span>, -2 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Charisma</span><span style=\"position: relative; z-index: 0;\"></span></span>, -2 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Luck.svg|26px|link=Luck|Luck|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Luck</span><span style=\"position: relative; z-index: 0;\"></span></span>",
+  "ID": "SavantSyndrome",
+  "Name": "Savant Syndrome",
+  "Page": "Savant Syndrome",
+  "Pools": "Birth defect",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "+2 Brace. Slide like a rock whenever you get hit.",
+  "ID": "Fossilized",
+  "Name": "Fossilized",
+  "Page": "Fossilized",
+  "Pools": "General,Physical",
+  "StatusEffects": "Brace"
+ },
+ {
+  "Description": "+2 Bruise, +2 Bleed Thorns, and +2 Thorns.<br>When you're downed, you get injured an extra time.",
+  "ID": "GlassBones",
+  "Name": "Osteogenesis Imperfecta",
+  "Page": "Osteogenesis Imperfecta",
+  "Pools": "Birth defect,General,Physical",
+  "StatusEffects": "Bruise,Bleed Thorns,Thorns"
+ },
+ {
+  "Description": "+33% miss chance.<br>100% critical hit chance.",
+  "ID": "GamblingAddict",
+  "Name": "Gambling Addiction",
+  "Page": "Gambling Addiction",
+  "Pools": "General,Mental",
+  "StatusEffects": "Miss Chance,Crit Chance Up"
+ },
+ {
+  "Description": "+4 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span>",
+  "ID": "Chungus",
+  "Name": "Chungus",
+  "Page": "Chungus",
+  "Pools": "",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "+5 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Dexterity.svg|26px|link=Dexterity|Dexterity|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Dexterity</span><span style=\"position: relative; z-index: 0;\"></span></span>, -5 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Speed.svg|26px|link=Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span>",
+  "ID": "SpinaBifida",
+  "Name": "Spina Bifida",
+  "Page": "Spina Bifida",
+  "Pools": "Birth defect",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "+5 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span> +5 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Charisma</span><span style=\"position: relative; z-index: 0;\"></span></span><br>You have Madness on your first turn.",
+  "ID": "Sociopathy",
+  "Name": "Sociopathy",
+  "Page": "Sociopathy",
+  "Pools": "General,Mental",
+  "StatusEffects": "Madness"
+ },
+ {
+  "Description": "+50% dodge chance. Doomed 3.",
+  "ID": "BorrowedTime",
+  "Name": "Borrowed Time",
+  "Page": "Borrowed Time",
+  "Pools": "General,Magic,Crippling forbidden",
+  "StatusEffects": "Doomed"
+ },
+ {
+  "Description": "+8 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span><br>Whenever you lose HP, you permanently lose 1 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span>.",
+  "ID": "FattyLiver",
+  "Name": "Fatty Liver",
+  "Page": "Fatty Liver",
+  "Pools": "General,Physical",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "-1 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Charisma</span><span style=\"position: relative; z-index: 0;\"></span></span><br>+1 Brace.<br>You spawn a puddle of creep whenever you get hit. You can't equip face armor.",
+  "ID": "Boils",
+  "Name": "Boils/beta",
+  "Page": "Boils/beta",
+  "Pools": "Disease,General,Hygiene",
+  "StatusEffects": "Brace"
+ },
+ {
+  "Description": "-1 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span>, -1 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span><br>Start each battle with a Rat Familiar. Your basic attack charms Rat enemies.",
+  "ID": "Toxoplasmosis",
+  "Name": "Toxoplasmosis",
+  "Page": "Toxoplasmosis",
+  "Pools": "Disease,General,Hygiene",
+  "StatusEffects": "Charmed"
+ },
+ {
+  "Description": "-1 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Dexterity.svg|26px|link=Dexterity|Dexterity|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Dexterity</span><span style=\"position: relative; z-index: 0;\"></span></span>, -1 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span><br>You can't equip neck armor. Double the effects of your head armor.",
+  "ID": "WrenchedNeck",
+  "Name": "Wrenched Neck",
+  "Page": "Wrenched Neck",
+  "Pools": "General,Physical",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "-10 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span>, -5 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Charisma</span><span style=\"position: relative; z-index: 0;\"></span></span><br>Gain twice as many stats when you level up. +1 Reroll when leveling up.",
+  "ID": "BrainDead",
+  "Name": "Brain Dead",
+  "Page": "Brain Dead",
+  "Pools": "",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "-2 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Charisma</span><span style=\"position: relative; z-index: 0;\"></span></span><br>+1 Brace.<br>You spawn a puddle of creep whenever you get hit. You can't equip face armor.",
+  "ID": "Boils",
+  "Name": "Boils",
+  "Page": "Boils",
+  "Pools": "Disease,General,Hygiene",
+  "StatusEffects": "Brace"
+ },
+ {
+  "Description": "-2 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span><br>Bleed 1.<br>You can't equip trinkets or consumables. <br>Bonus ability: Bloodzerk.",
+  "ID": "DeepCut",
+  "Name": "Deep Cut",
+  "Page": "Deep Cut",
+  "Pools": "General,Physical",
+  "StatusEffects": "Bleed"
+ },
+ {
+  "Description": "-2 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Constitution.svg|26px|link=Stats#Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span><br>You can unequip cursed items.",
+  "ID": "BlessingOfGlorg",
+  "Name": "Blessing of Glorg",
+  "Page": "Blessing of Glorg",
+  "Pools": "",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "-2 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Speed.svg|26px|link=Stats#Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span><br>Gain +6 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Strength.svg|26px|link=Stats#Strength|Strength|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Strength</span><span style=\"position: relative; z-index: 0;\"></span></span> while you have 5 or fewer HP.",
+  "ID": "ASRFight",
+  "Name": "Acute Stress Reaction: Fight",
+  "Page": "Acute Stress Reaction: Fight",
+  "Pools": "General,Mental,Crazy",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "-2 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Speed.svg|26px|link=Stats#Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span><br>You can't equip trinkets or consumables. +2 Thorns.",
+  "ID": "BrokenLimb",
+  "Name": "Broken Limb",
+  "Page": "Broken Limb",
+  "Pools": "General,Physical",
+  "StatusEffects": "Thorns"
+ },
+ {
+  "Description": "-2 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Strength.svg|26px|link=Stats#Strength|Strength|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Strength</span><span style=\"position: relative; z-index: 0;\"></span></span><br>Gain +6 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Speed.svg|26px|link=Stats#Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span> while you have 5 or fewer HP.",
+  "ID": "ASRFlight",
+  "Name": "Acute Stress Reaction: Flight",
+  "Page": "Acute Stress Reaction: Flight",
+  "Pools": "General,Mental,Crazy",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "-3 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Dexterity.svg|26px|link=Dexterity|Dexterity|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Dexterity</span><span style=\"position: relative; z-index: 0;\"></span></span><br>25% chance to block attacks and get knocked back 10 tiles instead.",
+  "ID": "WobblyCat",
+  "Name": "Wobbly Cat Syndrome",
+  "Page": "Wobbly Cat Syndrome",
+  "Pools": "Birth defect,General,Physical",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "10% chance to cancel actions. <br> Deja Vu will go away when this cat returns to the house.",
+  "ID": "DejaVu",
+  "Name": "Deja Vu",
+  "Page": "Deja Vu",
+  "Pools": "",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "10% chance to skip your turn to scratch yourself. Your basic attack has a 50% chance to inflict Poison 1. 5% chance of recovering at the end of each round. Contagious.",
+  "ID": "Pox",
+  "Name": "Pox",
+  "Page": "Pox",
+  "Pools": "Disease,General,Hygiene",
+  "StatusEffects": "Poison=1"
+ },
+ {
+  "Description": "33% chance to enter Wolf Form at the start of your turn.",
+  "ID": "Lycanthropy",
+  "Name": "Lycanthropy",
+  "Page": "Lycanthropy",
+  "Pools": "Disease,General,Mental,Physical",
+  "StatusEffects": "Intelligence Down=2,Luck Down=2,Strength Up=2,Speed Up=2"
+ },
+ {
+  "Description": "50% chance to make a burning poop directly behind you when you end your turn.",
+  "ID": "Dysentery",
+  "Name": "Dysentery",
+  "Page": "Dysentery",
+  "Pools": "Disease,General,Hygiene,Physical,Stomach",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "50% chance to start each battle dead, or alive with max hp and All Stats Up 2 and an extra turn at the start of the battle.",
+  "ID": "SchrodingerDisorder",
+  "Name": "Schrödinger's Syndrome",
+  "Page": "Schrödinger's Syndrome",
+  "Pools": "General,Physical",
+  "StatusEffects": "All Stats Up=2"
+ },
+ {
+  "Description": "<span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\">+4<span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Shield_Icon.svg|link=|16x22px|middle|alt=|class=|]]</span></span><br>Bruise 1. You cannot be Burned.",
+  "ID": "Charred",
+  "Name": "Charred",
+  "Page": "Charred",
+  "Pools": "General,Physical",
+  "StatusEffects": "Shield,Bruise"
+ },
+ {
+  "Description": "<span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\">+8<span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Shield_Icon.svg|link=|16x22px|middle|alt=|class=|]]</span></span>, -2 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span>",
+  "ID": "ScalyScabs",
+  "Name": "Scaly Scabs",
+  "Page": "Scaly Scabs",
+  "Pools": "General,Physical",
+  "StatusEffects": "Shield=8"
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+1&nbsp;[[File:Stat Strength.svg|26px|link=Strength|Strength|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Strength</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+1&nbsp;[[File:Stat Dexterity.svg|26px|link=Dexterity|Dexterity|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Dexterity</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+1&nbsp;[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+1&nbsp;[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+1&nbsp;[[File:Stat Speed.svg|26px|link=Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+1&nbsp;[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Charisma</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+1&nbsp;[[File:Stat Luck.svg|26px|link=Luck|Luck|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Luck</span><span style=\"position: relative; z-index: 0;\"></span></span><br>Gain Madness for the rest of the battle after this unit ends their first turn.",
+  "ID": "Psychosis",
+  "Name": "Psychosis",
+  "Page": "Psychosis",
+  "Pools": "Crippling forbidden,General,Mental",
+  "StatusEffects": "Madness (Permanent)"
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+10&nbsp;[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Charisma</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-5&nbsp;[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span><br>Your attacks may Charm.",
+  "ID": "WilliamsSyndrome",
+  "Name": "Williams Syndrome",
+  "Page": "Williams Syndrome",
+  "Pools": "Birth defect",
+  "StatusEffects": "Charmed=1"
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+10&nbsp;[[File:Stat Strength.svg|26px|link=Strength|Strength|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Strength</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+5&nbsp;[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-10&nbsp;[[File:Stat Speed.svg|26px|link=Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span><br>You are permanently immobile.",
+  "ID": "Gargantuan",
+  "Name": "Gargantuan",
+  "Page": "Gargantuan",
+  "Pools": "",
+  "StatusEffects": "Immobile"
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+12&nbsp;[[File:Stat Luck.svg|26px|link=Luck|Luck|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Luck</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-2&nbsp;[[File:Stat Strength.svg|26px|link=Strength|Strength|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Strength</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-2&nbsp;[[File:Stat Dexterity.svg|26px|link=Dexterity|Dexterity|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Dexterity</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-2&nbsp;[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-2&nbsp;[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-2&nbsp;[[File:Stat Speed.svg|26px|link=Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-2&nbsp;[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Charisma</span><span style=\"position: relative; z-index: 0;\"></span></span>",
+  "ID": "PrimordialDwarf",
+  "Name": "Primordial Dwarf",
+  "Page": "Primordial Dwarf",
+  "Pools": "Birth defect",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+2&nbsp;[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Charisma</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-3&nbsp;[[File:Stat Strength.svg|26px|link=Strength|Strength|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Strength</span><span style=\"position: relative; z-index: 0;\"></span></span><br>You can't equip weapons.",
+  "ID": "Declawed",
+  "Name": "Declawed",
+  "Page": "Declawed",
+  "Pools": "General,Physical",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+2&nbsp;[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Charisma</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-3&nbsp;[[File:Stat Strength.svg|26px|link=Strength|Strength|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Strength</span><span style=\"position: relative; z-index: 0;\"></span></span><br>You can't equip weapons.",
+  "ID": "Declawed",
+  "Name": "Declawed/beta",
+  "Page": "Declawed/beta",
+  "Pools": "General,Physical",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+2&nbsp;[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Charisma</span><span style=\"position: relative; z-index: 0;\"></span></span><br>Start each battle with full mana.<br>You can't regenerate mana.",
+  "ID": "Phony",
+  "Name": "Phony",
+  "Page": "Phony",
+  "Pools": "General,Mental",
+  "StatusEffects": "No Mana Regen"
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+2&nbsp;[[File:Stat Dexterity.svg|26px|link=Dexterity|Dexterity|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Dexterity</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+2&nbsp;[[File:Stat Speed.svg|26px|link=Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+2&nbsp;[[File:Stat Luck.svg|26px|link=Luck|Luck|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Luck</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-2&nbsp;[[File:Stat Strength.svg|26px|link=Strength|Strength|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Strength</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-2&nbsp;[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span><br>+10% Dodge Chance.",
+  "ID": "Dwarfism",
+  "Name": "Dwarfism",
+  "Page": "Dwarfism",
+  "Pools": "Birth defect",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+2&nbsp;[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-2&nbsp;[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Charisma</span><span style=\"position: relative; z-index: 0;\"></span></span><br>The abilities you were born with cost 2 less mana. Your other spells cost 1 more mana.",
+  "ID": "Autism",
+  "Name": "Autism",
+  "Page": "Autism",
+  "Pools": "Birth defect,Steven",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+2&nbsp;[[File:Stat Intelligence.svg|26px|link=Stats#Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span><br>The range of all your movement, dash, and jump abilities are capped at 1 unless they teleport.<br>Enemies won't prioritize attacking you.",
+  "ID": "Paralyzed",
+  "Name": "Paraplegic",
+  "Page": "Paraplegic",
+  "Pools": "General,Physical",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+2&nbsp;[[File:Stat Speed.svg|26px|link=Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+1&nbsp;[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span><br>You have 5 seconds to make decisions, or else this cat acts on its own.",
+  "ID": "ADHD",
+  "Name": "ADHD",
+  "Page": "ADHD",
+  "Pools": "Birth defect,General,Mental,Steven",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+2&nbsp;[[File:Stat Strength.svg|26px|link=Strength|Strength|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Strength</span><span style=\"position: relative; z-index: 0;\"></span></span>,  <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+2&nbsp;[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span><br>When you take damage, you get <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-1&nbsp;[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-1&nbsp;[[File:Stat Strength.svg|26px|link=Strength|Strength|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Strength</span><span style=\"position: relative; z-index: 0;\"></span></span>, and spawn poisoned food.",
+  "ID": "Necrosis",
+  "Name": "Necrosis",
+  "Page": "Necrosis",
+  "Pools": "Disease,Forbidden,General,Hygiene",
+  "StatusEffects": "Constitution Down,Strength Down"
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+2&nbsp;[[File:Stat Strength.svg|26px|link=Strength|Strength|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Strength</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+2&nbsp;[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-2&nbsp;[[File:Stat Dexterity.svg|26px|link=Dexterity|Dexterity|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Dexterity</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-2&nbsp;[[File:Stat Speed.svg|26px|link=Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span>,  <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-2&nbsp;[[File:Stat Luck.svg|26px|link=Luck|Luck|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Luck</span><span style=\"position: relative; z-index: 0;\"></span></span><br>Trample.",
+  "ID": "Gigantism",
+  "Name": "Gigantism",
+  "Page": "Gigantism",
+  "Pools": "",
+  "StatusEffects": "Trample=3"
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+3&nbsp;[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+7&nbsp;[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Charisma</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-8&nbsp;[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span>",
+  "ID": "DownsSyndrome",
+  "Name": "Down's Syndrome",
+  "Page": "Down's Syndrome",
+  "Pools": "Birth defect",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+3&nbsp;[[File:Stat Strength.svg|26px|link=Strength|Strength|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Strength</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+3&nbsp;[[File:Stat Dexterity.svg|26px|link=Dexterity|Dexterity|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Dexterity</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+3&nbsp;[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+3&nbsp;[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+3&nbsp;[[File:Stat Speed.svg|26px|link=Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+3&nbsp;[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Charisma</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+3&nbsp;[[File:Stat Luck.svg|26px|link=Luck|Luck|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Luck</span><span style=\"position: relative; z-index: 0;\"></span></span><br>You can no longer heal HP.",
+  "ID": "Touched",
+  "Name": "Touched",
+  "Page": "Touched",
+  "Pools": "General,Magic",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+5&nbsp;[[File:Stat Speed.svg|26px|link=Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span><br>+50% dodge chance.<br>You can't wear armor.",
+  "ID": "Nudist",
+  "Name": "Nudist",
+  "Page": "Nudist",
+  "Pools": "General,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+8&nbsp;[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Charisma</span><span style=\"position: relative; z-index: 0;\"></span></span> <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-5&nbsp;[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span>",
+  "ID": "Gigachad",
+  "Name": "GIGACHAD",
+  "Page": "GIGACHAD",
+  "Pools": "General,Physical",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">+8&nbsp;[[File:Stat Speed.svg|26px|link=Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-3&nbsp;[[File:Stat Strength.svg|26px|link=Strength|Strength|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Strength</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-3&nbsp;[[File:Stat Dexterity.svg|26px|link=Dexterity|Dexterity|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Dexterity</span><span style=\"position: relative; z-index: 0;\"></span></span>",
+  "ID": "Tachysensia",
+  "Name": "Tachysensia",
+  "Page": "Tachysensia",
+  "Pools": "Birth defect",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-1&nbsp;[[File:Stat Strength.svg|26px|link=Strength|Strength|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Strength</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-1&nbsp;[[File:Stat Dexterity.svg|26px|link=Dexterity|Dexterity|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Dexterity</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-1&nbsp;[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-1&nbsp;[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-1&nbsp;[[File:Stat Speed.svg|26px|link=Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-1&nbsp;[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Charisma</span><span style=\"position: relative; z-index: 0;\"></span></span>, <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-1&nbsp;[[File:Stat Luck.svg|26px|link=Luck|Luck|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Luck</span><span style=\"position: relative; z-index: 0;\"></span></span><br>Adjacent units get All Stats Down 2.",
+  "ID": "Depression",
+  "Name": "Depression",
+  "Page": "Depression",
+  "Pools": "Birth defect,Forbidden,General,Hygiene,Mental",
+  "StatusEffects": "All Stats Down"
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">-3&nbsp;[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span><br>You can't equip head armor. Your Collarless spells cost -2 mana.",
+  "ID": "HeadTrauma",
+  "Name": "Head Trauma",
+  "Page": "Head Trauma",
+  "Pools": "General,Physical",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "Adjacent units move away from you at the start of their turns.",
+  "ID": "Stinky",
+  "Name": "Stinky",
+  "Page": "Stinky",
+  "Pools": "General,Hygiene,Physical",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "All but your [[trinket]] slot is locked. Your trinket's effects are tripled!",
+  "ID": "SensoryOverloadTrinket",
+  "Name": "Sensory Overload (Trinket)",
+  "Page": "Sensory Overload (Trinket)",
+  "Pools": "",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "All but your face slot is locked. Your face item's effects are tripled!",
+  "ID": "SensoryOverloadFace",
+  "Name": "Sensory Overload (Face)",
+  "Page": "Sensory Overload (Face)",
+  "Pools": "",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "All but your head slot is locked. Your head item's effects are tripled!",
+  "ID": "SensoryOverloadHead",
+  "Name": "Sensory Overload (Head)",
+  "Page": "Sensory Overload (Head)",
+  "Pools": "",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "All but your neck slot is locked. Your neck item's effects are tripled!",
+  "ID": "SensoryOverloadNeck",
+  "Name": "Sensory Overload (Neck)",
+  "Page": "Sensory Overload (Neck)",
+  "Pools": "",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "All but your weapon slot is locked. Your weapon's effects are tripled!",
+  "ID": "SensoryOverloadWeapon",
+  "Name": "Sensory Overload (Weapon)",
+  "Page": "Sensory Overload (Weapon)",
+  "Pools": "",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "All damage you take is reduced to 1.<br>When you take damage, suffer a random injury.",
+  "ID": "Invincible",
+  "Name": "Immortal",
+  "Page": "Immortal",
+  "Pools": "General,Physical,Steven",
+  "StatusEffects": "Random Injury"
+ },
+ {
+  "Description": "At end of your turn, deal 1 damage to all units and heal for the damage dealt. Whenever you down an ally gain All Stats Up.",
+  "ID": "DarkOne",
+  "Name": "Dark One",
+  "Page": "Dark One",
+  "Pools": "",
+  "StatusEffects": "All Stats Up=1x?,Lifesteal"
+ },
+ {
+  "Description": "At the end of each battle gain +10% crit chance, +25% crit damage, and +5% miss chance. Permanently.<br>You can't equip face armor.",
+  "ID": "Distemper",
+  "Name": "Distemper",
+  "Page": "Distemper",
+  "Pools": "Disease,General",
+  "StatusEffects": "Crit Chance Up,Miss Chance"
+ },
+ {
+  "Description": "At the end of each battle gain a random mutation. When you're downed, your corpse is destroyed.",
+  "ID": "TamperedGenes",
+  "Name": "Tainted Genes",
+  "Page": "Tainted Genes",
+  "Pools": "",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "At the end of each battle, gain -1 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Speed.svg|26px|link=Stats#Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span> and +2 starting <span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\"><span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Shield_Icon.svg|link=|16x22px|middle|alt=|class=|]]</span></span> permanently. After 8 battles, gain Trample.",
+  "ID": "Elephantiasis",
+  "Name": "Elephantiasis",
+  "Page": "Elephantiasis",
+  "Pools": "Disease,General",
+  "StatusEffects": "Shield,Trample"
+ },
+ {
+  "Description": "At the end of each battle, lose 3 random stats permanently and gain a random mutation.",
+  "ID": "Cancer",
+  "Name": "Cancer",
+  "Page": "Cancer (Disorder)",
+  "Pools": "Disease,General,Hygiene",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "At the end of each of your turns, spawn a hallucination. It has Madness, attacks any unit except you, and fades after its turn.",
+  "ID": "Schizophrenia",
+  "Name": "Schizophrenia",
+  "Page": "Schizophrenia",
+  "Pools": "Birth defect,General,Mental,Crippling forbidden,Steven",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "At the end of your turn, fall asleep, heal 10 HP and gain 7 mana.",
+  "ID": "Narcolepsy",
+  "Name": "Narcolepsy",
+  "Page": "Narcolepsy",
+  "Pools": "Birth defect,General,Mental",
+  "StatusEffects": "Sleep"
+ },
+ {
+  "Description": "At the end of your turn, fart and Poison all adjacent units.",
+  "ID": "Gastritis",
+  "Name": "Gastritis",
+  "Page": "Gastritis",
+  "Pools": "Disease,General,Hygiene,Physical,Stomach",
+  "StatusEffects": "Poison"
+ },
+ {
+  "Description": "At the end of your turn, you have a 20% chance to poop all over the place!",
+  "ID": "CrohnsDisease",
+  "Name": "Crohn's Disease",
+  "Page": "Crohn's Disease",
+  "Pools": "General,Hygiene,Physical,Stomach",
+  "StatusEffects": "Poison"
+ },
+ {
+  "Description": "At the start of each battle, you lose all but 1 HP, but gain that much <span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\"><span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Shield_Icon.svg|link=|16x22px|middle|alt=|class=|]]</span></span>.",
+  "ID": "Scleroderma",
+  "Name": "Scleroderma",
+  "Page": "Scleroderma",
+  "Pools": "Disease,General,Physical",
+  "StatusEffects": "Shield"
+ },
+ {
+  "Description": "At the start of your turn, if there's a dead body near you, move towards it and eat it to gain All Stats Up and heal 4 HP.",
+  "ID": "Cannibal",
+  "Name": "Necrophage",
+  "Page": "Necrophage",
+  "Pools": "General,Hygiene,Mental,Crazy",
+  "StatusEffects": "All Stats Up"
+ },
+ {
+  "Description": "At the start of your turn, you have a 33% Chance to cast one of your spells at a random target for free.",
+  "ID": "Tourettes",
+  "Name": "Tourette's Syndrome",
+  "Page": "Tourette's Syndrome",
+  "Pools": "Birth defect,General,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "At the start of your turn, you have a 50% chance to spawn a Maggot Familiar and 15% chance to spawn an enemy Flea.",
+  "ID": "Infestation",
+  "Name": "Infestation",
+  "Page": "Infestation (Disorder)",
+  "Pools": "Disease,General,Hygiene,Physical",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "Bonus Ability: Groom<br>At the end of your turn, if you didn't use Groom, take 2 damage.",
+  "ID": "OCD",
+  "Name": "Obsessive Compulsive Disorder",
+  "Page": "Obsessive Compulsive Disorder",
+  "Pools": "Birth defect,General,Hygiene,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "Bruise 2. When you get hit, spawn a food pickup.",
+  "ID": "Leprosy",
+  "Name": "Leprosy",
+  "Page": "Leprosy",
+  "Pools": "Disease,General,Hygiene",
+  "StatusEffects": "Bruise"
+ },
+ {
+  "Description": "Double the effects of your consumables but you are confused on how to eat them.",
+  "ID": "EatingDisorder",
+  "Name": "Eating Disorder",
+  "Page": "Eating Disorder",
+  "Pools": "General,Hygiene,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "Fire damage you take inflicts +3 Burn.<br>Your basic attack has a 25% chance to inflict Fear.",
+  "ID": "Albinism",
+  "Name": "Albinism",
+  "Page": "Albinism",
+  "Pools": "Birth defect",
+  "StatusEffects": "Burn=3,Fear=1"
+ },
+ {
+  "Description": "Heal 5 HP when you Damage Poop. At the start of your turn, if you're near Poop, you Automatically Move toward it and eat it.",
+  "ID": "Scatological",
+  "Name": "Scatological",
+  "Page": "Scatological",
+  "Pools": "General,Hygiene,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "If you have a 2nd disorder, all other cats in your party gain it at the start of each battle.",
+  "ID": "SkillShare_Disorder",
+  "Name": "Munchausen by Proxy",
+  "Page": "Munchausen by Proxy",
+  "Pools": "General,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "On the first round, take your turn last. At the start of that turn, do a Mega Fart attack that inflicts Poison 2.",
+  "ID": "ExplosiveGas",
+  "Name": "Bad Gas",
+  "Page": "Bad Gas (Disorder)",
+  "Pools": "Disease,General,Hygiene,Stomach",
+  "StatusEffects": "Initiative Down=999,Poison=2"
+ },
+ {
+  "Description": "Start each battle asleep and with full health.",
+  "ID": "Hypersomnia",
+  "Name": "Hypersomnia",
+  "Page": "Hypersomnia",
+  "Pools": "General,Mental",
+  "StatusEffects": "Sleep"
+ },
+ {
+  "Description": "Start each battle in Mockingbird Form.<br>You have a 20% chance to recover at the end of each battle.<br>Contagious.",
+  "ID": "BirdFlu",
+  "Name": "Bird Flu",
+  "Page": "Bird Flu",
+  "Pools": "Disease,General,Hygiene",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "Start each battle with 3 bonus turns, then never take a turn.",
+  "ID": "Hypomania",
+  "Name": "Hypomania",
+  "Page": "Hypomania",
+  "Pools": "General,Mental,Crazy",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "Start each battle with All Stats Down 2.<br>Gain All Stats Up 3 whenever you eat a pill.<br>You have a 50% chance to find a pill at the end of each battle.",
+  "ID": "PillPopper",
+  "Name": "Addict",
+  "Page": "Addict",
+  "Pools": "General,Hygiene",
+  "StatusEffects": "All Stats Down,All Stats Up"
+ },
+ {
+  "Description": "Start each battle with All Stats Down, Poison 1, and Weakness 1.<br>Your basic attack inflicts Poison 1 and Weakness 1.<br>15% chance of recovering at the end of each round. Contagious.",
+  "ID": "Covid",
+  "Name": "Covid",
+  "Page": "Covid",
+  "Pools": "Disease,General,Hygiene",
+  "StatusEffects": "All Stats Down,Poison,Weakness"
+ },
+ {
+  "Description": "Start each battle with All Stats Down. 30% chance of recovering at the end of each round. Contagious.",
+  "ID": "CommonCold",
+  "Name": "The Common Cold",
+  "Page": "The Common Cold",
+  "Pools": "Disease,General,Hygiene",
+  "StatusEffects": "All Stats Down=1"
+ },
+ {
+  "Description": "Start each battle with Bleed 3. Your basic attack inflicts Bleed 2.<br>5% chance of recovering at the end of each round. Contagious.",
+  "ID": "Ebola",
+  "Name": "Ebola",
+  "Page": "Ebola",
+  "Pools": "Disease,General",
+  "StatusEffects": "Bleed"
+ },
+ {
+  "Description": "Start each battle with Slow 5 and Weakness 5.<br>Your basic attack inflicts Slow 1 and Weakness 1.<br>20% chance of recovering at the end of each round. Contagious.",
+  "ID": "Flu",
+  "Name": "The Flu",
+  "Page": "The Flu",
+  "Pools": "Disease,General,Hygiene",
+  "StatusEffects": "Slow=5,Weakness=5"
+ },
+ {
+  "Description": "Start each battle with either<br> +5 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span>, +5 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Charisma</span><span style=\"position: relative; z-index: 0;\"></span></span> and +5 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Speed.svg|26px|link=Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span><br>or<br>All Stats Down 2.",
+  "ID": "Bipolar",
+  "Name": "Bipolar Disorder",
+  "Page": "Bipolar Disorder",
+  "Pools": "Birth defect,General,Mental,Steven",
+  "StatusEffects": "Intelligence Up,Charisma Up,Speed Up,All Stats Down"
+ },
+ {
+  "Description": "Steven has control of you now.<br>Deja Vu will go away when this cat returns to the house.",
+  "ID": "DejaVu&nbsp;3",
+  "Name": "Severe Deja Vu",
+  "Page": "Severe Deja Vu",
+  "Pools": "",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "Swap 3's and 5's in the mana costs and damage values of your spells while in a battle. 6's and 9's are also swapped.",
+  "ID": "Dyslexia",
+  "Name": "Dyslexia",
+  "Page": "Dyslexia",
+  "Pools": "Birth defect,General,Mental,Steven",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "Take 1 damage when you deal damage.<br>Your heals heal for 1 extra.",
+  "ID": "Empath",
+  "Name": "Empath",
+  "Page": "Empath",
+  "Pools": "General,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "Take your turn earlier.<br>Immune to Fear and Madness.<br>Attacks against you never miss.",
+  "ID": "Brave",
+  "Name": "Brave",
+  "Page": "Brave",
+  "Pools": "General,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "Take your turn last.<br>Your heals heal for 2 less. +15% dodge chance.",
+  "ID": "Shunned",
+  "Name": "Shunned",
+  "Page": "Shunned",
+  "Pools": "General,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "When a unit ends its movement directly behind you, attack it and gain Fear.",
+  "ID": "Paranoia",
+  "Name": "Paranoia",
+  "Page": "Paranoia",
+  "Pools": "General,Mental,Steven,Crazy",
+  "StatusEffects": "Fear"
+ },
+ {
+  "Description": "When you collect a coin or scrap pickup, heal instead of gaining the pickup's normal effect.",
+  "ID": "Pica",
+  "Name": "Pica",
+  "Page": "Pica",
+  "Pools": "General,Hygiene,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "When you end your movement, knockback all adjacent units 1 tile.",
+  "ID": "Dyskinesia",
+  "Name": "Dyskinesia",
+  "Page": "Dyskinesia",
+  "Pools": "General,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "When you end your turn take 1 damage and pass a kidney stone.",
+  "ID": "KidneyStones",
+  "Name": "Kidney Stone",
+  "Page": "Kidney Stone",
+  "Pools": "General,Hygiene,Physical",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "When you end your turn, automatically use your weapon on a random unit in range, for free.",
+  "ID": "Fidgety",
+  "Name": "Fidgety",
+  "Page": "Fidgety",
+  "Pools": "General,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "When you end your turn, dash forward 2 tiles, attack with Knockback, and take 1 damage.",
+  "ID": "ViolentOutbursts",
+  "Name": "Violent Outbursts",
+  "Page": "Violent Outbursts",
+  "Pools": "General,Mental,Crazy",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "When you end your turn, if you haven't eaten food, gain All Stats Down and Confusion 1. Each time you eat food, cleanse all your debuffs and gain +1 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span>.",
+  "ID": "Diabetes",
+  "Name": "Diabetes",
+  "Page": "Diabetes",
+  "Pools": "Birth defect,General,Physical",
+  "StatusEffects": "All Stats Down,Confusion,Intelligence Up"
+ },
+ {
+  "Description": "When you fall asleep, a Sleep Paralysis Demon with Madness spawns! You can't wake up until it's killed.<br>Learn the spell Rest (if you have a free spell slot).",
+  "ID": "SleepParalysis",
+  "Name": "Sleep Paralysis",
+  "Page": "Sleep Paralysis",
+  "Pools": "General,Mental,Physical",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "When you kill any unit, gain a Bonus Turn with Madness.",
+  "ID": "BloodFrenzy",
+  "Name": "Blood Frenzy",
+  "Page": "Blood Frenzy",
+  "Pools": "General,Mental,Crazy",
+  "StatusEffects": "Madness"
+ },
+ {
+  "Description": "When you take damage from an ability, you have a 15% chance to inflict Burn 5 on yourself and adjacent units.",
+  "ID": "SpontaneousCombustion",
+  "Name": "Spontaneous Combustion",
+  "Page": "Spontaneous Combustion",
+  "Pools": "General,Physical",
+  "StatusEffects": "Burn=5"
+ },
+ {
+  "Description": "When you take damage, gain Fear and +2 Damage.",
+  "ID": "PTSD",
+  "Name": "Post-Traumatic Stress Disorder",
+  "Page": "Post-Traumatic Stress Disorder",
+  "Pools": "Forbidden,General,Hygiene,Mental,Crazy",
+  "StatusEffects": "Fear=1,Damage Up=2"
+ },
+ {
+  "Description": "When you take damage, pee yourself.",
+  "ID": "Incontinence",
+  "Name": "Incontinence",
+  "Page": "Incontinence",
+  "Pools": "General,Hygiene,Physical",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "When you take damage, poop.",
+  "ID": "IBS",
+  "Name": "Irritable Bowel Syndrome",
+  "Page": "Irritable Bowel Syndrome",
+  "Pools": "Disease,General,Hygiene,Physical,Stomach",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "When you take damage, you have a 10% chance to gain Bleed 1.<br>Gain 2 Charge for each damage you take from Bleed.",
+  "ID": "Anemia",
+  "Name": "Anemia",
+  "Page": "Anemia",
+  "Pools": "Birth defect,Forbidden,General",
+  "StatusEffects": "Bleed,Charge"
+ },
+ {
+  "Description": "Whenever you take damage, move 1 tile away from the source.",
+  "ID": "Traumatophobia",
+  "Name": "Traumatophobia",
+  "Page": "Traumatophobia",
+  "Pools": "General,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "Whenever you take damage, move toward the source.",
+  "ID": "StockholmSyndrome",
+  "Name": "Stockholm Syndrome",
+  "Page": "Stockholm Syndrome",
+  "Pools": "General,Hygiene,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "You are a kitten... forever!<br><span class=\"statuseffect-trigger  \" data-name=\"Comfort\"><span class= \"mew-icon\" style=\"display: inline-block; column-gap: 5px; align-items: center\">+1 <span style=\"user-select:none; -webkit-user-select:none; margin-inline-end:0.25rem;\"\">[[File:UI Comfort Icon.svg|18px|alt=|Comfort|link=Stats#In-House Stats|Comfort]]</span></span></span>, <span class=\"statuseffect-trigger  \" data-name=\"Stimulation\"><span class= \"mew-icon\" style=\"display: inline-block; column-gap: 5px; align-items: center\">+1 <span style=\"user-select:none; -webkit-user-select:none; margin-inline-end:0.25rem;\"\">[[File:UI Stimulation Icon.svg|18px|alt=|Stimulation|link=Stats#In-House Stats|Stimulation]]</span></span></span>, <span class=\"statuseffect-trigger  \" data-name=\"Appeal\"><span class= \"mew-icon\" style=\"display: inline-block; column-gap: 5px; align-items: center\">+1 <span style=\"user-select:none; -webkit-user-select:none; margin-inline-end:0.25rem;\"\">[[File:UI Appeal Icon.svg|18px|alt=|Appeal|link=Stats#In-House Stats|Appeal]]</span></span></span>",
+  "ID": "EternalYouth",
+  "Name": "Eternal Youth",
+  "Page": "Eternal Youth",
+  "Pools": "",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "You are immune to buffs and debuffs. When you die, you don't leave a corpse.",
+  "ID": "Soulless",
+  "Name": "Soulless",
+  "Page": "Soulless",
+  "Pools": "General,Magic",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "You can't equip weapons. Spawn a Food pickup at the start of each battle.",
+  "ID": "SeveredThumb",
+  "Name": "Severed Thumb",
+  "Page": "Severed Thumb",
+  "Pools": "General,Physical",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "You can't fall asleep.<br>You can move an extra time each turn. Exhaustion sets in on round 3.",
+  "ID": "Insomnia",
+  "Name": "Insomnia",
+  "Page": "Insomnia",
+  "Pools": "General,Mental,Crippling forbidden,Steven",
+  "StatusEffects": "Exhaustion,Bonus Move"
+ },
+ {
+  "Description": "You can't kill units. If you end your turn without using your basic attack gain 7 mana.",
+  "ID": "Pacifist",
+  "Name": "Pacifist",
+  "Page": "Pacifist",
+  "Pools": "General,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "You can't use item actions. +2 Brace.",
+  "ID": "BrainDamage",
+  "Name": "Brain Damage",
+  "Page": "Brain Damage",
+  "Pools": "General,Mental,Physical",
+  "StatusEffects": "Brace"
+ },
+ {
+  "Description": "You don't eat meat.",
+  "ID": "Vegan",
+  "Name": "Vegan",
+  "Page": "Vegan",
+  "Pools": "General,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "You explode when you are downed.",
+  "ID": "Kamikazee",
+  "Name": "Kamikaze",
+  "Page": "Kamikaze",
+  "Pools": "General,Forbidden,Physical,Crazy",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "You have a 10% chance to be AI controlled each turn.<br>When an ally cat is downed, restore all your mana.",
+  "ID": "BlackFetin",
+  "Name": "Black Fetin",
+  "Page": "Black Fetin",
+  "Pools": "",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "You have a 10% to be AI controlled each turn.<br>When you kill an enemy, gain 3 mana and heal 2 hp.",
+  "ID": "OrangeFetin",
+  "Name": "Orange Fetin",
+  "Page": "Orange Fetin",
+  "Pools": "",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "You have a 10% to be AI controlled each turn.<br>You can reroll your level up options 3 times.",
+  "ID": "PurpleFetin",
+  "Name": "Purple Fetin",
+  "Page": "Purple Fetin",
+  "Pools": "",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "You receive double damage from behind.",
+  "ID": "IntestinalProlapse",
+  "Name": "Intestinal Prolapse",
+  "Page": "Intestinal Prolapse",
+  "Pools": "General,Physical",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "You're quite suspicious…",
+  "ID": "ImposterSyndrome",
+  "Name": "Impostor Syndrome",
+  "Page": "Impostor Syndrome",
+  "Pools": "General,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "Your attacks can't miss.<br>+15% dodge chance and +15% chance to gain Fear at the start of each turn.",
+  "ID": "Premonitions",
+  "Name": "The Shining",
+  "Page": "The Shining",
+  "Pools": "General,Magic,Mental,Steven",
+  "StatusEffects": "Fear=1"
+ },
+ {
+  "Description": "Your basic attack becomes a lobbed shot with splash damage but deals 2 damage to you.",
+  "ID": "AcidReflux",
+  "Name": "Acid Reflux",
+  "Page": "Acid Reflux",
+  "Pools": "General,Hygiene,Physical,Stomach",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "Your basic attack has lifesteal.<br>If you don't deal damage to a unit on your turn, gain Madness 1.",
+  "ID": "TheHunger",
+  "Name": "The Hunger",
+  "Page": "The Hunger",
+  "Pools": "General,Magic,Forbidden",
+  "StatusEffects": "Lifesteal,Madness=1"
+ },
+ {
+  "Description": "Your basic attack inflicts Poison 3 and Weakness 1.<br>Inflict Poison 3 and Weakness 1 on units that contact you.<br>Gain -1 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Constitution</span><span style=\"position: relative; z-index: 0;\"></span></span> and -1 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Speed.svg|26px|link=Speed|Speed|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Speed</span><span style=\"position: relative; z-index: 0;\"></span></span> at the end of each battle permanently.",
+  "ID": "FelineAids",
+  "Name": "Feline Aids",
+  "Page": "Feline Aids",
+  "Pools": "Disease,General,Physical",
+  "StatusEffects": "Poison,Weakness"
+ },
+ {
+  "Description": "Your basic attack is a melee attack. You can't equip face armor.<br>After each battle, gain +2 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Strength.svg|26px|link=Strength|Strength|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Strength</span><span style=\"position: relative; z-index: 0;\"></span></span> and -1 <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span>.<br>If your <span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0rem;\">[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: absolute; color: transparent; user-select: none; z-index: -1;\">Intelligence</span><span style=\"position: relative; z-index: 0;\"></span></span> is 0 or less, you have Madness.",
+  "ID": "Rabies",
+  "Name": "Rabies",
+  "Page": "Rabies",
+  "Pools": "Disease,General,Crazy",
+  "StatusEffects": "Madness (Permanent)"
+ },
+ {
+  "Description": "Your basic attacks inflict Burn 1. Start with Burn 1.",
+  "ID": "FlamingFists",
+  "Name": "Flaming Fists",
+  "Page": "Flaming Fists",
+  "Pools": "",
+  "StatusEffects": "Burn=1"
+ },
+ {
+  "Description": "Your max HP and mana are reduced to 1.<br>Damage you take is reduced to 1.<br>Your spells cost 1 mana.",
+  "ID": "Singleton",
+  "Name": "Singleton",
+  "Page": "Singleton",
+  "Pools": "General,Mental",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "Your movement action is a dash attack.",
+  "ID": "FrozenKnee",
+  "Name": "The Zoomies",
+  "Page": "The Zoomies",
+  "Pools": "General,Physical",
+  "StatusEffects": ""
+ },
+ {
+  "Description": "Your spells cost 0 mana. The 13th spell you cast on an adventure kills you and destroys your body.",
+  "ID": "Triskaidekaphobia",
+  "Name": "Triskaidekaphobia",
+  "Page": "Triskaidekaphobia",
+  "Pools": "General,Magic,Mental,Steven",
+  "StatusEffects": ""
+ }
+]

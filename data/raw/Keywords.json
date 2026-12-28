@@ -1,0 +1,1754 @@
+[
+ {
+  "Description": "",
+  "ID": "Knockback",
+  "Name": "Knockback",
+  "Page": "Knockback",
+  "Type": "Keyword",
+  "Unused": ""
+ },
+ {
+  "Description": "",
+  "ID": "Trapper_Status",
+  "Name": "Sucker Punch",
+  "Page": "Sucker Punch (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "'''Basic attack''' of its enemies is disabled.",
+  "ID": "",
+  "Name": "OBEY",
+  "Page": "Cargo/Keywords",
+  "Type": "Enemy",
+  "Unused": ""
+ },
+ {
+  "Description": "'''Spells''' of its enemies are disabled.",
+  "ID": "",
+  "Name": "DUMB",
+  "Page": "Cargo/Keywords",
+  "Type": "Enemy",
+  "Unused": ""
+ },
+ {
+  "Description": "(stacks) shots left.<br>Certain abilities require ammo to use.",
+  "ID": "Ammo",
+  "Name": "Ammo",
+  "Page": "Ammo (Status)",
+  "Type": "Neutral",
+  "Unused": ""
+ },
+ {
+  "Description": "+1 Kinetic Spikes",
+  "ID": "",
+  "Name": "Elite Buff: Reactive",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "+10% Dodge Chance. Starts a sandstorm when it dies.",
+  "ID": "",
+  "Name": "Elite Buff: Sandy",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "+2 Brace<br><br>Bosses:<br> +1 Brace",
+  "ID": "",
+  "Name": "Elite Buff: Tough",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "+2 Damage",
+  "ID": "",
+  "Name": "Elite Buff: Damaging",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "+2 Thorns<br><br>Bosses:<br> +1 Thorns",
+  "ID": "",
+  "Name": "Elite Buff: Spiky",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "+3 <span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\"><span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Luck_Icon.svg|link=|16x22px|middle|alt=|class=mew-icon|]]</span>Luck</span>. +10% Crit Chance. +10% Dodge Chance.",
+  "ID": "",
+  "Name": "Elite Buff: Lucky",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "+3 Health Regen. +20 unfilled max health.",
+  "ID": "",
+  "Name": "Elite Buff: Healthy",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "+4 <span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\"><span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Speed_Icon.svg|link=|16x22px|middle|alt=|class=mew-icon|]]</span>Speed</span>",
+  "ID": "",
+  "Name": "Elite Buff: Speedy",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "-2 <span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\"><span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Dexterity_Icon.svg|link=|16x22px|middle|alt=|class=mew-icon|]]</span></span>, -2 <span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\"><span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Strength_Icon.svg|link=|16x22px|middle|alt=|class=mew-icon|]]</span></span>, -2 <span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\"><span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Speed_Icon.svg|link=|16x22px|middle|alt=|class=mew-icon|]]</span></span>, temporarily.",
+  "ID": "Weakness",
+  "Name": "Weakness",
+  "Page": "Weakness (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "-2 <span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\"><span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Strength_Icon.svg|link=|16x22px|middle|alt=|class=mew-icon|]]</span></span>. -2 <span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\"><span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Intelligence_Icon.svg|link=|16x22px|middle|alt=|class=mew-icon|]]</span></span>. Takes damage from Holy Element heals. Does not get injured when downed.",
+  "ID": "Zombie",
+  "Name": "Zombie",
+  "Page": "Zombie (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "30% miss chance for the next (stacks) turns.",
+  "ID": "Blind",
+  "Name": "Blind",
+  "Page": "Blind (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "50% Dodge Chance. Lose Stealth when you get hit or use your basic attack.",
+  "ID": "StealthUntilBasicAttack",
+  "Name": "Stealth (Alt)",
+  "Page": "Stealth (Alt) (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "50% Dodge Chance. Lose Stealth when you get hit.",
+  "ID": "Stealth",
+  "Name": "Stealth",
+  "Page": "Stealth (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0.25rem;\">-1&nbsp;[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: relative; z-index: 0;\">[[Charisma|Charisma]]</span></span>",
+  "ID": "",
+  "Name": "Disfigured",
+  "Page": "Cargo/Keywords",
+  "Type": "Injury",
+  "Unused": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0.25rem;\">-1&nbsp;[[File:Stat Charisma.svg|26px|link=Charisma|Charisma|alt=]]</span><span style=\"position: relative; z-index: 0;\">[[Charisma|Charisma]]</span></span>,<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0.25rem;\">-1&nbsp;[[File:Stat Luck.svg|26px|link=Luck|Luck|alt=]]</span><span style=\"position: relative; z-index: 0;\">[[Luck|Luck]]</span></span>",
+  "ID": "",
+  "Name": "Immolated",
+  "Page": "Cargo/Keywords",
+  "Type": "Injury",
+  "Unused": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0.25rem;\">-1&nbsp;[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: relative; z-index: 0;\">[[Constitution|Constitution]]</span></span>",
+  "ID": "",
+  "Name": "Broken Rib",
+  "Page": "Cargo/Keywords",
+  "Type": "Injury",
+  "Unused": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0.25rem;\">-1&nbsp;[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: relative; z-index: 0;\">[[Constitution|Constitution]]</span></span>",
+  "ID": "",
+  "Name": "Radiated",
+  "Page": "Cargo/Keywords",
+  "Type": "Injury",
+  "Unused": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0.25rem;\">-1&nbsp;[[File:Stat Constitution.svg|26px|link=Constitution|Constitution|alt=]]</span><span style=\"position: relative; z-index: 0;\">[[Constitution|Constitution]]</span></span>,<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0.25rem;\">-1&nbsp;[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: relative; z-index: 0;\">[[Intelligence|Intelligence]]</span></span>",
+  "ID": "",
+  "Name": "Poisoned",
+  "Page": "Cargo/Keywords",
+  "Type": "Injury",
+  "Unused": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0.25rem;\">-1&nbsp;[[File:Stat Dexterity.svg|26px|link=Dexterity|Dexterity|alt=]]</span><span style=\"position: relative; z-index: 0;\">[[Dexterity|Dexterity]]</span></span>",
+  "ID": "",
+  "Name": "Torn Tendon",
+  "Page": "Cargo/Keywords",
+  "Type": "Injury",
+  "Unused": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0.25rem;\">-1&nbsp;[[File:Stat Intelligence.svg|26px|link=Intelligence|Intelligence|alt=]]</span><span style=\"position: relative; z-index: 0;\">[[Intelligence|Intelligence]]</span></span>",
+  "ID": "",
+  "Name": "Concussion",
+  "Page": "Cargo/Keywords",
+  "Type": "Injury",
+  "Unused": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0.25rem;\">-1&nbsp;[[File:Stat Luck.svg|26px|link=Luck|Luck|alt=]]</span><span style=\"position: relative; z-index: 0;\">[[Luck|Luck]]</span></span>",
+  "ID": "",
+  "Name": "Jinxed",
+  "Page": "Cargo/Keywords",
+  "Type": "Injury",
+  "Unused": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0.25rem;\">-1&nbsp;[[File:Stat Speed.svg|26px|link=Speed|Speed|alt=]]</span><span style=\"position: relative; z-index: 0;\">[[Speed|Speed]]</span></span>",
+  "ID": "",
+  "Name": "Broken Leg",
+  "Page": "Cargo/Keywords",
+  "Type": "Injury",
+  "Unused": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0.25rem;\">-1&nbsp;[[File:Stat Strength.svg|26px|link=Strength|Strength|alt=]]</span><span style=\"position: relative; z-index: 0;\">[[Strength|Strength]]</span></span>",
+  "ID": "",
+  "Name": "Broken Paw",
+  "Page": "Cargo/Keywords",
+  "Type": "Injury",
+  "Unused": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0.25rem;\">-1&nbsp;[[File:Stat Strength.svg|26px|link=Strength|Strength|alt=]]</span><span style=\"position: relative; z-index: 0;\">[[Strength|Strength]]</span></span>,<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0.25rem;\">-1&nbsp;[[File:Stat Dexterity.svg|26px|link=Dexterity|Dexterity|alt=]]</span><span style=\"position: relative; z-index: 0;\">[[Dexterity|Dexterity]]</span></span>",
+  "ID": "",
+  "Name": "Exsanguinated",
+  "Page": "Cargo/Keywords",
+  "Type": "Injury",
+  "Unused": ""
+ },
+ {
+  "Description": "<span style=\"position: relative; display: inline-block;\"><span style=\"position: relative; z-index: 0; margin-inline-end: 0.25rem;\">-2&nbsp;[[File:Stat Luck.svg|26px|link=Luck|Luck|alt=]]</span><span style=\"position: relative; z-index: 0;\">[[Luck|Luck]]</span></span>",
+  "ID": "",
+  "Name": "Cursed (Injury)",
+  "Page": "Cargo/Keywords",
+  "Type": "Injury",
+  "Unused": ""
+ },
+ {
+  "Description": "A projectile that deals 1 magic damage to a random enemy.",
+  "ID": "KineticSpikes",
+  "Name": "Sparkle",
+  "Page": "Sparkle",
+  "Type": "Keyword",
+  "Unused": ""
+ },
+ {
+  "Description": "Abilities are scrambled, temporarily.",
+  "ID": "Scrambled",
+  "Name": "Scrambled",
+  "Page": "Scrambled (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Adds a chance for cats to receive random mutations each night.",
+  "ID": "",
+  "Name": "Mutation",
+  "Page": "Cargo/Keywords",
+  "Type": "House Stat",
+  "Unused": ""
+ },
+ {
+  "Description": "Affects how often cats will breed or fight.",
+  "ID": "",
+  "Name": "Comfort",
+  "Page": "Cargo/Keywords",
+  "Type": "House Stat",
+  "Unused": ""
+ },
+ {
+  "Description": "Affects lifespan and chance to develop or cure disorders each night",
+  "ID": "",
+  "Name": "Health",
+  "Page": "Cargo/Keywords",
+  "Type": "House Stat",
+  "Unused": ""
+ },
+ {
+  "Description": "Affects the quality of newborn kittens.",
+  "ID": "",
+  "Name": "Stimulation",
+  "Page": "Cargo/Keywords",
+  "Type": "House Stat",
+  "Unused": ""
+ },
+ {
+  "Description": "Affects the quality of the stray cats that show up each day",
+  "ID": "",
+  "Name": "Appeal",
+  "Page": "Cargo/Keywords",
+  "Type": "House Stat",
+  "Unused": ""
+ },
+ {
+  "Description": "All Stats decreased by (stacks)",
+  "ID": "AllStatsUp_neg",
+  "Name": "All Stats Down",
+  "Page": "All Stats Down (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "All Stats increased by (stacks)",
+  "ID": "AllStatsUp",
+  "Name": "All Stats Up",
+  "Page": "All Stats Up (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "All actions are disabled. Cast Break Circuit to break.",
+  "ID": "ShortCircuit",
+  "Name": "Short Circuit",
+  "Page": "Short Circuit (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "All ranged physical attacks and abilities deal double damage.",
+  "ID": "NextTurnDoubleRangedDamage",
+  "Name": "Double Ranged Damage",
+  "Page": "Double Ranged Damage (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "An extra basic attack that is saved across turns if unused.",
+  "ID": "Quivered",
+  "Name": "Bonus Attack",
+  "Page": "Bonus Attack (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "An extra basic move that is saved across turns if unused.",
+  "ID": "MoveQuivered",
+  "Name": "Bonus Move",
+  "Page": "Bonus Move (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Anything that contacts or attacks this gets Tarred 1.",
+  "ID": "",
+  "Name": "Elite Buff: Sticky",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "Arcs 1 electric damage to neighbors whenever it moves.",
+  "ID": "",
+  "Name": "Elite Buff: Static",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "At the end of each round, gain a random Elite Buff.",
+  "ID": "",
+  "Name": "Elite Buff: Evolving",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "At the end of each turn, set <span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\"><span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Holy Shield_Icon.svg|link=|16x20px|middle|alt=|class=|]]</span>Holy Shield</span> to 1 if it had no <span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\"><span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Holy Shield_Icon.svg|link=|16x20px|middle|alt=|class=|]]</span>Holy Shield</span>. -20% max health.",
+  "ID": "",
+  "Name": "Elite Buff: Protected",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "At the start of each round, if it has less than ''(x)'' <span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\"><span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Shield_Icon.svg|link=|16x22px|middle|alt=|class=|]]</span>Shield</span>, set <span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\"><span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Shield_Icon.svg|link=|16x22px|middle|alt=|class=|]]</span>Shield</span> to ''(x)''. -20% max health.",
+  "ID": "",
+  "Name": "Elite Buff: Shielded",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "Attack the next thing that damages you automatically.",
+  "ID": "CounterNextAttacks",
+  "Name": "Counter Attack",
+  "Page": "Counter Attack (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Attack things that damage you automatically.",
+  "ID": "TempCounterAttack",
+  "Name": "Counter Attack (Temporary)",
+  "Page": "Counter Attack (Temporary) (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Attack things that target you before they attack you, automatically.",
+  "ID": "PreEmptiveCounterNextAttacks",
+  "Name": "Preemptive Counter",
+  "Page": "Preemptive Counter (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Backflips away to an unoccupied adjacent tile the next time it's targeted by a spell or attack.",
+  "ID": "BackflipWhenTargeted",
+  "Name": "Backflip",
+  "Page": "Backflip (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Basic attack damage decreased by (Stacks)",
+  "ID": "DamageUp_neg",
+  "Name": "Damage Down",
+  "Page": "Damage Down (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Basic attack damage increased by (stacks).",
+  "ID": "DamageUp",
+  "Name": "Damage Up",
+  "Page": "Damage Up (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Basic attack inflicts Bleed.",
+  "ID": "",
+  "Name": "Serrated Claws",
+  "Page": "Serrated Claws (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Basic attack inflicts Bruise (stacks) this turn.",
+  "ID": "",
+  "Name": "Heavy Hits",
+  "Page": "Heavy Hits (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Basic attack inflicts Poison. Leaves a trail of creep.",
+  "ID": "",
+  "Name": "Elite Buff: Creepy",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "Basic attack inflicts Poison.",
+  "ID": "PoisonLace",
+  "Name": "Poison Lace",
+  "Page": "Poison Lace (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Basic movement of its enemies is disabled.",
+  "ID": "",
+  "Name": "STOP",
+  "Page": "Cargo/Keywords",
+  "Type": "Enemy",
+  "Unused": ""
+ },
+ {
+  "Description": "Becomes a rock temporarily.",
+  "ID": "Petrify, PetrifyCharmed",
+  "Name": "Petrify",
+  "Page": "Petrify (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Behaves as if it's on your team.",
+  "ID": "PermanentCharm",
+  "Name": "Charmed (Permanent)",
+  "Page": "Charmed (Status)",
+  "Type": "Neutral",
+  "Unused": ""
+ },
+ {
+  "Description": "Blocks an entire instance of incoming damage.",
+  "ID": "DivineShield",
+  "Name": "Holy Shield",
+  "Page": "Holy Shield",
+  "Type": "Keyword",
+  "Unused": ""
+ },
+ {
+  "Description": "Blocks incoming damage.",
+  "ID": "Shield",
+  "Name": "Shield",
+  "Page": "Shield",
+  "Type": "Keyword",
+  "Unused": ""
+ },
+ {
+  "Description": "Can attack (stacks) extra times each turn.",
+  "ID": "ExtraBasicAttacks_Status",
+  "Name": "Extra Attacks",
+  "Page": "Extra Attacks (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Can move (stacks) extra times each turn.",
+  "ID": "ExtraBasicMoves_Status",
+  "Name": "Extra Moves",
+  "Page": "Extra Moves (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Cannot move.",
+  "ID": "Immobile, PermanentImmobile",
+  "Name": "Immobile",
+  "Page": "Immobile (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Cannot receive Injuries for any reason. Lasts (stacks) turns.",
+  "ID": "TempInjuryImmunity",
+  "Name": "Injury Immunity",
+  "Page": "Injury Immunity (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Cannot take damage. Unfreezes at the start of its turn.",
+  "ID": "Freeze",
+  "Name": "Freeze",
+  "Page": "Freeze (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Charisma decreased by (stacks).<br>Charisma affects max mana and initial mana.",
+  "ID": "CharismaUp_neg",
+  "Name": "Charisma Down",
+  "Page": "Charisma Down (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Charisma increased by (stacks).<br>Charisma affects max mana and initial mana.",
+  "ID": "CharismaUp_pos",
+  "Name": "Charisma Up",
+  "Page": "Charisma Up (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Constitution decreased by (stacks).<br>Constitution affects max health and post-battle health regen.",
+  "ID": "ConstitutionUp_neg",
+  "Name": "Constitution Down",
+  "Page": "Constitution Down (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Constitution increased by (stacks).<br>Constitution affects max health and post-battle health regen.",
+  "ID": "ConstitutionUp",
+  "Name": "Constitution Up",
+  "Page": "Constitution Up (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Counts down every time it gets hit. At 0, releases a pulse.",
+  "ID": "",
+  "Name": "The Child's Flame (Blue)",
+  "Page": "Cargo/Keywords",
+  "Type": "Enemy",
+  "Unused": ""
+ },
+ {
+  "Description": "Counts down every time it gets hit. At 0, unleash a wrath of holy light.",
+  "ID": "",
+  "Name": "The Child's Flame (Yellow)",
+  "Page": "Cargo/Keywords",
+  "Type": "Enemy",
+  "Unused": ""
+ },
+ {
+  "Description": "Counts down every time it gets hit. At 0, unleash the holy beams.",
+  "ID": "",
+  "Name": "The Child's Flame (Red)",
+  "Page": "Cargo/Keywords",
+  "Type": "Enemy",
+  "Unused": ""
+ },
+ {
+  "Description": "Crit Chance increased by (stacks)%",
+  "ID": "CritChanceUp",
+  "Name": "Crit Chance Up",
+  "Page": "Crit Chance Up (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Cure a random injury that was permanently lowering one of your stats, if you have any.",
+  "ID": "HealRandomInjury",
+  "Name": "Cure Random Injury",
+  "Page": "Cure Random Injury",
+  "Type": "Keyword",
+  "Unused": ""
+ },
+ {
+  "Description": "Cuts a chunk of meat off what it hits.",
+  "ID": "Cleave",
+  "Name": "Cleave",
+  "Page": "Cleave",
+  "Type": "Keyword",
+  "Unused": ""
+ },
+ {
+  "Description": "Deals damage and inflicts Bleed to units that contact you.",
+  "ID": "BleedThorns",
+  "Name": "Bleed Thorns",
+  "Page": "Bleed Thorns (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Deals damage to units that contact you.",
+  "ID": "Thorns",
+  "Name": "Thorns",
+  "Page": "Thorns (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Decreases speed. Flammable.<br>Speed affects movement range and turn order.",
+  "ID": "Tarred",
+  "Name": "Tarred",
+  "Page": "Tarred (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Decreases your basic movement's range.",
+  "ID": "MovementUp_neg",
+  "Name": "Movement Down",
+  "Page": "Movement Down (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Delayed damage is taken all at once at the end of your turn.",
+  "ID": "DelayedPain",
+  "Name": "Delayed Pain",
+  "Page": "Delayed Pain (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Dexterity decreased by (stacks).<br>Dexterity affects ranged attack and ranged ability damage.",
+  "ID": "DexterityUp_neg",
+  "Name": "Dexterity Down",
+  "Page": "Dexterity Down (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Dexterity increased by (stacks).<br>Dexterity affects ranged attack and ranged ability damage.",
+  "ID": "DexterityUp",
+  "Name": "Dexterity Up",
+  "Page": "Dexterity Up (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Disables a random spell until the applier is killed.",
+  "ID": "Muted",
+  "Name": "Muted",
+  "Page": "Muted (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Dodge Chance increased by (stacks)%.",
+  "ID": "DodgeChance_Status",
+  "Name": "Dodge Chance",
+  "Page": "Dodge Chance (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Dodges the next attack.",
+  "ID": "Dodge",
+  "Name": "Dodge",
+  "Page": "Dodge (Status)",
+  "Type": "Buff",
+  "Unused": "1"
+ },
+ {
+  "Description": "Does not take damage.",
+  "ID": "Invulnerable",
+  "Name": "Invulnerable",
+  "Page": "Invulnerable (Status)",
+  "Type": "Buff",
+  "Unused": "1"
+ },
+ {
+  "Description": "Drains all unused mana from units when they end their turn, and deals damage to them equal to the amount of mana drained.",
+  "ID": "",
+  "Name": "Elite Buff: Absorbent",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "Drains health from the leeched unit at the end of your turn.",
+  "ID": "Leeches",
+  "Name": "Leeches",
+  "Page": "Leeches (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Drains mana from the leeched unit at the end of your turn.",
+  "ID": "ManaLeeches",
+  "Name": "Mana Leeches",
+  "Page": "Mana Leeches (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Every unit sees this as an enemy and will attack it with priority.",
+  "ID": "Ostracized",
+  "Name": "Ostracized",
+  "Page": "Ostracized (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Falls asleep at the end of its turn.",
+  "ID": "Drowsy",
+  "Name": "Drowsy",
+  "Page": "Drowsy (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Fire Immune. Leaves a trail of fire.<br><br>Bosses:<br>Fire Immune. Leaves a trail of fire. Applies Burn 1 to attackers.",
+  "ID": "",
+  "Name": "Elite Buff: Flaming",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "Gain <span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\"><span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Holy Shield_Icon.svg|link=|16x20px|middle|alt=|class=|]]</span>Holy Shield</span> at the end of your turn. Lose this when you deal damage.",
+  "ID": "BlessingOfPeace",
+  "Name": "Blessing of Peace",
+  "Page": "Blessing of Peace (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Gain All Stats Up 3 in (stacks) turns.",
+  "ID": "LateBloomer",
+  "Name": "Late Bloomer",
+  "Page": "Late Bloomer (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Gain a random injury that lowers one of your stats by 1, permanently.",
+  "ID": "RandomInjury",
+  "Name": "Random Injury",
+  "Page": "Random Injury",
+  "Type": "Keyword",
+  "Unused": ""
+ },
+ {
+  "Description": "Gains mana at the start of its next turn.",
+  "ID": "Charge",
+  "Name": "Charge",
+  "Page": "Charge (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Half health. Comes with a twin.",
+  "ID": "",
+  "Name": "Elite Buff: Twin",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "Has a 50% chance to break when returning home from an adventure.",
+  "ID": "",
+  "Name": "Worn",
+  "Page": "Item properties",
+  "Type": "Item",
+  "Unused": ""
+ },
+ {
+  "Description": "Hatches a Fly at the end of its turn. Damage from worms and bugs always crits against this.",
+  "ID": "Rot",
+  "Name": "Rot",
+  "Page": "Rot (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Heals are reduced by 1. Does not heal after battle. Can be mitigated with water.",
+  "ID": "",
+  "Name": "Heat Wave",
+  "Page": "Heat Wave (Status)",
+  "Type": "Weather",
+  "Unused": ""
+ },
+ {
+  "Description": "Heals you equal to the amount of health damage dealt.",
+  "ID": "Leech",
+  "Name": "Lifesteal (Keyword)",
+  "Page": "Lifesteal (Status)",
+  "Type": "Keyword",
+  "Unused": ""
+ },
+ {
+  "Description": "Health won't regen automatically and does not regen at the end of battle.",
+  "ID": "NoHealthRegen",
+  "Name": "No Health Regen",
+  "Page": "No Health Regen (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Hunted by the bounty hunter.",
+  "ID": "EventBounty",
+  "Name": "Bounty (Event)",
+  "Page": "Bounty (Event) (Status)",
+  "Type": "Neutral",
+  "Unused": ""
+ },
+ {
+  "Description": "Ignores tile effects, can pass over units and objects.",
+  "ID": "Flying",
+  "Name": "Flying",
+  "Page": "Flying",
+  "Type": "Keyword",
+  "Unused": ""
+ },
+ {
+  "Description": "Imbues its owner with +1 Movement Range and +3 Trample Damage",
+  "ID": "",
+  "Name": "Hexagram Rune",
+  "Page": "Cargo/Keywords",
+  "Type": "Enemy",
+  "Unused": ""
+ },
+ {
+  "Description": "Imbues its owner with an extra turn and the power to Bite",
+  "ID": "",
+  "Name": "Lucifer Rune",
+  "Page": "Cargo/Keywords",
+  "Type": "Enemy",
+  "Unused": ""
+ },
+ {
+  "Description": "Imbues its owner with an extra turn and the power to Summon",
+  "ID": "",
+  "Name": "Pentagram Rune",
+  "Page": "Cargo/Keywords",
+  "Type": "Enemy",
+  "Unused": ""
+ },
+ {
+  "Description": "Imbues its owner with the ability to repel attackers.",
+  "ID": "",
+  "Name": "Chaos Rune",
+  "Page": "Cargo/Keywords",
+  "Type": "Enemy",
+  "Unused": ""
+ },
+ {
+  "Description": "Imbues its owner's basic attack with +2 Damage and +2 Burn.",
+  "ID": "",
+  "Name": "Brimstone Rune",
+  "Page": "Cargo/Keywords",
+  "Type": "Enemy",
+  "Unused": ""
+ },
+ {
+  "Description": "Immobile as long as it's next to the thing that grappled it.",
+  "ID": "Grappled",
+  "Name": "Grappled",
+  "Page": "Grappled (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Immobile. Use basic attack to break free.",
+  "ID": "Tangled",
+  "Name": "Entangled",
+  "Page": "Entangled (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Immobile. Use basic attack to break free.",
+  "ID": "Webbed",
+  "Name": "Webbed",
+  "Page": "Webbed (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Immune to stuns.",
+  "ID": "",
+  "Name": "Elite Buff: Hardy",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "Incoming magic damage has 100% Crit Chance and can't miss.",
+  "ID": "MagicWeakness",
+  "Name": "Magic Weakness",
+  "Page": "Magic Weakness (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Incoming physical damage has 100% Crit Chance, ignores shield, and can't miss.",
+  "ID": "Marked",
+  "Name": "Marked",
+  "Page": "Marked (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Increases all incoming physical damage.",
+  "ID": "Bruise",
+  "Name": "Bruise",
+  "Page": "Bruise (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Increases any magical damage you deal.",
+  "ID": "SpellDamageUp",
+  "Name": "Magic Damage Up",
+  "Page": "Magic Damage Up (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Increases any magical damage you deal.",
+  "ID": "SpellDamageUp",
+  "Name": "Magic Damage Up",
+  "Page": "Magic Damage Up (Status)/beta",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Increases the damage your Backstabs deal.",
+  "ID": "TempBackstab",
+  "Name": "Backstab Bonus",
+  "Page": "Backstab Bonus (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Increases the quality of the next item you craft or the next familiar you spawn.<br>Up to 3 Tech can be used at a time.",
+  "ID": "",
+  "Name": "Tech",
+  "Page": "Tech (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Increases the range of your basic attack and projectile abilities until the end of the turn.",
+  "ID": "",
+  "Name": "Range Up (Temporary)",
+  "Page": "Range Up (Temporary) (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Increases the range of your basic attack and projectile abilities.",
+  "ID": "RangeUp",
+  "Name": "Range Up",
+  "Page": "Range Up (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Increases the range of your next basic attack.",
+  "ID": "NextAttackBonusRange",
+  "Name": "Bonus Range",
+  "Page": "Bonus Range (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Increases your basic movement's range.",
+  "ID": "MovementUp",
+  "Name": "Movement Up",
+  "Page": "Movement Up (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Inflicts Poison to units that contact you.",
+  "ID": "PoisonThorns",
+  "Name": "Poisonous",
+  "Page": "Poisonous (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Intelligence decreased by (stacks).<br>Intelligence affects mana regen.",
+  "ID": "IntelligenceUp_neg",
+  "Name": "Intelligence Down",
+  "Page": "Intelligence Down (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Intelligence increased by (stacks).<br>Intelligence affects mana regen.",
+  "ID": "IntelligenceUp",
+  "Name": "Intelligence Up",
+  "Page": "Intelligence Up (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Is lost at the end of the battle.",
+  "ID": "",
+  "Name": "Temporary Item",
+  "Page": "Item properties",
+  "Type": "Item",
+  "Unused": ""
+ },
+ {
+  "Description": "It's being controlled! Attack it to break the probe!",
+  "ID": "ProbeCharmed",
+  "Name": "Probed",
+  "Page": "Probed (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "It's brainwashed!",
+  "ID": "Charmed",
+  "Name": "Charmed",
+  "Page": "Charmed (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "It's trash now",
+  "ID": "",
+  "Name": "Broken",
+  "Page": "Item properties",
+  "Type": "Item",
+  "Unused": ""
+ },
+ {
+  "Description": "Keeps Exhaustion at 0.<br>+25% Crit Chance.<br>+25% Block Chance.",
+  "ID": "Adrenaline",
+  "Name": "Adrenaline",
+  "Page": "Adrenaline (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Knockback damage you deal is increased by (stacks).",
+  "ID": "TempBonusKnockbackDamage",
+  "Name": "Bonus Knockback Damage",
+  "Page": "Bonus Knockback Damage (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Knockback you inflict is increased by (stacks).",
+  "ID": "TempBonusKnockback",
+  "Name": "Bonus Knockback",
+  "Page": "Bonus Knockback (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Luck decreased by (stacks).<br>Luck affects base crit chance and all randomness.",
+  "ID": "LuckUp_neg",
+  "Name": "Luck Down",
+  "Page": "Luck Down (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Luck increased by (stacks).<br>Luck affects base crit chance and all randomness.",
+  "ID": "LuckUp",
+  "Name": "Luck Up",
+  "Page": "Luck Up (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Madness. Takes an extra turn per round. Gains +1 all stats and heals 4 when it gets a kill.",
+  "ID": "",
+  "Name": "Elite Buff: Mad",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "Mana won't regen automatically.",
+  "ID": "NoManaRegen, TempNoManaRegen",
+  "Name": "No Mana Regen",
+  "Page": "No Mana Regen (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Miss chance increased by (stacks)%.",
+  "ID": "MissChance",
+  "Name": "Miss Chance",
+  "Page": "Miss Chance (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Movement range is reduced to 2. Takes its turn later.",
+  "ID": "Slow",
+  "Name": "Slow",
+  "Page": "Slow (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Moves as far away from enemies as it can at the start of its turn.",
+  "ID": "Fear",
+  "Name": "Fear",
+  "Page": "Fear (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Moves towards {applier} at the start of its turn.",
+  "ID": "Attraction",
+  "Name": "Attraction",
+  "Page": "Attraction (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "No effects on its own. Only one unit can be The Alpha. Certain spells and abilities provide bonuses for The Alpha.",
+  "ID": "AlphaCat",
+  "Name": "The Alpha",
+  "Page": "The Alpha (Status)",
+  "Type": "Neutral",
+  "Unused": ""
+ },
+ {
+  "Description": "Physical damage inflicts Bruise (stacks) this turn.",
+  "ID": "HeavierHits",
+  "Name": "Heavier Hits",
+  "Page": "Heavier Hits (Status)",
+  "Type": "Buff",
+  "Unused": "1"
+ },
+ {
+  "Description": "Reduces all incoming damage.",
+  "ID": "Brace",
+  "Name": "Brace",
+  "Page": "Brace (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Reflect the next projectile you're hit with back at the attacker.",
+  "ID": "Reflect",
+  "Name": "Reflect",
+  "Page": "Reflect (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Reflects all projectiles. Takes 2 damage when it reflects a projectile.",
+  "ID": "",
+  "Name": "Elite Buff: Mirror",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "Regen health at the end of its turn, then decreases Health Regen by 1.",
+  "ID": "DiminishingHealthRegen",
+  "Name": "Health Regen (Diminishing)",
+  "Page": "Health Regen (Diminishing) (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Regenerates health at the end of its turn.",
+  "ID": "HealthRegenUp",
+  "Name": "Health Regen",
+  "Page": "Health Regen (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Revives at the end of the next round.",
+  "ID": "ReviveNextRound",
+  "Name": "Auto Revive",
+  "Page": "Auto Revive (Status)",
+  "Type": "Neutral",
+  "Unused": ""
+ },
+ {
+  "Description": "Revives to 50% health at the end of the round. +2 Corpse Health.",
+  "ID": "",
+  "Name": "Elite Buff: Undying",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "Revives to 50% health at the end of the round.",
+  "ID": "",
+  "Name": "Elite Buff: Undying (Sub)",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "Skip the next turn. Being attacked has a chance to wake you up.",
+  "ID": "Sleep",
+  "Name": "Sleep",
+  "Page": "Sleep (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Skip the next turn.",
+  "ID": "Stun",
+  "Name": "Stun",
+  "Page": "Stun (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Spawns a fly swarm when it dies.",
+  "ID": "",
+  "Name": "Elite Buff: Infested",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "Speed decreased by (stacks).<br>Speed affects movement range and turn order.",
+  "ID": "",
+  "Name": "Speed Down",
+  "Page": "Speed Down (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Speed increased by (stacks).<br>Speed affects movement range and turn order.",
+  "ID": "",
+  "Name": "Speed Up",
+  "Page": "Speed Up (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Spells are disabled. Whenever it gets a kill, it takes an extra turn.",
+  "ID": "EmptyMind",
+  "Name": "Empty Mind",
+  "Page": "Empty Mind (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Spells cost less mana to cast until the end of the turn.",
+  "ID": "",
+  "Name": "Insight (Temporary)",
+  "Page": "Insight (Temporary) (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Spells cost less mana to cast. (cannot reduce cost to 0).",
+  "ID": "ReduceManaCost",
+  "Name": "Insight",
+  "Page": "Insight (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Spells cost more mana to cast.",
+  "ID": "Hex",
+  "Name": "Hex",
+  "Page": "Hex (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Strength decreased by (stacks).<br>Strength affects melee attack and melee ability damage.",
+  "ID": "StrengthUp_Neg",
+  "Name": "Strength Down",
+  "Page": "Strength Down (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Strength increased by (stacks).<br>Strength affects melee attack and melee ability damage.",
+  "ID": "",
+  "Name": "Strength Up",
+  "Page": "Strength Up (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Takes (stacks) less damage from explosions.",
+  "ID": "BlastResistance",
+  "Name": "Blast Resistance",
+  "Page": "Blast Resistance (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Takes (stacks) unblockable damage at the start of its turn, then increase Exhaustion by 1. Whenever it would gain mana or health, gain (stacks) less mana or health. Combat regen disabled. Cannot be removed. It's time to finish the fight.",
+  "ID": "Exhaustion",
+  "Name": "Exhaustion",
+  "Page": "Exhaustion (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Takes 25% extra damage. If killed, gain coins.",
+  "ID": "Bounty",
+  "Name": "Bounty",
+  "Page": "Bounty (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Takes an extra turn and is uncontrollable and charmed on that turn.",
+  "ID": "Possessed",
+  "Name": "Possessed",
+  "Page": "Possessed (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Takes an extra turn. Cannot be Energized again until after that turn ends.",
+  "ID": "Robot",
+  "Name": "Energized",
+  "Page": "Energized (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Takes damage at start of its turn, then decrease Burn by 1.",
+  "ID": "Burn",
+  "Name": "Burn",
+  "Page": "Burn (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Takes damage at the end of the round, then increase Bleed by 1.",
+  "ID": "Bleed",
+  "Name": "Bleed",
+  "Page": "Bleed (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Takes damage at the start of every turn. Incoming healing is less effective but cures 1 Poison.",
+  "ID": "Poison",
+  "Name": "Poison",
+  "Page": "Poison (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Takes one less turn per round. +50% health and damage",
+  "ID": "",
+  "Name": "Elite Buff: Mega",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "The next ability you use is used an additional time for free.",
+  "ID": "DoubleCast",
+  "Name": "Double Action",
+  "Page": "Double Action (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "The next familiar you spawn is upgraded into a <span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\"><span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Champion_Icon.svg|link=|16x22px|middle|alt=|class=mew-icon|]]</span>Champion</span>.",
+  "ID": "ChampionUpgradeNextMinion",
+  "Name": "Promote",
+  "Page": "Promote (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "The next familiar you spawn is upgraded into an <span style=\"display: inline-flex; align-items: baseline; gap:0.25rem;\"><span style=\"user-select:none; -webkit-user-select:none; \">[[File:UI_Elite_Icon.svg|link=|20x20px|middle|alt=|class=mew-icon|]]</span>Elite</span>.",
+  "ID": "EliteUpgradeNextMinion",
+  "Name": "Promote+",
+  "Page": "Promote (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "The next spell you cast costs 0 mana.",
+  "ID": "FreeSpell",
+  "Name": "Free Spell",
+  "Page": "Free Spell (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "The next spell you cast is cast an additional time for free.",
+  "ID": "DoubleCastSpell",
+  "Name": "Double Cast",
+  "Page": "Double Cast (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "The next spell you cast this turn is cast an additional time for free.",
+  "ID": "DoubleCastSpellThisTurn",
+  "Name": "Double Cast (This Turn)",
+  "Page": "Double Cast (This Turn) (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "The next time an ally is targeted, swap places with them first.",
+  "ID": "BodyGuard",
+  "Name": "Body Guard",
+  "Page": "Body Guard (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "The next time an enemy ends its movement in your basic attack range, attack it.",
+  "ID": "SentryModePlus",
+  "Name": "Sentry Mode",
+  "Page": "Sentry Mode (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "The spiders infesting this pop out when it dies, destroying its corpse.",
+  "ID": "Infested",
+  "Name": "Infested",
+  "Page": "Infested (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Thinks everything is an enemy. Uncontrollable.",
+  "ID": "Madness",
+  "Name": "Madness",
+  "Page": "Madness (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Thinks everything is an enemy. Uncontrollable.",
+  "ID": "PermanentMadness",
+  "Name": "Madness (Permanent)",
+  "Page": "Madness (Status)",
+  "Type": "Neutral",
+  "Unused": ""
+ },
+ {
+  "Description": "This action does not refresh on its own after use. Meet the condition to refresh it.",
+  "ID": "ReloadB",
+  "Name": "Reload",
+  "Page": "Reload",
+  "Type": "Keyword",
+  "Unused": ""
+ },
+ {
+  "Description": "This action starts disabled and does not refresh on its own after use. Meet the condition to refresh it.",
+  "ID": "Reload",
+  "Name": "Reload",
+  "Page": "Reload",
+  "Type": "Keyword",
+  "Unused": ""
+ },
+ {
+  "Description": "This cat is possessed by Dybbuk. Down this cat to exorcise him.",
+  "ID": "DybbukPossessed",
+  "Name": "Possessed by Dybbuk",
+  "Page": "Possessed by Dybbuk (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "This item breaks when you're downed.",
+  "ID": "",
+  "Name": "Fragile",
+  "Page": "Item properties",
+  "Type": "Item",
+  "Unused": ""
+ },
+ {
+  "Description": "This item burns up when hit with fire.",
+  "ID": "",
+  "Name": "Flammable",
+  "Page": "Item properties",
+  "Type": "Item",
+  "Unused": ""
+ },
+ {
+  "Description": "This item cannot be unequipped once equipped.",
+  "ID": "",
+  "Name": "Cursed",
+  "Page": "Item properties",
+  "Type": "Item",
+  "Unused": ""
+ },
+ {
+  "Description": "This item has a 25% chance to break when you take damage.",
+  "ID": "",
+  "Name": "Brittle",
+  "Page": "Item properties",
+  "Type": "Item",
+  "Unused": ""
+ },
+ {
+  "Description": "This item is electrically conductive.",
+  "ID": "",
+  "Name": "Metal",
+  "Page": "Item properties",
+  "Type": "Item",
+  "Unused": ""
+ },
+ {
+  "Description": "Ticks down at the end of your turn. When it hits 0, Die (without being injured).",
+  "ID": "SafeDoomed",
+  "Name": "Doomed (Safe)",
+  "Page": "Doomed (Safe) (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Ticks down at the end of your turn. When it hits 0, Die.",
+  "ID": "Doomed",
+  "Name": "Doomed",
+  "Page": "Doomed (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Trample. Moves one space towards attackers when damaged.",
+  "ID": "",
+  "Name": "Elite Buff: Plow",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "Transforms when the timer hits 0.",
+  "ID": "TransformInXTurns",
+  "Name": "Transformation",
+  "Page": "Transformation (Status)",
+  "Type": "Neutral",
+  "Unused": ""
+ },
+ {
+  "Description": "Turns into meat when it dies.",
+  "ID": "Meaty",
+  "Name": "Meaty",
+  "Page": "Meaty (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Was once an enemy, is now on your team. Will follow you to future battles if it doesn't die.",
+  "ID": "CaptureFamiliar",
+  "Name": "Captured Familiar",
+  "Page": "Captured Familiar (Status)",
+  "Type": "Neutral",
+  "Unused": ""
+ },
+ {
+  "Description": "Wet.",
+  "ID": "Wet",
+  "Name": "Wet",
+  "Page": "Wet (Status)",
+  "Type": "Neutral",
+  "Unused": ""
+ },
+ {
+  "Description": "When an enemy ends its movement in your basic attack range, attack it.",
+  "ID": "SentryModePlus",
+  "Name": "Sentry Mode+",
+  "Page": "Sentry Mode (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "When hit, bounces itself and its attacker apart.",
+  "ID": "",
+  "Name": "Elite Buff: Bouncy",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "When performing an action, 33% chance to instead hit itself equal to its strength. Lasts (stacks) turns.",
+  "ID": "Confusion, PermanentConfusion",
+  "Name": "Confusion",
+  "Page": "Confusion (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "When this takes damage, emit Sparkles.",
+  "ID": "KineticSpikes",
+  "Name": "Kinetic Spikes",
+  "Page": "Kinetic Spikes (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "When you deal health damage to a bleeding unit, heal that much health.",
+  "ID": "Bloodzerked",
+  "Name": "Bloodzerked",
+  "Page": "Bloodzerked (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Whenever a soul linked character loses health, all soul linked characters lose that health as well.",
+  "ID": "SoulLink",
+  "Name": "Soul Link",
+  "Page": "Soul Link (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Whenever an enemy casts a spell, gain All Stats Up 1 and heal 1.",
+  "ID": "",
+  "Name": "Elite Buff: Resonant",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "While alive, adjacent enemies have -1 to all stats.",
+  "ID": "",
+  "Name": "Elite Buff: Slightly Depressing",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "While alive, its enemies have -1 to all stats.",
+  "ID": "",
+  "Name": "Elite Buff: Depressing",
+  "Page": "Cargo/Keywords",
+  "Type": "Elite",
+  "Unused": ""
+ },
+ {
+  "Description": "Whoever kills this gets All Stats Up.",
+  "ID": "",
+  "Name": "Stat Bounty",
+  "Page": "Stat Bounty (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "You are asleep until your sleep paralysis demon is killed.",
+  "ID": "SleepParalysis",
+  "Name": "Sleep (Paralysis)",
+  "Page": "Sleep (Paralysis) (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "You can move through other units, damaging and displacing them.",
+  "ID": "Trample",
+  "Name": "Trample",
+  "Page": "Trample",
+  "Type": "Keyword",
+  "Unused": ""
+ },
+ {
+  "Description": "You take your turn earlier in the round.",
+  "ID": "TempInitiativeChange",
+  "Name": "Initiative Up",
+  "Page": "Initiative Up (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "You take your turn later in the round.",
+  "ID": "TempInitiativeChange_neg",
+  "Name": "Initiative Down",
+  "Page": "Initiative Down (Status)",
+  "Type": "Debuff",
+  "Unused": ""
+ },
+ {
+  "Description": "Your basic attack emits Sparkles until the end of the turn.",
+  "ID": "ChargeFists",
+  "Name": "Charge Fists",
+  "Page": "Charge Fists (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Your next basic attack heals you for the amount of health damage it inflicts.",
+  "ID": "Lifesteal",
+  "Name": "Lifesteal",
+  "Page": "Lifesteal (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "Your weapon inflicts Poison.",
+  "ID": "CurrentWeaponAddPoison",
+  "Name": "Poison Lace (Weapon)",
+  "Page": "Poison Lace (Weapon) (Status)",
+  "Type": "Buff",
+  "Unused": ""
+ },
+ {
+  "Description": "\"It is too late. Win now or die.\"",
+  "ID": "",
+  "Name": "DIE",
+  "Page": "Cargo/Keywords",
+  "Type": "Enemy",
+  "Unused": ""
+ }
+]

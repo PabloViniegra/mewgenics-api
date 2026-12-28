@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+/dist/
+
+# Built from data/raw
+/data/*.sqlite
+/data/*.tmp
+
+# Local configuration
+.env
+.env.*
+!.env.example
