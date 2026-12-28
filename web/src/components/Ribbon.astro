@@ -1,0 +1,17 @@
+---
+import { body, tail } from "../drawings/ribbon";
+import styles from "./Ribbon.module.css";
+
+interface Props {
+  size: "title" | "brand";
+}
+
+const { size } = Astro.props;
+---
+
+<div class:list={[styles.ribbon, styles[size]]}>
+  <svg class:list={[styles.tail, styles.left]} viewBox="0 0 72 96" aria-hidden="true"><path d={tail}></path></svg>
+  <svg class:list={[styles.tail, styles.right]} viewBox="0 0 72 96" aria-hidden="true"><path d={tail}></path></svg>
+  <svg class={styles.body} viewBox="0 0 500 100" preserveAspectRatio="none" aria-hidden="true"><path d={body}></path></svg>
+  <slot />
+</div>

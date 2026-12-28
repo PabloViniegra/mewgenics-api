@@ -10,8 +10,8 @@
 Read-only HTTP API with structured game data for Mewgenics, taken from the
 [Mewgenics Wiki](https://mewgenics.wiki.gg/).
 
-**Status:** you can run the API yourself, without accounts or keys. The code of the accounts is ready,
-but there is no official public instance yet; see the [roadmap](#roadmap).
+**Status:** you can run the API yourself, without accounts or keys. The code of the accounts and of the
+website is ready, but there is no official public instance yet; see the [roadmap](#roadmap).
 
 ## Run it
 
@@ -103,20 +103,36 @@ request needs a key in the `X-API-Key` header:
   within a day after they expire at midnight UTC.
 
 To try it, register an OAuth application in [GitHub](https://github.com/settings/applications/new)
-and in [Discord](https://discord.com/developers/applications), copy `.env.example` to `.env`, fill it
-in and run:
+and in [Discord](https://discord.com/developers/applications). Their callback addresses are
+`http://localhost:4321/auth/github/callback` and `http://localhost:4321/auth/discord/callback`. Copy
+`.env.example` to `.env`, fill it in with `MEWGENICS_PUBLIC_URL=http://localhost:4321`, and run:
 
 ```sh
 docker compose -f compose.yaml -f compose.accounts.yaml up --build
 ```
 
-This uses the Firestore emulator. Until the website exists, signing in ends in a page that is not
-found, `/account`; the session does work, and `/auth/account` shows it.
+This uses the Firestore emulator. Then [run the website](#website) and sign in at
+<http://localhost:4321/account>.
 
 To use a real Firestore database, set the variables of [.env.example](.env.example),
 `MEWGENICS_ACCOUNTS=true` and `GOOGLE_CLOUD_PROJECT`, and add a
 [TTL policy](https://firebase.google.com/docs/firestore/ttl) on the `expires_at` field of the `usage`
 collection. Run a single instance: the limits are counted in its memory.
+
+## Website
+
+The website in `web/` explains the API, writes requests with the filters of each resource and lets
+users manage their keys. You need [Node.js](https://nodejs.org/) 24 and [pnpm](https://pnpm.io/).
+Its counts and examples come from the database, so build that first:
+
+```sh
+uv run mewgenics-ingest build
+cd web
+pnpm install
+pnpm dev
+```
+
+Open <http://localhost:4321>. To run requests from its pages, keep the API running on port 8000.
 
 ## Game data
 
@@ -156,6 +172,8 @@ uv run ruff format --check
 uv run mypy
 ```
 
+For the website, run `pnpm check`, `pnpm test` and `pnpm build` in `web/`.
+
 The tests of the Firestore storage are skipped unless `FIRESTORE_EMULATOR_HOST` points to an
 emulator; CI always runs them.
 
@@ -166,7 +184,7 @@ emulator; CI always runs them.
 1. Data pipeline (done)
 2. Read-only HTTP API with filters and pagination, and a Docker image to host it yourself (done)
 3. Accounts and API keys for the official instance (done)
-4. Website with interactive documentation
+4. Website with interactive documentation (done)
 5. Weekly data refresh and deployment
 
 ## Licence

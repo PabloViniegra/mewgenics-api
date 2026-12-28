@@ -1,0 +1,60 @@
+---
+import Page from "../components/Page.astro";
+import Snippet from "../components/Snippet.astro";
+import { origin } from "../data/origin";
+import Reference from "../layouts/Reference.astro";
+import { curl } from "../scripts/request";
+import columns from "../styles/columns.module.css";
+import tables from "../styles/table.module.css";
+
+const headers = [
+  ["X-RateLimit-Limit", "Requests allowed per minute."],
+  ["X-RateLimit-Remaining", "Requests left this minute."],
+  ["X-RateLimit-Reset", "Seconds until the minute starts again."],
+  ["X-RateLimit-Daily-Limit", "Requests allowed per UTC day."],
+  ["X-RateLimit-Daily-Remaining", "Requests left today."],
+  ["Retry-After", "Seconds to wait. Only in a 429 or 503 response."],
+];
+---
+
+<Reference
+  title="Keys and limits"
+  description="How to send your API key to the Mewgenics API, and how many requests it allows."
+>
+  <div class={columns.single}>
+    <Page title="Keys and limits">
+      <p>
+        Every request to this API needs a key. It is free: <a href="/account">sign in with GitHub or
+        Discord</a> and create one. A <a href="/docker">copy of your own</a> needs no key.
+      </p>
+      <h2>Send your key</h2>
+      <p>Put it in the <code>X-API-Key</code> header.</p>
+      <Snippet code={curl(origin, "/v1/abilities?class=mage")} />
+      <p>
+        A key in the code of a website is visible to its visitors. Call the API from your server, or
+        create a key only for that website, which you can revoke without breaking the rest.
+      </p>
+      <h2>Limits</h2>
+      <p>
+        Each key allows <strong>60 requests per minute</strong> and <strong>5,000 per day</strong>, counted
+        from midnight UTC. An account can have 3 keys, and each one has its own limits. A new key in the
+        place of a revoked one continues its count.
+      </p>
+      <p>Each response says how much is left:</p>
+      <table class={tables.table}>
+        <thead><tr><th scope="col">Header</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          {headers.map(([name, meaning]) => (
+            <tr><th scope="row"><code>{name}</code></th><td>{meaning}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <h2>Stay under the limits</h2>
+      <ul>
+        <li>Ask for 100 records per page. The whole catalog fits in fewer than 40 requests.</li>
+        <li>Save what you download. The data changes only when the wiki is read again.</li>
+        <li>After a 429, wait for the seconds in <code>Retry-After</code> before you try again.</li>
+      </ul>
+    </Page>
+  </div>
+</Reference>

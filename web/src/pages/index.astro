@@ -1,0 +1,70 @@
+---
+import Page from "../components/Page.astro";
+import PocketGrid from "../components/PocketGrid.astro";
+import RequestPanel from "../components/RequestPanel.astro";
+import Sheet from "../components/Sheet.astro";
+import Snippet from "../components/Snippet.astro";
+import { dataDate } from "../data/catalog";
+import { origin } from "../data/origin";
+import { start } from "../data/resources";
+import Reference from "../layouts/Reference.astro";
+import { curl } from "../scripts/request";
+import columns from "../styles/columns.module.css";
+
+const { pockets, picked, examples } = start;
+---
+
+<Reference
+  title="Start here"
+  description="A free, read-only HTTP API with the abilities, items, enemies and mutations of Mewgenics, taken from the Mewgenics Wiki."
+>
+  <div class={columns.columns}>
+    <div class={columns.main}>
+      <Page title="Start here">
+        <p>
+          A free, read-only HTTP API with the game data of Mewgenics, for your bot, website or tool. The
+          data comes from the <a href="https://mewgenics.wiki.gg/">Mewgenics Wiki</a>, as it was on{" "}
+          <time datetime={dataDate()}>{dataDate()}</time>.
+        </p>
+        <h2>{pockets.title}</h2>
+        <p>{pockets.intro}</p>
+        <PocketGrid pockets={pockets} picked={picked} />
+      </Page>
+    </div>
+    <div class={columns.request}><RequestPanel target={picked} examples={examples} /></div>
+    <Sheet class={columns.more}>
+      <h2>Lists and records</h2>
+      <p>
+        Each resource has a list and a path for one record. A list returns <code>data</code> and{" "}
+        <code>pagination</code>, whose <code>total</code> counts every match and not only this page.
+      </p>
+      <p>
+        Move through a list with <code>limit</code> and <code>offset</code>. This asks for the third page
+        of 100 abilities:
+      </p>
+      <Snippet code={curl(origin, "/v1/abilities?limit=100&offset=200")} />
+      <h2>Follow the ids</h2>
+      <p>
+        Records refer to each other by <code>id</code>. The status effects of an item carry the id to use
+        in <code>/v1/status-effects/&lbrace;id&rbrace;</code>, and the same id works as a filter:
+      </p>
+      <Snippet code={curl(origin, "/v1/items?status_effect=thorns")} />
+      <h2>What is missing</h2>
+      <p>
+        A value that the wiki does not have is <code>null</code>, and records without a name are left out.
+        To correct the data, edit the wiki: the API reads it again from time to time, never while it
+        answers you.
+      </p>
+      <h2>Before you publish</h2>
+      <p>
+        The game data is under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+        Credit the Mewgenics Wiki where you show it, and share your adaptations under the same licence.
+        Each record has a <code>wiki_url</code> to link to.
+      </p>
+      <p>
+        <a href="/account">Get a key</a> to call this API, or <a href="/docker">run your own copy</a>{" "}
+        without one.
+      </p>
+    </Sheet>
+  </div>
+</Reference>

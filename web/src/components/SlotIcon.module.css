@@ -1,0 +1,33 @@
+.icon {
+  flex: none;
+  width: 2.125rem;
+  height: 2.125rem;
+  stroke: var(--color-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.plain {
+  fill: var(--color-pocket-hover);
+}
+
+.line {
+  fill: none;
+}
+
+.green {
+  fill: var(--color-green);
+}
+
+.red {
+  fill: var(--color-red);
+}
+
+.yellow {
+  fill: var(--color-yellow);
+}
+
+.lavender {
+  fill: var(--color-lavender);
+}

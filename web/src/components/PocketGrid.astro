@@ -1,0 +1,55 @@
+---
+import type { Pockets } from "../data/resources";
+import { slots } from "../drawings/slots";
+import Pocket from "./Pocket.astro";
+import SlotIcon from "./SlotIcon.astro";
+import styles from "./PocketGrid.module.css";
+
+interface Props {
+  pockets: Pockets;
+  picked: string;
+}
+
+const { picked, pockets } = Astro.props;
+const { columns, rows, unit } = pockets;
+const hasIcon = (label: string): label is keyof typeof slots => label in slots;
+---
+
+{
+  columns ? (
+    <table class={styles.grid}>
+      <thead>
+        <tr>
+          <th class={styles.corner} scope="col">{columns.corner}</th>
+          {columns.names.map((name) => <th class={styles.column} scope="col">{name}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(({ label, pockets }) => (
+          <tr>
+            <th class={styles.row} scope="row">
+              <span class={styles.slot}>
+                {hasIcon(label) && <SlotIcon slot={label} />}
+                {label}
+              </span>
+            </th>
+            {pockets.map((pocket) => (
+              <td><Pocket pocket={pocket} unit={unit} picked={pocket.target === picked} /></td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  ) : (
+    <ul class={styles.list}>
+      {rows.map(({ label, pockets }) => (
+        <li>
+          <span class={styles.name} aria-hidden="true">{label}</span>
+          {pockets.map((pocket) => (
+            <Pocket pocket={pocket} unit={unit} picked={pocket.target === picked} />
+          ))}
+        </li>
+      ))}
+    </ul>
+  )
+}

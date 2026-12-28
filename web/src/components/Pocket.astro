@@ -1,0 +1,25 @@
+---
+import type { Pocket } from "../data/resources";
+import styles from "./Pocket.module.css";
+
+interface Props {
+  pocket: Pocket;
+  unit: string;
+  picked: boolean;
+}
+
+const { pocket, unit, picked } = Astro.props;
+---
+
+<label class={styles.pocket}>
+  <input
+    class={styles.radio}
+    type="radio"
+    name="pocket"
+    value={pocket.target}
+    checked={picked}
+    autocomplete="off"
+    aria-label={`${pocket.label}: ${pocket.total} ${unit}`}
+  />
+  {pocket.total.toLocaleString("en")}
+</label>

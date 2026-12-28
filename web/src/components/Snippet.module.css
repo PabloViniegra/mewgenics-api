@@ -1,0 +1,22 @@
+.snippet {
+  display: block;
+  margin: var(--space-4) 6px;
+}
+
+.sheet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: end;
+  align-items: end;
+  padding: var(--space-4) var(--space-5);
+}
+
+.code {
+  flex: 1 1 16rem;
+  min-width: 0;
+  font-size: var(--text-code-small);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

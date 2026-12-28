@@ -1,0 +1,26 @@
+.notice {
+  composes: small from "../styles/ink.module.css";
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-white);
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+
+.mark {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: var(--color-red);
+  stroke: var(--color-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bang {
+  stroke: var(--color-white);
+  stroke-width: 4;
+}

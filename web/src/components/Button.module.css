@@ -1,0 +1,37 @@
+.button {
+  composes: small from "../styles/ink.module.css";
+  padding: 0.45rem 1.35rem 0.55rem;
+  font: 700 var(--text-group) / 1.2 var(--font-hand);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.go {
+  background: var(--color-green);
+  color: var(--color-white);
+}
+
+.go:hover {
+  background: var(--color-green-hover);
+}
+
+.quiet {
+  padding: 0.2rem 0.75rem 0.3rem;
+  background: var(--color-pocket);
+  font-size: var(--text-body);
+}
+
+.quiet:hover {
+  background: var(--color-yellow);
+}
+
+.button:active {
+  translate: 0 2px;
+}
+
+.button:disabled {
+  background: var(--color-pocket);
+  color: var(--color-ink);
+  cursor: wait;
+  translate: none;
+}

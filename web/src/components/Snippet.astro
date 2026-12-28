@@ -1,0 +1,34 @@
+---
+import Button from "./Button.astro";
+import Sheet from "./Sheet.astro";
+import styles from "./Snippet.module.css";
+
+interface Props {
+  code: string;
+  /** What the API answers, instead of something to copy. */
+  response?: boolean;
+}
+
+const { code, response = false } = Astro.props;
+---
+
+<copy-snippet class={styles.snippet}>
+  <Sheet tone={response ? "night" : "white"} class={styles.sheet}>
+    <pre class={styles.code}>{code}</pre>
+    {!response && <Button kind="quiet">Copy</Button>}
+  </Sheet>
+</copy-snippet>
+
+<script>
+  import { copy } from "../scripts/copy";
+
+  class CopySnippet extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector("button");
+      const code = this.querySelector("pre");
+      if (button && code) button.addEventListener("click", () => copy(button, code));
+    }
+  }
+
+  customElements.define("copy-snippet", CopySnippet);
+</script>

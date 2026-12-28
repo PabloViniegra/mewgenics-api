@@ -1,0 +1,58 @@
+---
+import { origin } from "../data/origin";
+import { curl } from "../scripts/request";
+import Button from "./Button.astro";
+import Cat from "./Cat.astro";
+import { paws, toes } from "../drawings/cat";
+import catStyles from "./Cat.module.css";
+import Field from "./Field.astro";
+import Notice from "./Notice.astro";
+import Sheet from "./Sheet.astro";
+import styles from "./RequestPanel.module.css";
+
+interface Props {
+  /** Path and parameters of the first request. */
+  target: string;
+  examples: Record<string, unknown>;
+}
+
+const { target, examples } = Astro.props;
+---
+
+<request-panel class={styles.panel} id="request" data-origin={origin} data-target={target}>
+  <div class={styles.request}>
+    <Cat />
+    <Sheet tone="white" class={styles.sheet}>
+      <svg class={catStyles.paws} viewBox="0 0 134 34" aria-hidden="true">
+        <path d={paws}></path><path class={catStyles.fine} d={toes}></path>
+      </svg>
+      <pre class={styles.curl} data-curl>{curl(origin, target)}</pre>
+      <div class={styles.copy}><Button kind="quiet" data-copy>Copy</Button></div>
+    </Sheet>
+  </div>
+  <form class={styles.form}>
+    <Field
+      id="api-key"
+      label="Your API key"
+      hint="Stays on this page and goes only to the API. Your own copy does not need one."
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <Button type="submit">Run with your key</Button>
+  </form>
+  <Notice hidden data-notice />
+  <Sheet tone="night">
+    <p class={styles.status} role="status" data-status>Example response</p>
+    <pre
+      class={styles.json}
+      tabindex="0"
+      role="region"
+      aria-label="Response body"
+      data-json>{JSON.stringify(examples[target], null, 2)}</pre>
+  </Sheet>
+  <script is:inline type="application/json" data-examples set:html={JSON.stringify(examples).replaceAll("<", "\\u003c")} />
+</request-panel>
+
+<script>
+  import "../scripts/request-panel";
+</script>

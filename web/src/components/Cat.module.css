@@ -1,0 +1,87 @@
+.perch {
+  position: relative;
+  height: 7.1rem;
+  margin-top: -1.6rem;
+  margin-right: 0.5rem;
+  overflow: hidden;
+}
+
+.cat {
+  position: absolute;
+  right: 0;
+  bottom: -1.4rem;
+  width: 11.5rem;
+  height: auto;
+  stroke: var(--color-ink);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  transition: translate 0.5s var(--ease-out);
+}
+
+.ducked .cat {
+  translate: 0 62%;
+}
+
+.fur {
+  fill: var(--color-lavender);
+}
+
+.ears {
+  fill: var(--color-lavender-deep);
+  stroke-width: 2.5;
+}
+
+.eyes {
+  fill: var(--color-white);
+}
+
+.pupil,
+.nose {
+  fill: var(--color-ink);
+  stroke: none;
+}
+
+.plaster {
+  fill: var(--color-ribbon);
+  stroke-width: 4;
+}
+
+.fine {
+  stroke-width: 2.5;
+}
+
+.tailInk {
+  stroke-width: 17;
+}
+
+.tailFur {
+  stroke: var(--color-lavender);
+  stroke-width: 7;
+}
+
+.paws {
+  position: absolute;
+  z-index: 1;
+  top: -0.75rem;
+  right: 3.35rem;
+  width: 7.6rem;
+  fill: var(--color-lavender);
+  stroke: var(--color-ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  overflow: visible;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat {
+    transition: none;
+  }
+
+  .ducked .cat {
+    translate: none;
+  }
+}

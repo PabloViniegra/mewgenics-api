@@ -1,0 +1,43 @@
+/* Main sheet with the request beside it. */
+.columns {
+  display: grid;
+  grid-template:
+    "main" auto
+    "request" auto
+    "more" auto / minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.main {
+  grid-area: main;
+}
+
+.more {
+  composes: text from "./text.module.css";
+  grid-area: more;
+}
+
+.request {
+  grid-area: request;
+}
+
+@media (min-width: 75rem) {
+  .columns {
+    grid-template:
+      "main request" auto
+      "more request" 1fr / minmax(0, 40.625rem) minmax(20rem, 24.5rem);
+    gap: var(--space-6) 2.375rem;
+  }
+
+  .request {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    padding-top: 2.75rem;
+  }
+}
+
+/* A page without a request. */
+.single {
+  max-width: 48rem;
+}

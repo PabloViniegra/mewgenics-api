@@ -1,0 +1,30 @@
+.pocket {
+  composes: small from "../styles/ink.module.css";
+  display: grid;
+  place-items: center;
+  height: 3.125rem;
+  background: var(--color-pocket);
+  font: 700 1.4375rem / 1 var(--font-hand);
+  cursor: pointer;
+}
+
+.pocket:hover {
+  background: var(--color-pocket-hover);
+}
+
+.pocket:has(:checked) {
+  border-image-width: 19px;
+  border-image-outset: 9px;
+  background: var(--color-red);
+  color: var(--color-white);
+  font-size: 1.75rem;
+}
+
+.pocket:has(:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 5px;
+}
+
+.radio {
+  composes: hidden from "../styles/ink.module.css";
+}

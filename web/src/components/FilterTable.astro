@@ -1,0 +1,104 @@
+---
+import type { Filter } from "../data/resources";
+import Button from "./Button.astro";
+import styles from "./FilterTable.module.css";
+
+interface Props {
+  path: string;
+  filters: Filter[];
+  picked: string;
+}
+
+const { path, filters, picked } = Astro.props;
+const query = new URLSearchParams(picked.startsWith(`${path}?`) ? picked.split("?")[1] : "limit=1");
+---
+
+<form class={styles.form} data-builder={path} autocomplete="off">
+  <table class={styles.table}>
+    <thead>
+      <tr><th scope="col">Parameter</th><th scope="col">Meaning and value</th></tr>
+    </thead>
+    <tbody>
+      {
+        filters.map(({ name, meaning, control }) => {
+          const id = `filter-${name}`;
+          const value = query.get(name) ?? "";
+          return (
+            <tr>
+              <th scope="row">
+                {control.kind === "choices" ? (
+                  <code id={id}>{name}</code>
+                ) : (
+                  <label for={id}><code>{name}</code></label>
+                )}
+              </th>
+              <td>
+                <p id={`${id}-meaning`}>
+                  {meaning}
+                  {control.kind === "ids" && " Separate several with commas."}
+                </p>
+                {control.kind === "choices" && (
+                  <div class={styles.choices} role="group" aria-labelledby={id}>
+                    {control.values.map((choice) => (
+                      <label>
+                        <input
+                          type="checkbox"
+                          name={name}
+                          value={choice}
+                          checked={query.getAll(name).includes(choice)}
+                        />
+                        <code>{choice}</code>
+                      </label>
+                    ))}
+                  </div>
+                )}
+                {(control.kind === "flag" || control.kind === "sort") && (
+                  <select class={styles.control} id={id} name={name} aria-describedby={`${id}-meaning`}>
+                    <option value="">{control.kind === "flag" ? "any" : "default"}</option>
+                    {(control.kind === "sort" ? control.values : ["true", "false"]).map((option) => (
+                      <option value={option} selected={option === value}>{option}</option>
+                    ))}
+                  </select>
+                )}
+                {control.kind === "number" && (
+                  <input
+                    class={styles.control}
+                    id={id}
+                    name={name}
+                    type="number"
+                    min={control.min}
+                    max={control.max}
+                    value={value}
+                    aria-describedby={`${id}-meaning`}
+                  />
+                )}
+                {(control.kind === "text" || control.kind === "ids") && (
+                  <input
+                    class:list={[styles.control, styles.wide]}
+                    id={id}
+                    name={name}
+                    value={value}
+                    list={control.kind === "ids" ? `${id}-values` : undefined}
+                    spellcheck="false"
+                    autocapitalize="none"
+                    maxlength={control.kind === "text" ? 100 : undefined}
+                    aria-describedby={`${id}-meaning`}
+                  />
+                )}
+                {control.kind === "ids" && (
+                  <datalist id={`${id}-values`}>
+                    {control.values.map((known) => <option value={known} />)}
+                  </datalist>
+                )}
+              </td>
+            </tr>
+          );
+        })
+      }
+    </tbody>
+  </table>
+  <div class={styles.end}>
+    <Button type="reset" kind="quiet">Clear filters</Button>
+    <a class={styles.back} href="#request">See the request</a>
+  </div>
+</form>

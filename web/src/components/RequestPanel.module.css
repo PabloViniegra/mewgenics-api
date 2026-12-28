@@ -1,0 +1,60 @@
+.panel {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.request {
+  position: relative;
+}
+
+.sheet {
+  position: relative;
+  padding: var(--space-5) var(--space-5) var(--space-4);
+}
+
+.curl {
+  font-size: var(--text-code-small);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  display: flex;
+  justify-content: end;
+  margin-top: var(--space-3);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.form > :first-child {
+  width: 100%;
+}
+
+.status {
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.json {
+  max-height: 26rem;
+  padding: 0 var(--space-5) var(--space-5);
+  overflow: auto;
+  scrollbar-color: var(--color-night-text) transparent;
+  font-size: var(--text-code-small);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Beside the grid the panel is sticky, so the whole of it has to fit in the window. */
+@media (min-width: 75rem) {
+  .json {
+    max-height: max(12rem, calc(100dvh - 38.5rem));
+  }
+}

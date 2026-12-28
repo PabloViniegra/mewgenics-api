@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import styles from "./Button.module.css";
+
+type Props = { kind?: "go" | "quiet" } & (
+  | (HTMLAttributes<"button"> & { href?: never })
+  | (HTMLAttributes<"a"> & { href: string })
+);
+
+const { kind = "go", ...rest } = Astro.props;
+const classes = [styles.button, styles[kind]];
+---
+
+{
+  rest.href === undefined ? (
+    <button class:list={classes} {...{ type: "button", ...rest }}><slot /></button>
+  ) : (
+    <a class:list={classes} {...rest}><slot /></a>
+  )
+}

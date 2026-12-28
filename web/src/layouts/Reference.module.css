@@ -1,0 +1,120 @@
+.page {
+  display: grid;
+  grid-template:
+    "brand links" auto
+    "index index" auto
+    "main main" auto
+    "foot foot" auto / minmax(0, 1fr) auto;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) var(--space-6);
+}
+
+.skip {
+  position: absolute;
+  z-index: 10;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-yellow);
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.brand {
+  position: relative;
+  z-index: 2;
+  grid-area: brand;
+  justify-self: start;
+  margin-left: 1.25rem;
+  color: inherit;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-variant-caps: small-caps;
+  line-height: 1.05;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.links {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  grid-area: links;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.toggle {
+  display: none;
+}
+
+.index {
+  grid-area: index;
+}
+
+.main {
+  grid-area: main;
+  min-width: 0;
+}
+
+.foot {
+  grid-area: foot;
+  margin-top: var(--space-6);
+  font-size: var(--text-small);
+}
+
+@media (max-width: 59.99rem) {
+  .toggle {
+    display: block;
+  }
+
+  .index {
+    margin-top: var(--space-5);
+  }
+
+  .links > a {
+    display: none;
+  }
+
+  .main {
+    margin-top: var(--space-5);
+  }
+}
+
+@media (min-width: 60rem) {
+  .page {
+    grid-template:
+      "brand links" auto
+      "index main" auto
+      "foot foot" auto / 16.375rem minmax(0, 1fr);
+    column-gap: 2.375rem;
+    padding: 1.25rem 2.25rem var(--space-6) 1.625rem;
+  }
+
+  .links {
+    justify-content: end;
+    gap: var(--space-5);
+    align-self: start;
+    padding-top: 0.4rem;
+  }
+
+  .index {
+    align-self: start;
+    margin-top: 1rem;
+    display: block !important;
+  }
+
+  .main {
+    margin-top: -4rem;
+  }
+}
+
+/* The cat of the request sits in this corner. */
+@media (min-width: 75rem) {
+  .page:has(request-panel) .links {
+    margin-right: 13rem;
+  }
+}

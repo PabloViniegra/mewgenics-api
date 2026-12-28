@@ -1,0 +1,25 @@
+.sheet {
+  composes: sheet from "../styles/ink.module.css";
+}
+
+.paper {
+  background: var(--color-paper);
+}
+
+.side {
+  background: var(--color-paper-side);
+}
+
+.white {
+  background: var(--color-white);
+}
+
+.night {
+  background: var(--color-night);
+  color: var(--color-night-text);
+}
+
+.night :focus-visible,
+.night:focus-visible {
+  outline-color: var(--color-yellow);
+}

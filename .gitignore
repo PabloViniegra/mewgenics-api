@@ -14,3 +14,15 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Website
+node_modules/
+.astro/
+/web/dist/
+
+# Logs, editors and systems
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

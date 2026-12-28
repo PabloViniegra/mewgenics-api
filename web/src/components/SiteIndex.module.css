@@ -1,0 +1,54 @@
+.index {
+  padding: var(--space-5) 0;
+}
+
+.note {
+  padding: 0 var(--space-5) var(--space-2);
+  font-size: var(--text-small);
+  line-height: 1.35;
+}
+
+.group {
+  margin: var(--space-4) var(--space-5) var(--space-1);
+  font-size: var(--text-group);
+}
+
+.list {
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.3rem var(--space-5);
+  text-decoration: none;
+}
+
+.entry:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.current {
+  composes: small from "../styles/ink.module.css";
+  position: relative;
+  margin: 0 -1rem 0 0.75rem;
+  padding-right: 2.5rem;
+  padding-left: 0.75rem;
+  background: var(--color-yellow);
+  font-weight: 700;
+}
+
+@media (max-width: 59.99rem) {
+  .current {
+    margin-right: -0.5rem;
+    padding-right: 2rem;
+  }
+}
+
+.count {
+  font: 500 var(--text-code) / 1 var(--font-code);
+  font-variant-numeric: tabular-nums;
+}

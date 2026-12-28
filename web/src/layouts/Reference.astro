@@ -1,0 +1,64 @@
+---
+import { Font } from "astro:assets";
+import "../styles/tokens.css";
+import "../styles/global.css";
+import Button from "../components/Button.astro";
+import Ribbon from "../components/Ribbon.astro";
+import Sheet from "../components/Sheet.astro";
+import SiteIndex from "../components/SiteIndex.astro";
+import styles from "./Reference.module.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{`${title} | Mewgenics API`}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="description" content={description} />
+    <Font cssVariable="--font-mali" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-andika" preload={[{ subset: "latin", weight: 400 }]} />
+    <Font cssVariable="--font-mplus-code" />
+  </head>
+  <body>
+    <div class={styles.page}>
+      <a class={styles.skip} href="#main">Skip to the page</a>
+      <a class={styles.brand} href="/"><Ribbon size="brand">Mewgenics API</Ribbon></a>
+      <div class={styles.links}>
+        <a href="https://github.com/PabloViniegra/mewgenics-api">GitHub</a>
+        <span class={styles.toggle}>
+          <Button kind="quiet" id="index-toggle" aria-expanded="true" aria-controls="index">Contents</Button>
+        </span>
+      </div>
+      <nav class={styles.index} id="index" aria-label="Contents">
+        <Sheet tone="side"><SiteIndex /></Sheet>
+      </nav>
+      <main class={styles.main} id="main"><slot /></main>
+      <footer class={styles.foot}>
+        <p>
+          Unofficial fan project, not made or endorsed by the creators of Mewgenics. Game data from the{" "}
+          <a href="https://mewgenics.wiki.gg/">Mewgenics Wiki</a>, under{" "}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+        </p>
+      </footer>
+    </div>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>("#index-toggle");
+      const index = document.querySelector<HTMLElement>("#index");
+      function show(open: boolean) {
+        toggle?.setAttribute("aria-expanded", String(open));
+        if (index) index.style.display = open ? "" : "none";
+      }
+      toggle?.addEventListener("click", () => show(toggle.ariaExpanded === "false"));
+      show(false);
+    </script>
+  </body>
+</html>

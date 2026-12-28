@@ -1,0 +1,95 @@
+---
+import Button from "./Button.astro";
+import Field from "./Field.astro";
+import Notice from "./Notice.astro";
+import Sheet from "./Sheet.astro";
+import styles from "./AccountDesk.module.css";
+---
+
+<account-desk class={styles.desk}>
+  <Notice hidden data-notice />
+  <p role="status" data-view="loading">Looking for your account</p>
+  <noscript><p>This page needs JavaScript to show your keys.</p></noscript>
+
+  <div class={styles.view} data-view="failed" hidden>
+    <div><Button kind="quiet" data-retry>Try again</Button></div>
+  </div>
+
+  <div class={styles.view} data-view="no-accounts" hidden>
+    <p>This copy of the API has no accounts, so its requests do not need a key. <a href="/">Start here</a>.</p>
+  </div>
+
+  <div class={styles.view} data-view="signed-out" hidden>
+    <p tabindex="-1" data-sign-in>
+      <span data-goodbye></span>Sign in to create a key. It is free, and there is no password to remember.
+    </p>
+    <div class={styles.row}>
+      <Button kind="quiet" href="/auth/github/login">Sign in with GitHub</Button>
+      <Button kind="quiet" href="/auth/discord/login">Sign in with Discord</Button>
+    </div>
+    <h2>What is stored</h2>
+    <p>
+      The id and name of your GitHub or Discord account, the names of your keys, and how many requests each
+      one made today. Not your email. You can delete the account from this page at any time.
+    </p>
+  </div>
+
+  <div class={styles.view} data-view="signed-in" hidden>
+    <div class={styles.who}>
+      <p>Signed in as <strong data-name></strong></p>
+      <Button kind="quiet" data-log-out>Log out</Button>
+    </div>
+
+    <div class={styles.created} tabindex="-1" data-created hidden>
+      <h2>Copy your new key now</h2>
+      <p>This is the only time you can see it. Keep it like a password.</p>
+      <Sheet tone="white" class={styles.secret}>
+        <pre data-key></pre>
+        <Button kind="quiet" data-copy>Copy</Button>
+      </Sheet>
+    </div>
+
+    <h2 tabindex="-1" data-keys-title>Keys</h2>
+    <p data-empty>You have no keys yet.</p>
+    <ul class={styles.keys} data-keys></ul>
+    <template data-key-row>
+      <li>
+        <span><strong data-key-name></strong><span class={styles.detail} data-key-detail></span></span>
+        <Button kind="quiet">Revoke</Button>
+      </li>
+    </template>
+
+    <form class={styles.form} data-create>
+      <Field
+        id="key-name"
+        label="Name of the new key"
+        hint="Where you will use it, such as discord-bot. You can have up to 3 keys."
+        required
+        maxlength={50}
+        autocomplete="off"
+      />
+      <Button type="submit">Create key</Button>
+    </form>
+
+    <h2>Delete the account</h2>
+    <p>
+      Your keys stop working at once, and your name and keys are deleted. This cannot be undone. The daily
+      request counters keep only the id of your account, and are usually deleted within a day after midnight UTC.
+    </p>
+    <div><Button kind="quiet" data-delete>Delete account</Button></div>
+  </div>
+
+  <dialog class={styles.dialog} aria-labelledby="question">
+    <form method="dialog">
+      <p id="question" data-question></p>
+      <div class={styles.row}>
+        <Button type="submit" kind="quiet" value="yes" data-yes />
+        <Button type="submit" kind="quiet" value="no" autofocus>Cancel</Button>
+      </div>
+    </form>
+  </dialog>
+</account-desk>
+
+<script>
+  import "../scripts/account";
+</script>

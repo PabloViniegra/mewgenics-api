@@ -1,8 +1,8 @@
 # Agent guide
 
 Public, read-only API with Mewgenics game data taken from https://mewgenics.wiki.gg/.
-Today the repository contains the data pipeline, the catalog API and the accounts with API keys. The
-website and the deployment do not exist yet. Check the code before describing a feature as available.
+Today the repository contains the data pipeline, the catalog API, the accounts with API keys and the
+website. The deployment does not exist yet. Check the code before describing a feature as available.
 
 ## Commands
 
@@ -18,6 +18,11 @@ website and the deployment do not exist yet. Check the code before describing a 
 | Run the API | `uv run uvicorn --factory mewgenics_api.app:create_app --reload` |
 | Run the container | `docker compose up --build` |
 | Run it with accounts | `docker compose -f compose.yaml -f compose.accounts.yaml up --build` |
+| Install the website | `pnpm install` in `web/` |
+| Run the website | `pnpm dev` in `web/`, with the API running |
+| Check the website | `pnpm check`, `pnpm test` and `pnpm build` in `web/` |
+
+The website reads `data/mewgenics.sqlite` when it is built, so run `mewgenics-ingest build` first.
 
 Before handing over a change, tests, `ruff check`, `ruff format --check` and `mypy` must pass. If
 you touched `ingest/` or `catalog/`, run `build` too. If you touched `accounts/`, start the Firestore
@@ -45,6 +50,11 @@ Firestore.
 - `src/mewgenics_api/ingest/normalize.py`: raw tables to linked records.
 - `src/mewgenics_api/ingest/validate.py`: checks that block a bad build.
 - `src/mewgenics_api/ingest/build.py`: writes `data/mewgenics.sqlite`.
+- `web/src/pages/`: Astro pages; `web/src/layouts/` and `web/src/components/` hold their parts.
+- `web/src/styles/`: design tokens, base styles and the ink borders.
+- `web/src/data/catalog.ts`: counts and example responses taken from the database.
+- `web/src/data/resources.ts`: filters, pockets and texts of each resource page.
+- `web/src/scripts/`: what runs in the browser: the request panel and the account page.
 
 ## Data rules
 
@@ -79,6 +89,14 @@ Firestore.
 - Limits live in memory, so the service runs as one instance. Every new Firestore read or write per
   request counts against its free quota.
 - `tests/memory_store.py` and `accounts/firestore.py` must pass the same tests.
+
+## Website rules
+
+- Read `DESIGN.md` before changing how something looks, and `PRODUCT.md` before adding a page.
+- Styles are CSS Modules, one per component, with the values of `web/src/styles/tokens.css`. When a
+  token changes, update `DESIGN.md` and `.impeccable/design.json` too.
+- A new filter in the API needs its entry in `web/src/data/resources.ts`.
+- Do not use art, logos or typefaces from the game: there is no confirmed permission.
 
 ## Working rules
 

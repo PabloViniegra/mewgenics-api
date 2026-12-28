@@ -1,0 +1,80 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  color-scheme: light;
+  accent-color: var(--color-red);
+  scrollbar-color: var(--color-ink) var(--color-ribbon-tail);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 20rem;
+  background: var(--color-ground) url("../assets/paper-ground.webp");
+  color: var(--color-ink);
+  font: 400 var(--text-body) / 1.55 var(--font-text);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-variant-caps: small-caps;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+p {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+a:hover {
+  text-decoration-thickness: 4px;
+}
+
+code,
+pre {
+  font-family: var(--font-code);
+  font-size: var(--text-code);
+  font-weight: 500;
+}
+
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+input {
+  caret-color: var(--color-red);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 5px;
+  border-radius: var(--radius-small);
+}
+
+::selection {
+  background: var(--color-yellow);
+  color: var(--color-ink);
+}
+
+[hidden] {
+  display: none !important;
+}

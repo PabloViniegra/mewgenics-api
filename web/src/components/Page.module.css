@@ -1,0 +1,33 @@
+.title {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  margin: 0 1rem -2.25rem;
+}
+
+.title h1 {
+  font-size: var(--text-title);
+}
+
+.sheet {
+  composes: text from "../styles/text.module.css";
+}
+
+/* Room for the tails of the ribbon, also when the title takes two lines. */
+.title + .sheet {
+  padding-top: 6rem;
+}
+
+@media (min-width: 60rem) {
+  .title {
+    margin-inline: 2.25rem;
+  }
+}
+
+/* Leaves room for the links at the top right. */
+@media (min-width: 60rem) and (max-width: 74.99rem) {
+  .title {
+    margin-right: 6.5rem;
+  }
+}

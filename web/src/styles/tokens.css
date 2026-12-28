@@ -1,0 +1,45 @@
+:root {
+  --color-ground: #b9b7ad;
+  --color-paper: #e4e3e0;
+  --color-paper-side: #d9d8d5;
+  --color-ribbon: #dedcd8;
+  --color-ribbon-tail: #a9a7a3;
+  --color-pocket: #c9c7c3;
+  --color-pocket-hover: #efede8;
+  --color-ink: #151313;
+  --color-rule: #15131355;
+  --color-white: #ffffff;
+  --color-night: #2b2929;
+  --color-night-text: #efede8;
+  --color-yellow: #efe19a;
+  --color-red: #b4595c;
+  --color-green: #4c7a54;
+  --color-green-hover: #3d6545;
+  --color-lavender: #9a9ccf;
+  --color-lavender-deep: #6f72a8;
+  --color-focus: #1f2260;
+
+  --font-hand: var(--font-mali);
+  --font-text: var(--font-andika);
+  --font-code: var(--font-mplus-code);
+
+  --text-title: clamp(2.75rem, 1.6rem + 4.6vw, 4.625rem);
+  --text-heading: 1.6875rem;
+  --text-group: 1.3125rem;
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
+  --text-code: 0.875rem;
+  --text-code-small: 0.8125rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+
+  --radius-sheet: 6px;
+  --radius-small: 5px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

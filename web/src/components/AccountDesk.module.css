@@ -1,0 +1,103 @@
+.desk,
+.view {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.view h2 {
+  margin: var(--space-4) 0 calc(var(--space-2) * -1);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  padding-left: 6px;
+}
+
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+
+.created {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.secret {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px;
+  padding: var(--space-4) var(--space-5);
+}
+
+.secret pre {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.keys {
+  padding: 0;
+  list-style: none;
+}
+
+.keys li {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) 6px var(--space-3) 0;
+  border-bottom: 2px solid var(--color-rule);
+  overflow-wrap: anywhere;
+}
+
+.keys button {
+  flex: none;
+}
+
+.keys:empty {
+  display: none;
+}
+
+.detail {
+  display: block;
+  font-size: var(--text-small);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  margin-top: var(--space-3);
+}
+
+.form > :first-child {
+  width: min(24rem, 100%);
+}
+
+.dialog {
+  composes: sheet from "../styles/ink.module.css";
+  width: min(28rem, calc(100% - 3rem));
+  margin: auto;
+  padding: var(--space-5);
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.dialog::backdrop {
+  background: var(--color-rule);
+}
+
+.dialog form {
+  display: grid;
+  gap: var(--space-5);
+}

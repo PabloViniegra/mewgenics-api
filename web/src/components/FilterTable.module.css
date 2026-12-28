@@ -1,0 +1,59 @@
+.table {
+  composes: table from "../styles/table.module.css";
+}
+
+.table tbody th {
+  width: 9.5rem;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+
+.choices label {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: 1.75rem;
+  cursor: pointer;
+}
+
+.choices input {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.choices label:has(:checked) {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+
+.control {
+  composes: small from "../styles/ink.module.css";
+  min-width: 7rem;
+  margin: var(--space-2) 6px;
+  padding: 0.25rem 0.6rem;
+  background-color: var(--color-white);
+  font: 500 var(--text-code) / 1.6 var(--font-code);
+}
+
+.wide {
+  width: min(20rem, calc(100% - 12px));
+}
+
+.end {
+  display: flex;
+  gap: var(--space-5);
+  align-items: center;
+  margin-top: var(--space-5);
+  padding-left: 6px;
+}
+
+@media (min-width: 75rem) {
+  .back {
+    display: none;
+  }
+}

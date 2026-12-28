@@ -1,0 +1,78 @@
+.ribbon {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.body {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--color-ribbon);
+}
+
+.tail {
+  position: absolute;
+  z-index: -2;
+  top: 24%;
+  width: auto;
+  height: 104%;
+  overflow: visible;
+  fill: var(--color-ribbon-tail);
+}
+
+.body path,
+.tail path {
+  stroke: var(--color-ink);
+  stroke-width: var(--ribbon-line);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.left {
+  left: calc(var(--ribbon-tail) * -1);
+}
+
+.right {
+  right: calc(var(--ribbon-tail) * -1);
+  transform: scaleX(-1);
+}
+
+.title {
+  --ribbon-line: 6px;
+  --ribbon-tail: 2rem;
+  min-width: min(28rem, 100%);
+  padding: 0.95rem 2rem 1.35rem;
+  text-align: center;
+}
+
+.brand {
+  --ribbon-line: 5px;
+  --ribbon-tail: 1.75rem;
+  padding: 0.85rem 2.25rem 0.95rem;
+  font-size: var(--text-heading);
+}
+
+@media (max-width: 30rem) {
+  .title,
+  .brand {
+    --ribbon-line: 4px;
+    --ribbon-tail: 1.1rem;
+  }
+
+  .brand {
+    padding: 0.6rem 0.9rem 0.7rem;
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .brand {
+    padding-inline: 0.7rem;
+    font-size: 1.1rem;
+  }
+}

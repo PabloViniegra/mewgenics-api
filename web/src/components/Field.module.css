@@ -1,0 +1,26 @@
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.label {
+  font-weight: 700;
+}
+
+.input {
+  composes: small from "../styles/ink.module.css";
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-white);
+  font: 500 var(--text-code) / 1.6 var(--font-code);
+}
+
+.input[aria-invalid="true"] {
+  border-image-width: 19px;
+  border-image-outset: 9px;
+}
+
+.hint {
+  font-size: var(--text-small);
+  line-height: 1.4;
+}

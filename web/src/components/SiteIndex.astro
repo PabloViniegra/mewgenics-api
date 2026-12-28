@@ -1,0 +1,62 @@
+---
+import { countOf } from "../data/catalog";
+import styles from "./SiteIndex.module.css";
+
+interface Entry {
+  label: string;
+  href: string;
+  resource?: string;
+}
+
+const groups: { title?: string; entries: Entry[] }[] = [
+  {
+    entries: [
+      { label: "Start here", href: "/" },
+      { label: "Keys and limits", href: "/keys-and-limits" },
+      { label: "Errors", href: "/errors" },
+      { label: "Your keys", href: "/account" },
+    ],
+  },
+  {
+    title: "Resources",
+    entries: [
+      { label: "Abilities", href: "/abilities", resource: "abilities" },
+      { label: "Items", href: "/items", resource: "items" },
+      { label: "Item sets", href: "/item-sets", resource: "item_sets" },
+      { label: "Classes", href: "/classes", resource: "classes" },
+      { label: "Enemies", href: "/enemies", resource: "enemies" },
+      { label: "Mutations", href: "/mutations", resource: "mutations" },
+      { label: "Disorders", href: "/disorders", resource: "disorders" },
+      { label: "Status effects", href: "/status-effects", resource: "status_effects" },
+    ],
+  },
+  { title: "Your own copy", entries: [{ label: "Run it with Docker", href: "/docker" }] },
+];
+
+const path = Astro.url.pathname.replace(/(?<=.)\/$/, "");
+---
+
+<div class={styles.index}>
+  <p class={styles.note}>Unofficial fan project, with data from the Mewgenics Wiki</p>
+  {
+    groups.map(({ title, entries }) => (
+      <>
+        {title && <h2 class={styles.group}>{title}</h2>}
+        <ul class={styles.list}>
+          {entries.map(({ label, href, resource }) => (
+            <li>
+              <a
+                class:list={[styles.entry, href === path && styles.current]}
+                href={href}
+                aria-current={href === path ? "page" : undefined}
+              >
+                {label}
+                {resource && <span class={styles.count}>{countOf(resource).toLocaleString("en")}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))
+  }
+</div>

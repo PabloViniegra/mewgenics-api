@@ -1,0 +1,12 @@
+---
+import Ribbon from "./Ribbon.astro";
+import Sheet from "./Sheet.astro";
+import styles from "./Page.module.css";
+
+interface Props {
+  title: string;
+}
+---
+
+<div class={styles.title}><Ribbon size="title"><h1>{Astro.props.title}</h1></Ribbon></div>
+<Sheet class={styles.sheet}><slot /></Sheet>

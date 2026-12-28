@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import styles from "./Sheet.module.css";
+
+type Props = HTMLAttributes<"div"> & { tone?: "paper" | "side" | "white" | "night" };
+
+const { tone = "paper", class: className, ...rest } = Astro.props;
+---
+
+<div class:list={[styles.sheet, styles[tone], className]} {...rest}><slot /></div>

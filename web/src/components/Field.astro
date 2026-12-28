@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import styles from "./Field.module.css";
+
+type Props = Omit<HTMLAttributes<"input">, "id"> & { id: string; label: string; hint: string };
+
+const { id, label, hint, ...rest } = Astro.props;
+---
+
+<div class={styles.field}>
+  <label class={styles.label} for={id}>{label}</label>
+  <input class={styles.input} id={id} aria-describedby={`${id}-hint`} {...rest} />
+  <p class={styles.hint} id={`${id}-hint`}>{hint}</p>
+</div>
