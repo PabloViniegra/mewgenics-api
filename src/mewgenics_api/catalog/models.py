@@ -4,6 +4,9 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
+# Raise it when these models or the database tables change shape.
+SCHEMA_VERSION = 1
+
 
 class Model(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)

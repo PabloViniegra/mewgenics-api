@@ -22,13 +22,6 @@ def catalog() -> Catalog:
     return normalize({table: json.loads((RAW / f"{table}.json").read_text()) for table in TABLES})
 
 
-@pytest.fixture(scope="module")
-def database(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    path = tmp_path_factory.mktemp("catalog") / "mewgenics.sqlite"
-    build(RAW, path)
-    return path
-
-
 @pytest.fixture
 def connection(database: Path) -> Iterator[sqlite3.Connection]:
     with closing(sqlite3.connect(database)) as opened:

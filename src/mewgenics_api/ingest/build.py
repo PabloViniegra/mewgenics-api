@@ -8,6 +8,7 @@ from contextlib import closing
 from pathlib import Path
 
 from mewgenics_api.catalog.models import (
+    SCHEMA_VERSION,
     Ability,
     Disorder,
     Enemy,
@@ -21,8 +22,6 @@ from mewgenics_api.catalog.models import (
 from mewgenics_api.ingest.normalize import Catalog, normalize
 from mewgenics_api.ingest.validate import validate
 from mewgenics_api.ingest.wiki import SNAPSHOT_FILE, TABLES
-
-SCHEMA_VERSION = 1
 
 # `document` is the response body; the other columns and `facets` exist to filter and sort.
 SCHEMA = """
