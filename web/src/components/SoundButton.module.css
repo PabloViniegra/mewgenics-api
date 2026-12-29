@@ -1,0 +1,31 @@
+.sound {
+  flex: none;
+}
+
+/* Without scripts nothing sounds. */
+@media (scripting: none) {
+  .sound {
+    display: none;
+  }
+}
+
+.icon {
+  width: 1.2em;
+  height: 1.2em;
+  margin-right: 0.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.25em;
+}
+
+.speaker {
+  fill: currentColor;
+}
+
+[aria-pressed="true"] .cross,
+[aria-pressed="false"] .waves {
+  display: none;
+}

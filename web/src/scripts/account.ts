@@ -1,6 +1,6 @@
-import { copy } from "./copy";
-import { requestReturn } from "./page-address";
-import { waitText } from "./wait";
+import { copy } from "./copy.ts";
+import { requestReturn } from "./page-address.ts";
+import { waitText } from "./wait.ts";
 
 interface Key {
   id: string;
@@ -138,19 +138,22 @@ class AccountDesk extends HTMLElement {
 
   async #load() {
     this.#tell("");
+    this.#show("loading");
     let response: Response;
     try {
       response = await fetch("/auth/account");
+      if (response.ok) {
+        this.#fill(await response.json());
+        this.#show("signed-in");
+        return;
+      }
     } catch (error) {
       console.error(error);
       this.#tell(NO_ANSWER);
       this.#show("failed");
       return;
     }
-    if (response.ok) {
-      this.#fill(await response.json());
-      this.#show("signed-in");
-    } else if (response.status === 401) {
+    if (response.status === 401) {
       this.#show("signed-out");
     } else if (response.status === 404) {
       this.#show("no-accounts");

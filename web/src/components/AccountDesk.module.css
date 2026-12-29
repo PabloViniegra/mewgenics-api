@@ -101,3 +101,87 @@
   display: grid;
   gap: var(--space-5);
 }
+
+/* As high as the sign-in view on a wide screen, where it is lowest. */
+.loading {
+  display: grid;
+  gap: var(--space-4);
+  align-content: center;
+  justify-items: center;
+  min-height: 15.5rem;
+  font: 700 var(--text-group) / 1.2 var(--font-hand);
+  font-variant-caps: small-caps;
+  text-align: center;
+}
+
+/* One pocket for each key that an account can have. */
+.pockets {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(24rem, 100%);
+  height: 8.5rem;
+  overflow: hidden;
+}
+
+.pocket {
+  composes: pocket from "../styles/ink.module.css";
+  position: relative;
+  align-self: end;
+  height: 4.75rem;
+  margin: 6px;
+  background: var(--color-pocket);
+}
+
+.cat {
+  position: absolute;
+  bottom: 3.75rem;
+  left: 0;
+  width: calc(100% / 3);
+  height: 5rem;
+  padding: 0 0.5rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  translate: 100% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cat {
+    animation: look 4.2s var(--ease-out) infinite;
+  }
+}
+
+/* It changes pocket while it is down. */
+@keyframes look {
+  0% { translate: 0 100%; }
+  8%, 24% { translate: 0 0; }
+  32% { translate: 0 100%; }
+  32.01%, 33% { translate: 100% 100%; }
+  41%, 57% { translate: 100% 0; }
+  65% { translate: 100% 100%; }
+  65.01%, 66% { translate: 200% 100%; }
+  74%, 90% { translate: 200% 0; }
+  98%, 100% { translate: 200% 100%; }
+}
+
+/* What goes after the sheet appears in its final place instead of moving there. It does not wait for
+   ever: the footer has the attribution of the data. */
+@media (scripting: enabled) {
+  body:has(.loading:not([hidden])) :is(aside, footer) {
+    animation: wait 5s step-end;
+  }
+}
+
+@keyframes wait {
+  from { visibility: hidden; }
+}
+
+@media (scripting: none) {
+  .loading {
+    display: none;
+  }
+}

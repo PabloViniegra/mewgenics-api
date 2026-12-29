@@ -276,6 +276,10 @@ A folded ribbon with a name on it. `title` holds the only `h1` of the page and o
 - **Copy:** says "Copied" for two seconds. If the browser refuses, it selects the text and says so.
 - **Focus:** a 3px `focus` ring, 5px away from the edge; `yellow` on night sheets.
 
+### Sound button
+
+A quiet button beside the GitHub link, always in view, with our own speaker and the word MEOW. Every "Copy" button of the site meows once when pressed, unless this button is off. Off, the waves of the speaker become a cross. Turning it on meows, as a sample. The browser remembers the choice. The meow is made in `web/src/scripts/sound.ts`, not taken from the game. Below 37rem the button and "Contents" go on a line under the brand.
+
 ### Pocket grid
 
 The signature component. A table of radio buttons where each pocket shows how many records match its row and column. Picking one turns it red, thickens its line, enlarges its number, and rewrites the request and the response. The arrow keys move between pockets. A pocket moves down 2px when pressed, like a button.
@@ -323,6 +327,10 @@ One row per field of a record: its name, its type and its meaning. Each object i
 ### Page
 
 The title ribbon over its paper sheet. The sheet leaves 6rem at the top, so the tails of the ribbon never cover text.
+
+### Account loading
+
+Three empty pockets, one for each key that an account can have, and the cat looking out of them in turn while the API answers. The sheet starts as high as the sign-in view on a wide screen and grows down with the answer. The sitting cat and the footer wait hidden, for 5 seconds at most, so that they appear in their final place instead of moving. With reduced motion the cat stays in the middle pocket.
 
 ### Label
 
