@@ -1,5 +1,7 @@
+import { NOTHING, SILENCE, slotLines, STRANGER, TIRED } from "../data/cat-lines";
 import { copy } from "./copy";
 import { idsProblem, numberProblem, splitIds } from "./filter-values";
+import { itemCard } from "./item-card";
 import { searchFor, targetFrom } from "./page-address";
 import { curl, liveRequest } from "./request";
 import { readJson, summary } from "./response";
@@ -8,6 +10,8 @@ import { waitText } from "./wait";
 const KEY = "api-key";
 /** Milliseconds that the cat stays down at least. With a fast answer the gesture would not be seen. */
 const DUCK = 400;
+/** Milliseconds that the cat takes to hide, as in `Cat.module.css`. */
+const HIDE = 200;
 
 interface ErrorBody {
   error?: { message: string; details: { field: string; message: string }[] };
@@ -74,10 +78,17 @@ class RequestPanel extends HTMLElement {
   #running: AbortController | undefined;
   #duckedAt = 0;
   #rise: ReturnType<typeof setTimeout> | undefined;
+  #change: ReturnType<typeof setTimeout> | undefined;
+  #wears: string | null = null;
+  /** Whether the visitor prefers the JSON of the examples to their card. */
+  #prefersJson = false;
+  /** Whether the response on show came from the API and is not an example. */
+  #live = false;
 
   connectedCallback() {
     this.#target = this.dataset["target"] ?? "";
     this.#examples = JSON.parse(this.#find("[data-examples]").textContent);
+    this.#wears = itemCard(this.#target, this.#examples[this.#target])?.slot ?? null;
     const builder = document.querySelector<HTMLFormElement>("[data-builder]");
     this.#path = builder?.dataset["builder"];
     const pockets = document.querySelectorAll<HTMLInputElement>("input[name=pocket]");
@@ -158,6 +169,11 @@ class RequestPanel extends HTMLElement {
     this.#find("form").addEventListener("submit", (event) => {
       event.preventDefault();
       if (this.#submit.ariaDisabled !== "true") this.#run();
+    });
+    this.#find("[data-view]").addEventListener("click", () => {
+      const asJson = !this.#find("[data-card]").hidden;
+      if (!this.#live) this.#prefersJson = asJson;
+      this.#view(asJson);
     });
     this.#keepKey();
     this.#followScroll();
@@ -256,17 +272,81 @@ class RequestPanel extends HTMLElement {
           ? "No saved example for these filters. Enter your API key and run the live request."
           : "No saved example for these filters. Run the live request to see the response.",
       example,
+      false,
     );
   }
 
-  #show(status: string, body: unknown) {
+  #show(status: string, body: unknown, live = true) {
+    this.#live = live;
     this.#find("[data-status]").textContent = status;
     const json = this.#find("[data-json]");
     json.textContent = JSON.stringify(body, null, 2) ?? "";
-    json.hidden = body === undefined;
     json.scrollTop = 0;
+    const card = itemCard(this.#target, body);
+    if (card) {
+      this.#find("[data-card-name]").textContent = card.name;
+      this.#find("[data-card-kind]").textContent = card.kind;
+      this.#find("[data-card-description]").textContent = card.description;
+      this.#find<HTMLAnchorElement>("[data-card-wiki]").href = card.wikiUrl;
+      const facts = card.facts.map((fact) => {
+        const item = document.createElement("li");
+        item.textContent = fact;
+        return item;
+      });
+      this.#find("[data-card-facts]").replaceChildren(...facts);
+      this.#find("[data-card]").scrollTop = 0;
+    }
+    this.#find("[data-view]").hidden = !card;
+    this.#view(!card || live || this.#prefersJson);
+    json.hidden ||= body === undefined;
+    const { data } = (body ?? {}) as { data?: unknown[] };
+    const slot = card?.slot ?? null;
+    this.#dress(slot, data?.length === 0 ? NOTHING : (slotLines[slot ?? ""] ?? ""));
     this.#fail("");
     this.#clearKeyError();
+  }
+
+  #view(asJson: boolean) {
+    this.#find("[data-json]").hidden = !asJson;
+    this.#find("[data-card]").hidden = asJson;
+    this.#find("[data-view]").textContent = asJson ? "Show card" : "Show JSON";
+  }
+
+  /** Change what the cat has on. It ducks for it, unless a request already keeps it down. */
+  #dress(slot: string | null, line: string) {
+    // The arrow keys can pick another pocket before the cat has changed.
+    const changing = this.#change !== undefined;
+    clearTimeout(this.#change);
+    const change = () => {
+      this.#change = undefined;
+      for (const worn of this.querySelectorAll<SVGElement>("[data-worn]")) {
+        worn.toggleAttribute("data-off", worn.dataset["worn"] !== slot);
+      }
+      this.#say(line);
+    };
+    const same = slot === this.#wears;
+    this.#wears = slot;
+    if ((same && !changing) || this.#running) {
+      change();
+      return;
+    }
+    clearTimeout(this.#rise);
+    this.#duck(true);
+    this.#change = setTimeout(() => {
+      change();
+      if (!this.#running) this.#duck(false);
+    }, HIDE);
+  }
+
+  #say(line: string) {
+    const speech = this.#find("[data-speech]");
+    speech.textContent = line;
+    speech.hidden = !line;
+  }
+
+  #duck(down: boolean) {
+    const cat = this.#find("[data-cat]");
+    cat.classList.toggle(cat.dataset["ducked"] ?? "", down);
   }
 
   #clearKeyError() {
@@ -322,12 +402,14 @@ class RequestPanel extends HTMLElement {
       const left = response.headers.get("X-RateLimit-Remaining");
       this.#show(summary(`Response ${response.status}`, body, left), body);
       if (response.status === 401) {
+        this.#say(STRANGER);
         this.#keyError(
           key
             ? "The API did not accept this key. Check that you copied all of it."
             : "This API needs a key. Write yours above.",
         );
       } else if (response.status === 429) {
+        this.#say(TIRED);
         const period = response.headers.get("X-RateLimit-Daily-Remaining") === "0" ? "today" : "this minute";
         const wait = waitText(response.headers.get("Retry-After"));
         this.#fail(`This key has used its requests for ${period}. Try again in ${wait}.`);
@@ -341,6 +423,7 @@ class RequestPanel extends HTMLElement {
       if (running.signal.aborted) return;
       console.error(error);
       this.#show("No response", undefined);
+      this.#say(SILENCE);
       this.#fail("The API did not answer. Check your connection and run it again.");
     } finally {
       this.#running = undefined;
@@ -354,15 +437,13 @@ class RequestPanel extends HTMLElement {
     // A disabled button would lose the focus.
     this.#updateActions();
     button.textContent = busy ? "Running" : "Run live request";
-    const cat = this.#find("[data-cat]");
-    const ducked = cat.dataset["ducked"] ?? "";
     clearTimeout(this.#rise);
     if (busy) {
       this.#duckedAt = performance.now();
-      cat.classList.add(ducked);
+      this.#duck(true);
     } else {
       const left = DUCK - (performance.now() - this.#duckedAt);
-      this.#rise = setTimeout(() => cat.classList.remove(ducked), Math.max(0, left));
+      this.#rise = setTimeout(() => this.#duck(false), Math.max(0, left));
     }
   }
 }

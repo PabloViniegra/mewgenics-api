@@ -1,15 +1,19 @@
 ---
 import { origin } from "../data/origin";
 import { curl } from "../scripts/request";
+import { itemCard } from "../scripts/item-card";
 import { summary } from "../scripts/response";
 import Button from "./Button.astro";
 import Cat from "./Cat.astro";
 import { paws, toes } from "../drawings/cat";
+import { hanging } from "../drawings/worn";
 import catStyles from "./Cat.module.css";
 import Field from "./Field.astro";
+import ItemCard from "./ItemCard.astro";
 import Notice from "./Notice.astro";
 import Sheet from "./Sheet.astro";
 import styles from "./RequestPanel.module.css";
+import tones from "./SlotIcon.module.css";
 
 interface Props {
   /** Path and parameters of the first request. */
@@ -18,6 +22,7 @@ interface Props {
 }
 
 const { target, examples } = Astro.props;
+const card = itemCard(target, examples[target]);
 const keyRequired = import.meta.env.PUBLIC_API_KEY_REQUIRED === "true";
 ---
 
@@ -29,10 +34,17 @@ const keyRequired = import.meta.env.PUBLIC_API_KEY_REQUIRED === "true";
   data-target={target}
 >
   <div class={styles.request}>
-    <Cat />
+    <Cat wears={card?.slot ?? null} />
     <Sheet tone="white" class={styles.sheet}>
       <svg class={catStyles.paws} viewBox="0 0 134 34" aria-hidden="true">
         <path d={paws}></path><path class={catStyles.fine} d={toes}></path>
+        {
+          Object.entries(hanging).map(([slot, shapes]) => (
+            <g class={catStyles.worn} data-worn={slot} data-off={card?.slot !== slot || undefined}>
+              {shapes.map(({ tone, d }) => <path class={tones[tone]} d={d} />)}
+            </g>
+          ))
+        }
       </svg>
       <pre
         class={styles.curl}
@@ -62,12 +74,19 @@ const keyRequired = import.meta.env.PUBLIC_API_KEY_REQUIRED === "true";
     <span data-message></span> <a href="/account" data-account-link data-get-key hidden>Get a free key</a>
   </Notice>
   <Sheet tone="night" class={styles.response}>
-    <p class={styles.status} role="status" data-status>{summary("Example response", examples[target])}</p>
+    <div class={styles.heading}>
+      <p class={styles.status} role="status" data-status>{summary("Example response", examples[target])}</p>
+      <Button kind="quiet" data-view hidden={!card}>Show JSON</Button>
+    </div>
+    <div class={styles.card} tabindex="0" role="region" aria-label="Item card" data-card hidden={!card}>
+      <ItemCard card={card} />
+    </div>
     <pre
       class={styles.json}
       tabindex="0"
       role="region"
       aria-label="Response body"
+      hidden={Boolean(card)}
       data-json>{JSON.stringify(examples[target], null, 2)}</pre>
   </Sheet>
   <Sheet tone="white" class={styles.bar} hidden data-bar>

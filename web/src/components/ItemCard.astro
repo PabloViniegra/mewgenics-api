@@ -1,0 +1,19 @@
+---
+import type { Card } from "../scripts/item-card";
+import Sheet from "./Sheet.astro";
+import styles from "./ItemCard.module.css";
+
+interface Props {
+  card: Card | undefined;
+}
+
+const { card } = Astro.props;
+---
+
+<Sheet class={styles.card}>
+  <p class={styles.name} data-card-name>{card?.name}</p>
+  <p><code data-card-kind>{card?.kind}</code></p>
+  <p class={styles.description} data-card-description>{card?.description}</p>
+  <ul class={styles.facts} data-card-facts>{card?.facts.map((fact) => <li>{fact}</li>)}</ul>
+  <p class={styles.source}><a href={card?.wikiUrl} data-card-wiki>See it in the wiki</a></p>
+</Sheet>
