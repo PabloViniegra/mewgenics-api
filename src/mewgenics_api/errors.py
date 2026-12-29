@@ -38,6 +38,10 @@ def _respond(
     return JSONResponse(body.model_dump(), status, headers)
 
 
+def body_too_large() -> JSONResponse:
+    return _respond(413, "Content Too Large", [])
+
+
 def _http_error(_: Request, error: HTTPException) -> JSONResponse:
     headers = dict(error.headers) if error.headers else None
     return _respond(error.status_code, error.detail, [], headers)

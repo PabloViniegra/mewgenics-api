@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { test } from "node:test";
-import { curl, liveRequest } from "../src/scripts/request.ts";
+import { curl, keepKey, liveRequest } from "../src/scripts/request.ts";
 
 const ORIGIN = "https://api.example";
 
@@ -47,3 +47,26 @@ for (const text of ["it's", "$(id) `id` $KEY", 'a "b" \\ c', "a&b=c;d|e", "'; ec
     assert.deepEqual(run(target).slice(2, 4), ["--data-urlencode", `q=${text}`]);
   });
 }
+
+test("returning to a cached page masks the current key and clears a signed-out key", () => {
+  const page = new EventTarget();
+  let stored: string | null = "first";
+  Object.assign(globalThis, { window: page, sessionStorage: { getItem: () => stored } });
+  const key = Object.assign(new EventTarget(), { type: "password", value: "" });
+  const reveal = Object.assign(new EventTarget(), { textContent: "Show key" });
+  keepKey(key, reveal);
+  reveal.dispatchEvent(new Event("click"));
+  assert.equal(key.type, "text");
+  assert.equal(key.value, "first");
+
+  const back = () => page.dispatchEvent(Object.assign(new Event("pageshow"), { persisted: true }));
+  stored = "second";
+  back();
+  assert.equal(key.value, "second");
+  assert.equal(key.type, "password");
+  assert.equal(reveal.textContent, "Show key");
+
+  stored = null;
+  back();
+  assert.equal(key.value, "");
+});

@@ -113,6 +113,21 @@ gcloud run deploy mewgenics-api --image=us-docker.pkg.dev/cloudrun/container/hel
 
 Deployments only change the image. To change the configuration, use `gcloud run services update`.
 
+The container disables Uvicorn access logs because OAuth callback URLs carry a code and state.
+Cloud Run creates its own [request logs](https://docs.cloud.google.com/run/docs/logging).
+Before enabling sign-in, add this exclusion to the `_Default` sink and any other sink that
+stores or exports these requests in Cloud Logging's Logs Router:
+
+```text
+resource.type="cloud_run_revision"
+resource.labels.service_name="mewgenics-api"
+log_id("run.googleapis.com/requests")
+httpRequest.requestUrl =~ "/auth/(github|discord)/callback"
+```
+
+Check that a test sign-in leaves no callback URL in those destinations. Apply the same rule
+to any proxy that records request URLs.
+
 ### 5. Deployments from GitHub
 
 Only workflows on the `main` branch of this repository can act as the `deploy` account:

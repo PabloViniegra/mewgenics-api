@@ -88,3 +88,31 @@ test("trying again shows the loading state and then moves the focus to the resul
   assert.deepEqual(desk.shown, ["failed"]);
   assert.equal(desk.querySelector("[data-view]:not([hidden]) [data-landing]")!.focused, 1);
 });
+
+for (const [action, status, signedOut] of [
+  ["log-out", 204, true],
+  ["delete", 204, true],
+  ["delete", 404, false],
+  ["log-out", 401, true],
+  ["load", 401, true],
+] as const) {
+  test(`${action} ${status} leaves the key only if still signed in`, async (t) => {
+    const storage = new Map([["api-key", "dummy"]]);
+    t.mock.method(sessionStorage, "removeItem", (name: string) => storage.delete(name));
+    const desk = new AccountDesk();
+    desk.connectedCallback();
+    if (action !== "load") {
+      await answer(Response.json({ name: "Ana", keys: [] }));
+      const dialog = Object.assign(desk.querySelector("dialog")!, { showModal() {}, returnValue: "" });
+      desk.querySelector(`[data-${action}]`)!.dispatchEvent(new Event("click"));
+      if (action === "delete") {
+        dialog.returnValue = "yes";
+        dialog.dispatchEvent(new Event("close"));
+        await settle();
+      }
+    }
+    await answer(new Response(null, { status }));
+    assert.deepEqual(desk.shown, [signedOut ? "signed-out" : "signed-in"]);
+    assert.equal(storage.has("api-key"), !signedOut);
+  });
+}
