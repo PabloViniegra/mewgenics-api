@@ -1,5 +1,6 @@
 import { copy } from "./copy.ts";
 import { requestReturn } from "./page-address.ts";
+import { API_KEY_STORAGE } from "./request.ts";
 import { waitText } from "./wait.ts";
 
 interface Key {
@@ -109,6 +110,13 @@ class AccountDesk extends HTMLElement {
   }
 
   #show(view: View) {
+    if (view === "signed-out") {
+      try {
+        sessionStorage.removeItem(API_KEY_STORAGE);
+      } catch (error) {
+        console.warn("This browser does not let the page clear the API key.", error);
+      }
+    }
     for (const element of this.querySelectorAll<HTMLElement>("[data-view]")) {
       element.hidden = element.dataset["view"] !== view;
     }
@@ -237,7 +245,9 @@ class AccountDesk extends HTMLElement {
         ...(body && { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
       });
       // Another tab may have revoked the key already.
-      if (response.ok || (method === "DELETE" && response.status === 404)) return response;
+      if (response.ok || (method === "DELETE" && path.startsWith("/auth/keys/") && response.status === 404)) {
+        return response;
+      }
       const ended = response.status === 401;
       if (ended) this.#leave();
       this.#tell(problem(response), ended ? NOTICE : notice);

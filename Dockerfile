@@ -20,4 +20,4 @@ USER app
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s CMD ["python", "-c", \
     "import os, urllib.request as r; r.urlopen(f'http://127.0.0.1:{os.environ[\"PORT\"]}/health')"]
-CMD ["sh", "-c", "exec uvicorn --factory mewgenics_api.app:create_app --host 0.0.0.0 --port $PORT"]
+CMD ["sh", "-c", "exec uvicorn --no-access-log --factory mewgenics_api.app:create_app --host 0.0.0.0 --port $PORT"]

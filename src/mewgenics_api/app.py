@@ -16,7 +16,7 @@ from mewgenics_api.accounts.service import Accounts, accounts_from_env
 from mewgenics_api.catalog.router import details, lists
 from mewgenics_api.catalog.store import CatalogStore
 from mewgenics_api.docs import router as docs_router
-from mewgenics_api.errors import add_error_handlers
+from mewgenics_api.errors import add_error_handlers, body_too_large
 
 DEFAULT_DATABASE = "data/mewgenics.sqlite"
 
@@ -42,6 +42,9 @@ async def _limit_headers(
     request: Request, call_next: Callable[[Request], Awaitable[Response]]
 ) -> Response:
     response = await call_next(request)
+    # Starlette can send a plain-text 413 before our exception handlers run.
+    if response.status_code == 413:
+        return body_too_large()
     response.headers.update(getattr(request.state, "limit_headers", {}))
     return response
 

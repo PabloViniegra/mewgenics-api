@@ -4,11 +4,10 @@ import { idsProblem, numberProblem, splitIds } from "./filter-values";
 import { itemCard } from "./item-card";
 import { outfit } from "./outfit";
 import { searchFor, targetFrom } from "./page-address";
-import { curl, liveRequest } from "./request";
+import { curl, keepKey, liveRequest } from "./request";
 import { readJson, summary } from "./response";
 import { waitText } from "./wait";
 
-const KEY = "api-key";
 /** Milliseconds that the cat stays down at least. With a fast answer the gesture would not be seen. */
 const DUCK = 400;
 /** Milliseconds that the cat takes to hide, as in `Cat.module.css`. */
@@ -176,7 +175,13 @@ class RequestPanel extends HTMLElement {
       if (!this.#live) this.#prefersJson = asJson;
       this.#view(asJson);
     });
-    this.#keepKey();
+    keepKey(this.#key, this.#find("[data-reveal]"));
+    this.#key.addEventListener("input", () => {
+      if (this.#key.ariaInvalid === "true") {
+        this.#clearKeyError();
+        this.#fail("");
+      }
+    });
     this.#followScroll();
 
     const names = [...(builder?.elements ?? [])].map((control) => control.getAttribute("name") ?? "");
@@ -197,29 +202,6 @@ class RequestPanel extends HTMLElement {
         clearUndo();
         open(target);
       }
-    });
-  }
-
-  /** Keep the key while the tab is open, so that another page does not ask for it again. */
-  #keepKey() {
-    const key = this.#key;
-    try {
-      key.value = sessionStorage.getItem(KEY) ?? "";
-      key.addEventListener("input", () => sessionStorage.setItem(KEY, key.value.trim()));
-    } catch (error) {
-      console.warn("This browser does not let the page keep the key.", error);
-    }
-    key.addEventListener("input", () => {
-      if (key.ariaInvalid === "true") {
-        this.#clearKeyError();
-        this.#fail("");
-      }
-    });
-    const reveal = this.#find("[data-reveal]");
-    reveal.addEventListener("click", () => {
-      const masked = key.type === "password";
-      key.type = masked ? "text" : "password";
-      reveal.textContent = masked ? "Hide key" : "Show key";
     });
   }
 

@@ -286,7 +286,8 @@ def delete_account(accounts: Service, account: CurrentAccount) -> Response:
 @router.post(
     "/keys",
     status_code=201,
-    responses=ACCOUNT_ERRORS | {409: {"model": ErrorResponse}},
+    max_body_size=1024,
+    responses=ACCOUNT_ERRORS | {409: {"model": ErrorResponse}, 413: {"model": ErrorResponse}},
     dependencies=[*FROM_WEBSITE, Depends(_allow_change)],
 )
 def create_key(accounts: Service, account: CurrentAccount, new: NewKey) -> CreatedKey:

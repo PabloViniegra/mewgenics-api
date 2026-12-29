@@ -86,7 +86,7 @@ You need [uv](https://docs.astral.sh/uv/), which also installs Python 3.13 if it
 ```sh
 uv sync
 uv run mewgenics-ingest build
-uv run uvicorn --factory mewgenics_api.app:create_app
+uv run uvicorn --no-access-log --factory mewgenics_api.app:create_app
 ```
 
 `MEWGENICS_DATABASE` changes the path of the database, `data/mewgenics.sqlite` by default. Restart

@@ -26,3 +26,11 @@ node_modules/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# AI
+.claude/
+.agents/
+skills-lock.json
+
+# Local HyperFrames demo
+/demo/

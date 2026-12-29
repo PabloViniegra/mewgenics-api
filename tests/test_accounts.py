@@ -1,7 +1,8 @@
+import asyncio
 import hashlib
 import json
 from base64 import urlsafe_b64encode
-from collections.abc import Callable
+from collections.abc import AsyncIterator, Callable
 from datetime import UTC, date, datetime
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -292,6 +293,37 @@ def test_key_is_shown_once_and_stored_hashed(client: TestClient, store: MemorySt
     assert client.get("/auth/account").json()["keys"] == [created]
     assert key not in repr(store.accounts)
     assert store.accounts["github:7"].keys[0].digest == tokens.digest(key)
+
+
+def test_key_body_limit(client: TestClient) -> None:
+    headers = ORIGIN | {"Content-Type": "application/json"}
+    body = b'{"name":"bot"}'.ljust(1024)
+    response = client.post("/auth/keys", headers=headers, content=body + b" ")
+    assert response.status_code == 413
+    assert response.json()["error"]["details"] == []
+    assert response.headers["Cache-Control"] == "no-store"
+    sign_in(client)
+    assert client.post("/auth/keys", headers=headers, content=body).status_code == 201
+
+
+def test_key_body_limit_counts_chunks(database: Path, accounts: Accounts) -> None:
+    async def chunks() -> AsyncIterator[bytes]:
+        yield b'{"name":"bot"}'.ljust(512)
+        yield b" " * 513
+        pytest.fail("The API kept reading after the body exceeded the limit")
+
+    async def send() -> httpx.Response:
+        # TestClient joins the chunks before the application sees them.
+        transport = httpx.ASGITransport(app=create_app(database, accounts))
+        async with httpx.AsyncClient(transport=transport, base_url=SITE) as client:
+            headers = ORIGIN | {"Content-Type": "application/json"}
+            return await client.post("/auth/keys", headers=headers, content=chunks())
+
+    response = asyncio.run(send())
+    assert "content-length" not in response.request.headers
+    assert response.status_code == 413
+    assert response.json()["error"]["details"] == []
+    assert response.headers["Cache-Control"] == "no-store"
 
 
 def test_key_limits_and_names(client: TestClient) -> None:
