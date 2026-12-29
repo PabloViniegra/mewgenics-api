@@ -98,13 +98,14 @@ They are off by default, and a copy for yourself does not need them. When they a
 request needs a key in the `X-API-Key` header:
 
 - Users sign in with GitHub or Discord at `/auth/github/login` or `/auth/discord/login`.
+- Sessions last 7 days. Logging out ends them in every browser and does not affect the keys.
 - Each account can have 3 keys. A key is shown once; only its hash is stored.
 - Each key allows 60 requests per minute and 5,000 per UTC day. Responses say what is left in the
   `X-RateLimit-*` headers, and a 429 says when to retry in `Retry-After`. Replacing a key does not
   reset its limits.
-- The account stores the id and name from the provider, never the email. Users can delete it, which
-  revokes its keys. The daily request counters keep only that id; Firestore deletes them, usually
-  within a day after they expire at midnight UTC.
+- The account stores the id and name from the provider and a random session value, never the email.
+  Users can delete it, which revokes its keys. The daily request counters keep only that id;
+  Firestore deletes them, usually within a day after they expire at midnight UTC.
 
 To try it, register an OAuth application in [GitHub](https://github.com/settings/applications/new)
 and in [Discord](https://discord.com/developers/applications). Their callback addresses are

@@ -103,7 +103,7 @@ class AccountDesk extends HTMLElement {
     await this.#load();
     const address = new URL(location.href);
     if (address.searchParams.get("error") !== "sign_in_failed") return;
-    this.#tell("The sign-in did not finish. Try again.");
+    this.#tell("The sign-in did not finish. Try again in a moment.");
     address.searchParams.delete("error");
     history.replaceState(null, "", address);
   }

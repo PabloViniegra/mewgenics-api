@@ -1,5 +1,6 @@
 """What the accounts need from a database."""
 
+import secrets
 from dataclasses import dataclass
 from datetime import date, datetime
 from typing import Protocol
@@ -38,6 +39,8 @@ class Account:
     name: str
     created_at: datetime
     keys: tuple[Key, ...] = ()
+    session: str = ""
+    """Its cookies must carry this value. Empty in accounts that predate it."""
 
 
 @dataclass(frozen=True)
@@ -51,6 +54,10 @@ class KeyOwner:
         return f"{self.account_id}:{self.slot}"
 
 
+def new_session() -> str:
+    return secrets.token_urlsafe(16)
+
+
 def free_slot(keys: tuple[Key, ...]) -> int:
     used = {key.slot for key in keys}
     for slot in range(1, MAX_KEYS + 1):
@@ -62,8 +69,12 @@ def free_slot(keys: tuple[Key, ...]) -> int:
 class AccountStore(Protocol):
     def account(self, account_id: str) -> Account | None: ...
 
-    def save_login(self, account_id: str, name: str, now: datetime) -> None:
+    def save_login(self, account_id: str, name: str, now: datetime) -> Account:
         """Create the account, or update its name."""
+        ...
+
+    def end_sessions(self, account_id: str) -> None:
+        """Replace the session of the account, if it still exists."""
 
     def delete_account(self, account_id: str) -> None:
         """Delete the account and its keys."""

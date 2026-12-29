@@ -1,13 +1,20 @@
 """Accounts in Firestore."""
 
 from collections.abc import Iterator
-from contextlib import contextmanager
-from dataclasses import asdict
+from contextlib import contextmanager, suppress
+from dataclasses import asdict, replace
 from datetime import UTC, date, datetime, time, timedelta
 from typing import Any
 
-from google.api_core.exceptions import Aborted, GoogleAPICallError, RetryError
-from google.api_core.retry import Retry
+from google.api_core.exceptions import (
+    Aborted,
+    GoogleAPICallError,
+    NotFound,
+    ResourceExhausted,
+    RetryError,
+    ServiceUnavailable,
+)
+from google.api_core.retry import Retry, if_exception_type
 from google.cloud import firestore
 
 from mewgenics_api.accounts.store import (
@@ -17,10 +24,59 @@ from mewgenics_api.accounts.store import (
     KeyOwner,
     StoreUnavailable,
     free_slot,
+    new_session,
 )
 
 # The client waits for minutes by default, which would exhaust the request threads.
 CALL: dict[str, Any] = {"timeout": 5, "retry": Retry(timeout=5)}
+# The client retries a commit only after these errors, fewer than for the other calls.
+COMMIT: dict[str, Any] = {
+    "timeout": 5,
+    "retry": Retry(if_exception_type(ResourceExhausted, ServiceUnavailable), timeout=5),
+}
+
+
+class _Transaction(firestore.Transaction):
+    """The client has no public way to limit how long these three calls wait."""
+
+    def _begin(self, retry_id: bytes | None = None) -> None:
+        answer = self._client._firestore_api.begin_transaction(
+            request={
+                "database": self._client._database_string,
+                "options": self._options_protobuf(retry_id),
+            },
+            metadata=self._client._rpc_metadata,
+            **CALL,
+        )
+        self._id = answer.transaction
+
+    def _rollback(self) -> None:
+        # The client also rolls back when the transaction could not begin, and that would hide why.
+        if not self.in_progress:
+            return
+        try:
+            self._client._firestore_api.rollback(
+                request={"database": self._client._database_string, "transaction": self._id},
+                metadata=self._client._rpc_metadata,
+                **CALL,
+            )
+        finally:
+            self._clean_up()
+
+    def _commit(self) -> list[Any]:
+        answer = self._client._firestore_api.commit(
+            request={
+                "database": self._client._database_string,
+                "writes": self._write_pbs,
+                "transaction": self._id,
+            },
+            metadata=self._client._rpc_metadata,
+            **COMMIT,
+        )
+        self._clean_up()
+        self.write_results = list(answer.write_results)
+        self.commit_time = answer.commit_time
+        return self.write_results
 
 
 @contextmanager
@@ -41,7 +97,7 @@ def _account(snapshot: Any) -> Account | None:
     if data is None:
         return None
     keys = tuple(Key(**key) for key in data["keys"])
-    return Account(snapshot.id, data["name"], data["created_at"], keys)
+    return Account(snapshot.id, data["name"], data["created_at"], keys, data.get("session", ""))
 
 
 class FirestoreStore:
@@ -62,18 +118,28 @@ class FirestoreStore:
         return _account(self._account_ref(account_id).get(**CALL))
 
     @_available()
-    def save_login(self, account_id: str, name: str, now: datetime) -> None:
+    def save_login(self, account_id: str, name: str, now: datetime) -> Account:
         ref = self._account_ref(account_id)
 
         @firestore.transactional
-        def save(transaction: firestore.Transaction) -> None:
+        def save(transaction: firestore.Transaction) -> Account:
             account = _account(ref.get(transaction=transaction, **CALL))
             if account is None:
-                transaction.create(ref, {"name": name, "created_at": now, "keys": []})
+                account = Account(account_id, name, now, session=new_session())
+                content = {"name": name, "created_at": now, "keys": [], "session": account.session}
+                transaction.create(ref, content)
             elif account.name != name:
                 transaction.update(ref, {"name": name})
+            return replace(account, name=name)
 
-        save(self._db.transaction())
+        saved: Account = save(_Transaction(self._db))
+        return saved
+
+    @_available()
+    def end_sessions(self, account_id: str) -> None:
+        # Deleting the account has already ended them.
+        with suppress(NotFound):
+            self._account_ref(account_id).update({"session": new_session()}, **CALL)
 
     @_available()
     def delete_account(self, account_id: str) -> None:
@@ -88,7 +154,7 @@ class FirestoreStore:
                 transaction.delete(self._key_ref(key.digest))
             transaction.delete(ref)
 
-        delete(self._db.transaction())
+        delete(_Transaction(self._db))
 
     @_available()
     def add_key(self, account_id: str, digest: str, name: str, hint: str, now: datetime) -> Key:
@@ -104,7 +170,7 @@ class FirestoreStore:
             transaction.create(self._key_ref(digest), asdict(KeyOwner(account_id, key.slot)))
             return key
 
-        added: Key = add(self._db.transaction())
+        added: Key = add(_Transaction(self._db))
         return added
 
     @_available()
@@ -124,7 +190,7 @@ class FirestoreStore:
             transaction.delete(self._key_ref(removed.digest))
             return removed
 
-        result: Key | None = remove(self._db.transaction())
+        result: Key | None = remove(_Transaction(self._db))
         return result
 
     @_available()

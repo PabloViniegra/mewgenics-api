@@ -106,6 +106,7 @@ def require_key(
 KEY_ERRORS: dict[int | str, dict[str, object]] = {
     401: {"model": ErrorResponse},
     429: {"model": ErrorResponse},
+    503: {"model": ErrorResponse},
 }
 
 
@@ -168,6 +169,9 @@ def callback(
         or not code
     ):
         return failed
+    if not accounts.sign_ins.acquire(blocking=False):
+        log.warning("Sign-in refused: too many at once")
+        return failed
     try:
         identity = oauth.identify(
             accounts.http,
@@ -180,23 +184,39 @@ def callback(
     except SignInFailed as error:
         log.warning("Sign-in failed: %s", error)
         return failed
+    finally:
+        accounts.sign_ins.release()
 
-    accounts.store.save_login(identity.account_id, identity.name, accounts.now())
+    account = accounts.store.save_login(identity.account_id, identity.name, accounts.now())
     response = RedirectResponse(page, 303)
-    _set_cookie(response, accounts, "session", {"account": identity.account_id}, SESSION_SECONDS)
+    content = {"account": account.id, "session": account.session}
+    _set_cookie(response, accounts, "session", content, SESSION_SECONDS)
     return response
 
 
 # Account management
 
 
-def _current_account(request: Request, response: Response, accounts: Service) -> Account:
+def _signed_in(request: Request, accounts: Service) -> Account | None:
+    cookie = _read_cookie(request, accounts, "session")
+    if cookie is None:
+        return None
+    # Cookies from before sessions had a value belong to accounts without one.
+    account_id, session = cookie["account"], cookie.get("session", "")
+    # Counted per session, so that an ended one cannot use up the requests of the owner.
+    quota = accounts.account_requests.spend(f"{account_id}:{session}")
+    _refuse_over(quota, "Too many requests")
+    account = accounts.store.account(account_id)
+    return account if account and account.session == session else None
+
+
+SignedIn = Annotated[Account | None, Depends(_signed_in)]
+
+
+def _current_account(response: Response, account: SignedIn) -> Account:
     response.headers["Cache-Control"] = "no-store"
-    session = _read_cookie(request, accounts, "session")
-    if session:
-        _refuse_over(accounts.account_requests.spend(session["account"]), "Too many requests")
-        if account := accounts.store.account(session["account"]):
-            return account
+    if account:
+        return account
     raise HTTPException(401, "Sign in first", {"WWW-Authenticate": "Cookie"})
 
 
@@ -214,7 +234,7 @@ def _allow_change(accounts: Service, account: CurrentAccount) -> None:
 
 
 ACCOUNT_ERRORS: dict[int | str, dict[str, object]] = {
-    status: {"model": ErrorResponse} for status in (401, 403, 429)
+    status: {"model": ErrorResponse} for status in (401, 403, 429, 503)
 }
 
 
@@ -228,9 +248,16 @@ def _signed_out() -> Response:
     return response
 
 
-@router.post("/logout", status_code=204, dependencies=FROM_WEBSITE)
-def logout() -> Response:
-    """Sign out of this browser."""
+@router.post(
+    "/logout",
+    status_code=204,
+    responses={status: {"model": ErrorResponse} for status in (403, 429, 503)},
+    dependencies=FROM_WEBSITE,
+)
+def logout(accounts: Service, account: SignedIn) -> Response:
+    """Sign out of every browser."""
+    if account:
+        accounts.store.end_sessions(account.id)
     return _signed_out()
 
 

@@ -107,8 +107,8 @@ Keep the generated SQLite database, secrets, `.env` files, and personal data out
 ## Account rules
 
 - Without `MEWGENICS_ACCOUNTS=true` the API must work with no accounts, keys or Firestore.
-- Store only the provider id, the name and key hashes. Never store or log emails, access tokens or
-  whole keys.
+- Store only the provider id, the name, a random session value and key hashes. Never store or log
+  emails, access tokens or whole keys.
 - Requests that change something need the session cookie and the `Origin` of the website.
 - The cookie must be called `__session`: Firebase Hosting drops any other.
 - Limits live in memory, so the service runs as one instance. Every new Firestore read or write per
