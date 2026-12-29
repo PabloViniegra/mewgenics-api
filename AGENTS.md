@@ -30,6 +30,22 @@ you touched `ingest/` or `catalog/`, run `build` too. If you touched `accounts/`
 emulator (see `ci.yml`) and run the tests with `FIRESTORE_EMULATOR_HOST` set; without it they skip
 Firestore.
 
+## Git workflow
+
+1. Start with `git status --short --branch`. Check the working tree and index with `git diff` and
+   `git diff --cached`. Preserve any existing changes outside the task, including staged changes.
+2. For work headed to a pull request, branch from an up-to-date `origin/main`. Open the PR
+   against `main` when authorized and include what changed and how you verified it.
+3. Run the relevant checks in [Commands](#commands). When authorized to commit, stage only the
+   intended paths or hunks and review the staged diff. Use Conventional Commits without AI
+   attribution. Keep Git hooks enabled and follow `~/.codex/references/ponytail-precommit.md`
+   before committing or pushing.
+4. Push only when authorized and never force-push. GitHub blocks deletion and force pushes on
+   `main`. Updates to `main` can deploy to production. The weekly data refresh pushes its snapshot
+   directly to `main` and invokes the deployment workflow itself.
+
+Keep the generated SQLite database, secrets, `.env` files, and personal data out of commits.
+
 ## Layout
 
 - `src/mewgenics_api/app.py`: creates the FastAPI application.
@@ -114,10 +130,7 @@ Firestore.
 - Cover behaviour changes with a test, using real wiki samples for parsing.
 - Tests must not use the network. Run `download` only when fresh data is needed, and keep its
   delays between requests: the wiki is a community service.
-- Do not edit `data/raw/` by hand or commit the SQLite file.
-- Never commit secrets, `.env` files or personal data.
-- Commit or push only when asked. Use Conventional Commits, without AI attribution, and never
-  bypass hooks or force-push.
+- Do not edit `data/raw/` by hand.
 
 ## Licences
 

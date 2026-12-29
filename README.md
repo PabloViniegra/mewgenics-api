@@ -180,6 +180,10 @@ ORDER BY r.name;
 
 ## Development
 
+Open pull requests against `main` and use Conventional Commits. Include what changed and how
+you verified it. Report bugs through [GitHub Issues](https://github.com/PabloViniegra/mewgenics-api/issues)
+and follow the [security policy](SECURITY.md) for vulnerabilities.
+
 ```sh
 uv run pytest
 uv run ruff check
