@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { searchFor, targetFrom } from "../src/scripts/page-address.ts";
+import { requestReturn, searchFor, targetFrom } from "../src/scripts/page-address.ts";
 
 const ITEMS = "/v1/items";
 const INITIAL = "/v1/items?slot=neck&limit=1";
@@ -35,4 +35,15 @@ test("a page without filters keeps its pocket", () => {
 test("parameters of others do not change the request", () => {
   assert.equal(targetFrom("?utm_source=forum", ITEMS, FILTERS, []), undefined);
   assert.equal(targetFrom("?utm_source=forum&slot=head", ITEMS, FILTERS, []), "/v1/items?slot=head");
+});
+
+test("returning from key creation preserves the reference page and filters", () => {
+  const origin = "https://api.example";
+  assert.equal(
+    requestReturn("/items/?q=rifle&slot=weapon#filters", origin, ["/", "/items"]),
+    "/items/?q=rifle&slot=weapon#request",
+  );
+  for (const address of ["//[", "//elsewhere.example/items", "/\\elsewhere.example/items", "/auth/logout"]) {
+    assert.equal(requestReturn(address, origin, ["/", "/items"]), undefined);
+  }
 });

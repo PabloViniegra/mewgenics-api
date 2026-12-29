@@ -286,13 +286,13 @@ Resources that divide in one way only use a list of labelled pockets, with the s
 
 ### Request panel
 
-A white sheet with the request and a quiet "Copy" button, the key field, the green button and a night sheet with the response. The example response is in the page from the start, so it works without a key. Its heading says whether the body is an example or a live response, with its status, the matches of a list and the requests left. Below 75rem the response has a fixed height, so that the filters under it do not move.
+A white sheet with the request and a quiet "Copy" button, the key field, the green button and a night sheet with the response. The heading identifies an example or a live response, with its status, the matches of a list and the requests left. Examples are available without a key. A request without an example shows a short status message. Below 75rem the response body has a fixed height when present.
 
-The key is masked, with a quiet "Show key" button, and stays in the tab until it closes. The link to get a key is in the hint, and in the notice when the API asks for one. The address of the page keeps the request, so it survives a reload and can be shared; the first request of a page leaves the address clean.
+The key is masked, with a quiet "Show key" button, and stays in the tab until it closes. The hosted site asks for a key before running a live request. The link to get a key carries the reference page and filters so the visitor can return after creating one. The address of the page keeps the request, so it survives a reload and can be shared. The first request of a page leaves the address clean.
 
 ### Request bar
 
-A white sheet fixed to the bottom of the window while the request panel is out of view: the request in one line, "Copy" and a link to the panel. It has no green button. The page scrolls focused controls clear of it. It leaves when the window is under 24rem high, as with a high zoom.
+A white sheet fixed to the bottom of the window after scrolling past the request panel. It shows the request in one line, "Copy" and a link to the panel. Below 40rem it shows just the link. The page scrolls focused controls clear of it. It leaves when the window is under 24rem high, as with a high zoom.
 
 ### Field
 
@@ -310,7 +310,7 @@ Entries with their record counts aligned on the right. The current page is a bol
 
 One row per filter, separated by `rule` lines: the parameter, its meaning and a control with the real values. Changing one rewrites the request, and picking a pocket fills in the form. On narrow screens each filter becomes a small block. A filter has a meaning only when its name and values do not say it.
 
-A value that the API would refuse, or an id that matches nothing, stays out of the request. When the field is left it gets the thicker line and a bold sentence below that says so.
+An invalid value blocks copying and running the request. When the field is left it gets the thicker line and a bold sentence explaining how to correct it. Presets replace the current filters and offer one undo.
 
 ### Fields
 

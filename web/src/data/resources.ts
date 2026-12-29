@@ -38,9 +38,10 @@ export interface ResourcePage {
   picked: string;
   /** Response of each target. */
   examples: Record<string, unknown>;
+  recordPath: string;
 }
 
-interface Definition extends Omit<ResourcePage, "pockets" | "examples" | "picked"> {
+interface Definition extends Omit<ResourcePage, "pockets" | "examples" | "picked" | "recordPath"> {
   /** Name of the resource in the database. */
   resource: string;
   picked: Record<string, string>;
@@ -91,6 +92,8 @@ function withCommon(own: Filter[], sorts: string[] = []): Filter[] {
 function page({ resource, pockets, picked, ...rest }: Definition): ResourcePage {
   const { row, column, ...texts } = pockets;
   const examples: Record<string, unknown> = {};
+  const first = firstMatch(resource, picked).data[0] ?? firstMatch(resource, {}).data[0];
+  if (!first) throw new Error(`The database has no records for ${resource}.`);
 
   // The parameters follow the order of the filters, as they do when the form writes them.
   function targetOf(values: Record<string, string>): string {
@@ -123,6 +126,7 @@ function page({ resource, pockets, picked, ...rest }: Definition): ResourcePage 
     },
     picked: targetOf(picked),
     examples,
+    recordPath: `/v1/${rest.slug}/${encodeURIComponent(first.id)}`,
   };
 }
 
@@ -153,6 +157,7 @@ const classes: ResourcePage = {
     })),
   },
   picked: "/v1/classes/mage",
+  recordPath: "/v1/classes/mage",
   examples: {
     "/v1/classes?limit=1": firstMatch("classes", {}),
     ...Object.fromEntries(CLASSES.map((id) => [`/v1/classes/${id}`, one("classes", id)])),

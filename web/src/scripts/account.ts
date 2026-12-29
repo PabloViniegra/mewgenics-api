@@ -1,4 +1,5 @@
 import { copy } from "./copy";
+import { requestReturn } from "./page-address";
 import { waitText } from "./wait";
 
 interface Key {
@@ -18,6 +19,7 @@ type View = "loading" | "failed" | "no-accounts" | "signed-out" | "signed-in";
 const NOTICE = "[data-notice]";
 const CREATE_NOTICE = "[data-create-notice]";
 const NO_ANSWER = "The API did not answer. Check your connection and try again.";
+const REQUEST_RETURN = "request-return";
 
 /** What to tell the visitor about an answer that is not the expected one. */
 function problem(response: Response): string {
@@ -44,6 +46,7 @@ class AccountDesk extends HTMLElement {
   #created = "";
 
   connectedCallback() {
+    this.#returnLink();
     this.#find("[data-retry]").addEventListener("click", async () => {
       await this.#load();
       this.querySelector<HTMLElement>("[data-view]:not([hidden]) [data-landing]")?.focus();
@@ -66,6 +69,28 @@ class AccountDesk extends HTMLElement {
       this.#tell("", CREATE_NOTICE);
     });
     this.#start();
+  }
+
+  #returnLink() {
+    const address = new URL(location.href);
+    const paths: string[] = JSON.parse(this.dataset["requestPaths"] ?? "[]");
+    const from = (value: string | null) => requestReturn(value, address.origin, paths);
+    let target = from(address.searchParams.get("from"));
+    try {
+      target ??= from(sessionStorage.getItem(REQUEST_RETURN));
+      sessionStorage.removeItem(REQUEST_RETURN);
+      if (target) {
+        const request = target;
+        address.searchParams.set("from", request);
+        history.replaceState(history.state, "", address);
+        for (const link of this.querySelectorAll("[data-sign-in-link]")) {
+          link.addEventListener("click", () => sessionStorage.setItem(REQUEST_RETURN, request));
+        }
+      }
+    } catch (error) {
+      console.warn("This browser does not let the page keep the return link.", error);
+    }
+    if (target) this.#find<HTMLAnchorElement>("[data-return-request]").href = target;
   }
 
   #find<Element extends HTMLElement>(selector: string): Element {

@@ -1,4 +1,5 @@
 ---
+import Button from "../components/Button.astro";
 import Fields from "../components/Fields.astro";
 import FilterTable from "../components/FilterTable.astro";
 import Label from "../components/Label.astro";
@@ -6,8 +7,11 @@ import Page from "../components/Page.astro";
 import PocketGrid from "../components/PocketGrid.astro";
 import RequestPanel from "../components/RequestPanel.astro";
 import Sheet from "../components/Sheet.astro";
+import Snippet from "../components/Snippet.astro";
+import { origin } from "../data/origin";
 import { resourcePages, type ResourcePage } from "../data/resources";
 import Reference from "../layouts/Reference.astro";
+import { curl } from "../scripts/request";
 import columns from "../styles/columns.module.css";
 
 export function getStaticPaths() {
@@ -18,7 +22,7 @@ interface Props {
   page: ResourcePage;
 }
 
-const { slug, title, intro, notes, filters, pockets, picked, examples } = Astro.props.page;
+const { slug, title, intro, notes, filters, pockets, picked, examples, recordPath } = Astro.props.page;
 const path = `/v1/${slug}`;
 ---
 
@@ -32,16 +36,25 @@ const path = `/v1/${slug}`;
         <p>{intro}</p>
         <p>
           <code>GET {path}</code> returns a list, and <code>GET {path}/&lbrace;id&rbrace;</code> one record.{" "}
-          Both have the same <a href="#fields">fields</a>.
+          Both have the same fields.
         </p>
+        <p><a href="#request">Request</a> · <a href="#filters">All filters</a> · <a href="#fields">Fields</a></p>
+        <details>
+          <summary>Example request for one record</summary>
+          <Snippet code={curl(origin, recordPath)} />
+        </details>
         <h2 id="pockets">{pockets.title}</h2>
-        <p>{pockets.intro}</p>
+        <p>{pockets.intro} Each preset replaces the current filters.</p>
         <PocketGrid pockets={pockets} picked={picked} />
+        <div hidden data-preset-undo>
+          <p role="status">Preset applied.</p>
+          <Button kind="quiet" data-undo>Undo preset</Button>
+        </div>
       </Page>
     </div>
     <div class={columns.request}><RequestPanel target={picked} examples={examples} /></div>
     <Sheet class={columns.more}>
-      <Label>{filters.length > 4 ? "All filters" : "Parameters"}</Label>
+      <Label id="filters">All filters</Label>
       <p>
         Fill in what you need and the request changes with it. Several values of one filter match any of
         them; different filters must all match.

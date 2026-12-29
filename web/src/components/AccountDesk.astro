@@ -4,10 +4,13 @@ import Field from "./Field.astro";
 import Notice from "./Notice.astro";
 import ServiceIcon from "./ServiceIcon.astro";
 import Sheet from "./Sheet.astro";
+import { resourcePages } from "../data/resources";
 import styles from "./AccountDesk.module.css";
+
+const requestPaths = ["/", ...resourcePages.map(({ slug }) => `/${slug}`)];
 ---
 
-<account-desk class={styles.desk}>
+<account-desk class={styles.desk} data-request-paths={JSON.stringify(requestPaths)}>
   <Notice hidden data-notice />
   <p role="status" data-view="loading">Looking for your account</p>
   <noscript><p>This page needs JavaScript to show your keys.</p></noscript>
@@ -25,8 +28,8 @@ import styles from "./AccountDesk.module.css";
       <span data-goodbye></span>Sign in to create a key. It is free, and there is no password to remember.
     </p>
     <div class={styles.row}>
-      <Button kind="quiet" href="/auth/github/login"><ServiceIcon service="github" />Sign in with GitHub</Button>
-      <Button kind="quiet" href="/auth/discord/login"><ServiceIcon service="discord" />Sign in with Discord</Button>
+      <Button kind="quiet" href="/auth/github/login" data-sign-in-link><ServiceIcon service="github" />Sign in with GitHub</Button>
+      <Button kind="quiet" href="/auth/discord/login" data-sign-in-link><ServiceIcon service="discord" />Sign in with Discord</Button>
     </div>
     <h2>What is stored</h2>
     <p>
@@ -48,6 +51,7 @@ import styles from "./AccountDesk.module.css";
         <pre data-key></pre>
         <Button kind="quiet" data-copy>Copy</Button>
       </Sheet>
+      <p><a href="/#request" data-return-request>Back to the request</a></p>
     </div>
 
     <h2 tabindex="-1" data-keys-title data-landing>Keys</h2>

@@ -1,5 +1,6 @@
 .panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
 }
 
@@ -21,6 +22,24 @@
 
 .bar a {
   white-space: nowrap;
+}
+
+@media (max-width: 39.99rem) {
+  .bar {
+    left: auto;
+    display: block;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .bar :is(.short, [data-copy]) {
+    display: none;
+  }
+
+  .bar a {
+    display: grid;
+    min-height: 2.75rem;
+    align-items: center;
+  }
 }
 
 /* With a high zoom it would cover half of the page. */
@@ -78,6 +97,7 @@ html:has(.bar:not([hidden])) {
 
 .form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   justify-items: start;
 }
@@ -128,7 +148,7 @@ html:has(.bar:not([hidden])) {
     overflow: auto;
   }
 
-  .panel > .response {
+  .panel > .response:has(.json:not([hidden])) {
     display: flex;
     flex: 0 1 auto;
     flex-direction: column;

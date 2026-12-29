@@ -30,3 +30,11 @@ export function targetFrom(
   const own = [...query].filter(([name]) => filters.includes(name));
   return own.length ? `${path}?${new URLSearchParams(own)}` : undefined;
 }
+
+/** Only reference pages can receive a visitor returning from key creation. */
+export function requestReturn(value: string | null, origin: string, paths: string[]): string | undefined {
+  if (!value?.startsWith("/") || !URL.canParse(value, origin)) return undefined;
+  const url = new URL(value, origin);
+  if (url.origin !== origin || !paths.includes(url.pathname.replace(/\/$/, "") || "/")) return undefined;
+  return `${url.pathname}${url.search}#request`;
+}

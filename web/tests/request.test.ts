@@ -1,9 +1,27 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { test } from "node:test";
-import { curl } from "../src/scripts/request.ts";
+import { curl, liveRequest } from "../src/scripts/request.ts";
 
 const ORIGIN = "https://api.example";
+
+test("the public website sends nothing when the key is blank", (t) => {
+  const fetch = t.mock.method(globalThis, "fetch", async () => new Response());
+  const signal = new AbortController().signal;
+  assert.equal(liveRequest("/v1/items", "", true, signal), undefined);
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
+test("a local copy can run without a key, and a public request sends its key", async (t) => {
+  const fetch = t.mock.method(globalThis, "fetch", async () => new Response());
+  const signal = new AbortController().signal;
+  await liveRequest("/v1/items", "", false, signal);
+  await liveRequest("/v1/items", "test-key", true, signal);
+  assert.deepEqual(fetch.mock.calls.map(({ arguments: args }) => args), [
+    ["/v1/items", { headers: {}, signal }],
+    ["/v1/items", { headers: { "X-API-Key": "test-key" }, signal }],
+  ]);
+});
 
 /** The arguments that curl gets when a shell runs the command. */
 function run(target: string): string[] {

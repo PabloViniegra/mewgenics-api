@@ -45,7 +45,7 @@ export function fieldsOf(resource: string) {
 }
 
 export interface Page {
-  data: unknown[];
+  data: { id: string }[];
   pagination: { total: number; limit: number; offset: number };
 }
 

@@ -1,7 +1,7 @@
 import { copy } from "./copy";
 import { idsProblem, numberProblem, splitIds } from "./filter-values";
 import { searchFor, targetFrom } from "./page-address";
-import { curl } from "./request";
+import { curl, liveRequest } from "./request";
 import { readJson, summary } from "./response";
 import { waitText } from "./wait";
 
@@ -31,18 +31,17 @@ function mark(control: HTMLInputElement) {
   control.ariaInvalid = error.textContent ? "true" : null;
 }
 
-/** The request that the filters of the page describe, without the values that are not valid. */
+/** The request that the validated filters describe. */
 function read(builder: HTMLFormElement): string {
   const query = new URLSearchParams();
   for (const [name, value] of new FormData(builder)) {
     const control = builder.elements.namedItem(name);
     const input = control instanceof HTMLInputElement ? control : undefined;
     if (input?.list) {
-      const ids = suggested(input.list);
-      for (const id of splitIds(input.value)) if (ids.has(id)) query.append(name, id);
+      for (const id of splitIds(input.value)) query.append(name, id);
     } else if (input?.type === "number") {
       // The field takes 1e1 for a 10, but the API does not.
-      if (input.value && input.validity.valid) query.append(name, String(input.valueAsNumber));
+      if (input.value) query.append(name, String(input.valueAsNumber));
     } else if (String(value).trim()) {
       query.append(name, String(value).trim());
     }
@@ -71,6 +70,7 @@ class RequestPanel extends HTMLElement {
   /** List that the filters of the page ask for. The home page has no filters. */
   #path: string | undefined;
   #examples: Record<string, unknown> = {};
+  #invalid = false;
   #running: AbortController | undefined;
   #duckedAt = 0;
   #rise: ReturnType<typeof setTimeout> | undefined;
@@ -81,18 +81,59 @@ class RequestPanel extends HTMLElement {
     const builder = document.querySelector<HTMLFormElement>("[data-builder]");
     this.#path = builder?.dataset["builder"];
     const pockets = document.querySelectorAll<HTMLInputElement>("input[name=pocket]");
+    const targets = [...pockets].map((pocket) => pocket.value);
+    const undo = document.querySelector<HTMLElement>("[data-preset-undo]");
+    let restore: (() => void) | undefined;
+    const clearUndo = () => {
+      restore = undefined;
+      if (undo) undo.hidden = true;
+    };
+    const build = (form: HTMLFormElement) => {
+      const inputs = form.querySelectorAll<HTMLInputElement>("input[list], input[type=number]");
+      const invalid = [...inputs].some((input) => problemOf(input) !== "");
+      const target = invalid ? this.#target : read(form);
+      for (const pocket of pockets) pocket.checked = !invalid && pocket.value === target;
+      this.#pick(target, invalid);
+    };
     for (const pocket of pockets) {
       pocket.addEventListener("change", () => {
-        if (builder) write(builder, pocket.value);
+        if (builder && undo) {
+          const previousPreset = !this.#invalid && targets.includes(this.#target) ? this.#target : undefined;
+          const controls = previousPreset
+            ? []
+            : builder.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select");
+          const previous = Array.from(controls, (control) => ({
+            control,
+            value: control.value,
+            checked: control instanceof HTMLInputElement && control.checked,
+          }));
+          restore = () => {
+            if (previousPreset) {
+              open(previousPreset);
+            } else {
+              for (const { control, value, checked } of previous) {
+                control.value = value;
+                if (control instanceof HTMLInputElement) {
+                  control.checked = checked;
+                  mark(control);
+                }
+              }
+              build(builder);
+            }
+            (document.querySelector<HTMLInputElement>("input[name=pocket]:checked") ?? pocket).focus();
+          };
+          write(builder, pocket.value);
+          undo.hidden = false;
+        }
         this.#pick(pocket.value);
       });
     }
-    const build = (form: HTMLFormElement) => {
-      const target = read(form);
-      for (const pocket of pockets) pocket.checked = pocket.value === target;
-      this.#pick(target);
-    };
+    undo?.querySelector("[data-undo]")?.addEventListener("click", () => {
+      restore?.();
+      clearUndo();
+    });
     builder?.addEventListener("input", ({ target }) => {
+      clearUndo();
       // An id is not wrong while it is being written, only when the field is left.
       if (target instanceof HTMLInputElement && target.ariaInvalid) mark(target);
       build(builder);
@@ -105,11 +146,14 @@ class RequestPanel extends HTMLElement {
     builder?.querySelector("[type=reset]")?.addEventListener("mousedown", (event) => event.preventDefault());
     builder?.addEventListener("reset", (event) => {
       event.preventDefault();
+      clearUndo();
       write(builder, "");
       build(builder);
     });
     for (const button of this.querySelectorAll<HTMLElement>("[data-copy]")) {
-      button.addEventListener("click", () => copy(button, this.#find("[data-curl]")));
+      button.addEventListener("click", () => {
+        if (!this.#invalid) copy(button, this.#find("[data-curl]"));
+      });
     }
     this.#find("form").addEventListener("submit", (event) => {
       event.preventDefault();
@@ -119,7 +163,6 @@ class RequestPanel extends HTMLElement {
     this.#followScroll();
 
     const names = [...(builder?.elements ?? [])].map((control) => control.getAttribute("name") ?? "");
-    const targets = [...pockets].map((pocket) => pocket.value);
     const saved = () => targetFrom(location.search, this.#path, names.filter(Boolean), targets);
     const open = (target: string) => {
       if (builder) write(builder, target);
@@ -129,10 +172,14 @@ class RequestPanel extends HTMLElement {
     };
     const first = saved();
     if (first) open(first);
+    this.#accountLinks();
     window.addEventListener("popstate", () => {
       const target = saved() ?? this.dataset["target"] ?? "";
       // The links inside the page also get here, and they must not clear the response.
-      if (target !== this.#target) open(target);
+      if (target !== this.#target) {
+        clearUndo();
+        open(target);
+      }
     });
   }
 
@@ -145,6 +192,12 @@ class RequestPanel extends HTMLElement {
     } catch (error) {
       console.warn("This browser does not let the page keep the key.", error);
     }
+    key.addEventListener("input", () => {
+      if (key.ariaInvalid === "true") {
+        this.#clearKeyError();
+        this.#fail("");
+      }
+    });
     const reveal = this.#find("[data-reveal]");
     reveal.addEventListener("click", () => {
       const masked = key.type === "password";
@@ -158,10 +211,8 @@ class RequestPanel extends HTMLElement {
     const bar = this.#find("[data-bar]");
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry) bar.hidden = entry.isIntersecting;
+        if (entry) bar.hidden = entry.isIntersecting || entry.boundingClientRect.top >= 0;
       },
-      // The top of the panel is the cat, and the bar covers what is under it.
-      { rootMargin: "0px 0px -240px" },
     );
     observer.observe(this);
   }
@@ -172,26 +223,68 @@ class RequestPanel extends HTMLElement {
     return element;
   }
 
-  #pick(target: string) {
+  #accountLinks() {
+    const search = searchFor(this.#target, this.#path, this.dataset["target"] ?? "");
+    const from = `${location.pathname}${search}#request`;
+    const query = new URLSearchParams({ from });
+    for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-account-link]")) {
+      link.href = `/account?${query}`;
+    }
+  }
+
+  #pick(target: string, invalid = false) {
     this.#running?.abort();
     this.#target = target;
-    this.#find("[data-curl]").textContent = curl(this.dataset["origin"] ?? "", target);
-    this.#find("[data-short]").textContent = `GET ${target}`;
+    this.#invalid = invalid;
+    this.#updateActions();
+    this.#find("[data-curl]").textContent = invalid
+      ? "Correct or clear the invalid filters to build this request."
+      : curl(this.dataset["origin"] ?? "", target);
+    this.#find("[data-short]").textContent = invalid ? "Check the filters" : `GET ${target}`;
+    if (invalid) {
+      this.#show("Correct or clear the invalid filters to preview or run this request.", undefined);
+      return;
+    }
     const search = searchFor(target, this.#path, this.dataset["target"] ?? "");
     history.replaceState(history.state, "", `${location.pathname}${search}${location.hash}`);
+    this.#accountLinks();
     const example = this.#examples[target];
-    this.#show(example ? summary("Example response", example) : "Run it to see the response", example);
+    this.#show(
+      example
+        ? summary("Example response", example)
+        : this.#key.required
+          ? "No saved example for these filters. Enter your API key and run the live request."
+          : "No saved example for these filters. Run the live request to see the response.",
+      example,
+    );
   }
 
   #show(status: string, body: unknown) {
     this.#find("[data-status]").textContent = status;
     const json = this.#find("[data-json]");
     json.textContent = JSON.stringify(body, null, 2) ?? "";
-    json.style.visibility = body === undefined ? "hidden" : "";
+    json.hidden = body === undefined;
     json.scrollTop = 0;
     this.#fail("");
+    this.#clearKeyError();
+  }
+
+  #clearKeyError() {
     this.#key.removeAttribute("aria-invalid");
     this.#key.setAttribute("aria-describedby", "api-key-hint");
+  }
+
+  #keyError(message: string) {
+    this.#key.ariaInvalid = "true";
+    this.#key.setAttribute("aria-describedby", "request-problem api-key-hint");
+    this.#fail(message, true);
+  }
+
+  #updateActions() {
+    this.#submit.ariaDisabled = this.#invalid || this.#running ? "true" : null;
+    for (const button of this.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+      button.ariaDisabled = this.#invalid ? "true" : null;
+    }
   }
 
   #fail(message: string, needsKey = false) {
@@ -210,28 +303,29 @@ class RequestPanel extends HTMLElement {
   }
 
   async #run() {
+    const key = this.#key.value.trim();
     const running = new AbortController();
+    const responsePromise = liveRequest(this.#target, key, this.#key.required, running.signal);
+    if (!responsePromise) {
+      this.#keyError("Enter your API key to run a live request.");
+      this.#key.focus();
+      return;
+    }
     this.#running = running;
     this.#busy(true);
     this.#find("[data-status]").textContent = "Running";
     this.#fail("");
     try {
-      const key = this.#key.value.trim();
-      const response = await fetch(this.#target, {
-        headers: key ? { "X-API-Key": key } : {},
-        signal: running.signal,
-      });
+      const response = await responsePromise;
       const body = (await readJson(response)) as ErrorBody | undefined;
+      if (running.signal.aborted) return;
       const left = response.headers.get("X-RateLimit-Remaining");
       this.#show(summary(`Response ${response.status}`, body, left), body);
       if (response.status === 401) {
-        this.#key.setAttribute("aria-invalid", "true");
-        this.#key.setAttribute("aria-describedby", "request-problem api-key-hint");
-        this.#fail(
+        this.#keyError(
           key
             ? "The API did not accept this key. Check that you copied all of it."
             : "This API needs a key. Write yours above.",
-          true,
         );
       } else if (response.status === 429) {
         const period = response.headers.get("X-RateLimit-Daily-Remaining") === "0" ? "today" : "this minute";
@@ -249,6 +343,7 @@ class RequestPanel extends HTMLElement {
       this.#show("No response", undefined);
       this.#fail("The API did not answer. Check your connection and run it again.");
     } finally {
+      this.#running = undefined;
       this.#busy(false);
     }
   }
@@ -257,8 +352,8 @@ class RequestPanel extends HTMLElement {
     const button = this.#submit;
     button.style.minWidth = busy ? `${button.offsetWidth}px` : "";
     // A disabled button would lose the focus.
-    button.ariaDisabled = busy ? "true" : null;
-    button.textContent = busy ? "Running" : "Run with your key";
+    this.#updateActions();
+    button.textContent = busy ? "Running" : "Run live request";
     const cat = this.#find("[data-cat]");
     const ducked = cat.dataset["ducked"] ?? "";
     clearTimeout(this.#rise);

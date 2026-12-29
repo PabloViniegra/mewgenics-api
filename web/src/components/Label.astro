@@ -1,5 +1,8 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import styles from "./Label.module.css";
+
+type Props = HTMLAttributes<"h2">;
 ---
 
-<h2 class={styles.label}><slot /></h2>
+<h2 class={styles.label} {...Astro.props}><slot /></h2>

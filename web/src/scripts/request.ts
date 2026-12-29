@@ -13,3 +13,13 @@ export function curl(origin: string, target: string): string {
     `  -H "X-API-Key: $KEY"`,
   ].join(" \\\n");
 }
+
+export function liveRequest(
+  target: string,
+  key: string,
+  keyRequired: boolean,
+  signal: AbortSignal,
+): Promise<Response> | undefined {
+  if (keyRequired && !key) return undefined;
+  return fetch(target, { headers: key ? { "X-API-Key": key } : {}, signal });
+}

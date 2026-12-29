@@ -10,10 +10,10 @@ export function splitIds(text: string): string[] {
 export function idsProblem(text: string, suggested: Set<string>): string {
   const unknown = splitIds(text).filter((id) => !suggested.has(id));
   if (!unknown.length) return "";
-  return `No record has ${unknown.join(" or ")} here, so it is not in the request. Pick a suggested id.`;
+  return `No record has ${unknown.join(" or ")} here. Pick a suggested id or remove the unknown value.`;
 }
 
 /** What to write in a number field that has something else. */
 export function numberProblem(min: string, max: string): string {
-  return `This value is not in the request. Write a whole number from ${min} to ${max}.`;
+  return `Write a whole number from ${min} to ${max}, or clear the field.`;
 }
