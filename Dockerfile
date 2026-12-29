@@ -10,7 +10,7 @@ COPY data/raw data/raw
 RUN .venv/bin/mewgenics-ingest build
 
 # The virtual environment points to the interpreter of the builder, so both stages must match.
-FROM python:3.13-slim-trixie
+FROM python:3.15-slim-trixie
 RUN useradd --system --uid 999 --no-create-home app
 WORKDIR /app
 COPY --from=builder /app/.venv .venv
