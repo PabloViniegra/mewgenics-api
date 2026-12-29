@@ -36,13 +36,14 @@ Firestore.
    `git diff --cached`. Preserve any existing changes outside the task, including staged changes.
 2. For work headed to a pull request, branch from an up-to-date `origin/main`. Open the PR
    against `main` when authorized and include what changed and how you verified it.
-3. Run the relevant checks in [Commands](#commands). When authorized to commit, stage only the
-   intended paths or hunks and review the staged diff. Use Conventional Commits without AI
-   attribution. Keep Git hooks enabled and follow `~/.codex/references/ponytail-precommit.md`
-   before committing or pushing.
-4. Push only when authorized and never force-push. GitHub blocks deletion and force pushes on
-   `main`. Updates to `main` can deploy to production. The weekly data refresh pushes its snapshot
-   directly to `main` and invokes the deployment workflow itself.
+3. This repository authorizes agents to commit and push changes within the task's scope without
+   asking for separate permission unless the user directs otherwise. Run the relevant checks in
+   [Commands](#commands), stage only the intended paths or hunks and review the staged diff. Use
+   Conventional Commits without AI attribution. Keep Git hooks enabled and follow
+   `~/.codex/references/ponytail-precommit.md` before committing or pushing.
+4. Never force-push. GitHub blocks deletion and force pushes on `main`. Updates to `main` can
+   deploy to production. The weekly data refresh pushes its snapshot directly to `main` and invokes
+   the deployment workflow itself.
 
 Keep the generated SQLite database, secrets, `.env` files, and personal data out of commits.
 
