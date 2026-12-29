@@ -228,7 +228,7 @@ Mali in small caps gives names a hand-lettered voice. Andika keeps similar lette
 
 ## Layout
 
-The page is at most 90rem wide. From 75rem the pages of a resource and the home have three columns: the index (16.375rem), the main sheet (up to 40.625rem) and the request panel (20 to 24.5rem), which stays in view while the filters scroll. The response gives up its height so that the panel fits in the window. Under 48rem of height the cat leaves, and under 43rem the panel scrolls with the page. From 60rem to 75rem the panel moves into the main column, between the pockets and the filters. Between 75rem and 80rem the title is smaller, and up to 87.5rem the slot names go under their drawings, because the main sheet is at its narrowest. Pages that only explain, and the account, use a single column of up to 48rem, and from 88rem the cat sits beside it. Below 60rem the index folds behind a "Contents" button. Below 40rem tables lose their columns and the slot names go under their drawings. Nothing scrolls sideways at 320px.
+The page is at most 90rem wide. From 75rem the pages of a resource and the home have three columns: the index (16.375rem), the main sheet (up to 40.625rem) and the request panel (20 to 24.5rem), which stays in view while the filters scroll. The response gives up its height so that the panel fits in the window. Under 48rem of height the cat is smaller, and under 43rem the panel scrolls with the page. From 60rem to 75rem the panel moves into the main column, between the pockets and the filters. Between 75rem and 80rem the title is smaller, and up to 87.5rem the slot names go under their drawings, because the main sheet is at its narrowest. Pages that only explain, and the account, use a single column of up to 48rem, and from 88rem the cat sits beside it. Below 60rem the index folds behind a "Contents" button. Below 40rem tables lose their columns and the slot names go under their drawings. Nothing scrolls sideways at 320px.
 
 Sheets are separated by 2.25rem. Inside them, padding is 2.25rem, or 1.5rem by 1rem on narrow screens. Related lines sit 0.5 to 0.75rem apart, and there is more space above a heading than below it.
 
@@ -290,6 +290,10 @@ A white sheet with the request and a quiet "Copy" button, the key field, the gre
 
 The key is masked, with a quiet "Show key" button, and stays in the tab until it closes. The hosted site asks for a key before running a live request. The link to get a key carries the reference page and filters so the visitor can return after creating one. The address of the page keeps the request, so it survives a reload and can be shared. The first request of a page leaves the address clean.
 
+### Item card
+
+A paper sheet on the night one, with the first item of the response: its name, slot, rarity, description, damage, uses, effects and sets, and a link to the wiki. What the wiki does not say is left out. Examples of items open as a card and live responses always open as JSON. A quiet button, "Show JSON" or "Show card", switches between them, and the examples keep the choice until the page is left.
+
 ### Request bar
 
 A white sheet fixed to the bottom of the window after scrolling past the request panel. It shows the request in one line, "Copy" and a link to the panel. Below 40rem it shows just the link. The page scrolls focused controls clear of it. It leaves when the window is under 24rem high, as with a high zoom.
@@ -335,6 +339,8 @@ A white `dialog` over a `rule` backdrop, before anything that cannot be undone. 
 ### Cat
 
 It hangs over the request and ducks while one runs. It hides in 0.2s and comes back in 0.5s, with `--ease-out`, and stays down for at least 0.4s so that a fast answer still shows the gesture. The answer never waits for it.
+
+It wears the slot of the first item in the response: glasses, a hat, beads, a ring on the tail, a sword, or a fish in its mouth. One drawing per slot, not per item, in `web/src/drawings/worn.ts`. It ducks to change. A white bubble beside it has one short joke about the slot, an empty list, a key that was not accepted, a limit or a lost connection; the panel says what happened in plain words. The bubble is hidden from screen readers. The cat and what it wears are 0.6 of their size in low windows beside the grid, and 0.75 below 26rem of width.
 
 On the pages without a request (`Sitter`) it sits still and says one short sentence in a white bubble. The sentence is a joke about the page, never the only place where something is explained.
 

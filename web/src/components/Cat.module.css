@@ -1,17 +1,36 @@
-.perch {
+.spot {
   position: relative;
-  height: 7.1rem;
   margin-top: -1.6rem;
   margin-right: 0.5rem;
+}
+
+.perch {
+  position: relative;
+  height: calc(7.1rem * var(--cat-size, 1));
   overflow: hidden;
+}
+
+.speech {
+  composes: sheet from "../styles/ink.module.css";
+  position: absolute;
+  bottom: 1.1rem;
+  left: 0;
+  max-width: calc(100% - 12.75rem * var(--cat-size, 1));
+  padding: 0.35rem 0.7rem 0.5rem;
+  background: var(--color-white);
+  font: 700 var(--text-body) / 1.15 var(--font-hand);
+  font-variant-caps: small-caps;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .cat {
   position: absolute;
   right: 0;
-  bottom: -1.4rem;
-  width: 11.5rem;
+  bottom: calc(-1.4rem * var(--cat-size, 1));
+  width: calc(11.5rem * var(--cat-size, 1));
   height: auto;
+  overflow: visible;
   stroke: var(--color-ink);
   stroke-width: 5.5;
   stroke-linecap: round;
@@ -54,6 +73,23 @@
   stroke-width: 2.5;
 }
 
+.worn {
+  stroke-width: 4.5;
+}
+
+.worn[data-off] {
+  display: none;
+}
+
+.frameInk {
+  stroke-width: 9;
+}
+
+.frame {
+  stroke: var(--color-red);
+  stroke-width: 3.5;
+}
+
 .tailInk {
   stroke-width: 17;
 }
@@ -66,9 +102,9 @@
 .paws {
   position: absolute;
   z-index: 1;
-  top: -0.75rem;
-  right: 3.35rem;
-  width: 7.6rem;
+  top: calc(-0.75rem * var(--cat-size, 1));
+  right: calc(0.5rem + 2.85rem * var(--cat-size, 1));
+  width: calc(7.6rem * var(--cat-size, 1));
   fill: var(--color-lavender);
   stroke: var(--color-ink);
   stroke-width: 5;
@@ -76,6 +112,13 @@
   stroke-linecap: round;
   overflow: visible;
   pointer-events: none;
+}
+
+/* The links of the page are right above the smaller cat. */
+@media (min-width: 75rem) and (max-height: 47.99rem) {
+  .speech {
+    bottom: 0.1rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

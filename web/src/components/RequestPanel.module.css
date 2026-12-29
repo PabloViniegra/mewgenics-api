@@ -106,8 +106,28 @@ html:has(.bar:not([hidden])) {
   width: 100%;
 }
 
+.heading {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-5);
+}
+
+.heading > button {
+  flex: none;
+  color: var(--color-ink);
+}
+
+.card {
+  margin: 0 var(--space-4) var(--space-4);
+  /* Room for the ink, which goes over the edge of the paper. */
+  padding: var(--space-2);
+  overflow: auto;
+  scrollbar-color: var(--color-night-text) transparent;
+}
+
 .status {
-  padding: var(--space-4) var(--space-5);
   font-size: var(--text-small);
   font-weight: 700;
 }
@@ -127,6 +147,10 @@ html:has(.bar:not([hidden])) {
 @media (max-width: 74.99rem) {
   .json {
     height: 26rem;
+  }
+
+  .card {
+    height: 17rem;
   }
 }
 
@@ -148,23 +172,28 @@ html:has(.bar:not([hidden])) {
     overflow: auto;
   }
 
-  .panel > .response:has(.json:not([hidden])) {
+  .panel > .response:has(:is(.json, .card):not([hidden])) {
     display: flex;
     flex: 0 1 auto;
     flex-direction: column;
     min-height: 7rem;
   }
 
-  .json {
+  :is(.json, .card) {
     max-height: 26rem;
     min-height: 0;
   }
 }
 
-/* No room for the cat. */
+/* A smaller cat where the panel is narrow or the window is low. */
+@media (max-width: 26rem) {
+  .request {
+    --cat-size: 0.75;
+  }
+}
+
 @media (min-width: 75rem) and (max-height: 47.99rem) {
-  .request > :first-child,
-  .sheet > svg {
-    display: none;
+  .request {
+    --cat-size: 0.6;
   }
 }

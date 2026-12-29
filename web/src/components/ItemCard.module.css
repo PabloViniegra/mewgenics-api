@@ -1,0 +1,40 @@
+.card {
+  padding: var(--space-4) var(--space-5);
+  color: var(--color-ink);
+}
+
+.name {
+  font: 700 var(--text-heading) / 1.05 var(--font-hand);
+  font-variant-caps: small-caps;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin-top: var(--space-3);
+  white-space: pre-line;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-3);
+  padding: 0;
+  font-size: var(--text-small);
+  font-weight: 700;
+  list-style: none;
+}
+
+.facts:empty {
+  display: none;
+}
+
+.source {
+  margin-top: var(--space-3);
+  font-size: var(--text-small);
+}
+
+/* The night sheet around it asks for a yellow ring, which does not show on paper. */
+.card a:focus-visible {
+  outline-color: var(--color-focus);
+}
