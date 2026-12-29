@@ -1,0 +1,33 @@
+---
+import * as cat from "../drawings/cat";
+import * as sitting from "../drawings/sitting-cat";
+import catStyles from "./Cat.module.css";
+import styles from "./Sitter.module.css";
+---
+
+<aside class={styles.sitter} aria-label="The cat says">
+  <p class={styles.speech}>
+    <slot />
+    <svg class={styles.pointer} viewBox="0 0 40 34" aria-hidden="true">
+      <path d="M5 3C10 14 13 22 11 31C22 24 29 14 33 3"></path>
+    </svg>
+  </p>
+  <svg class={styles.cat} viewBox="0 0 196 218" aria-hidden="true">
+    <path class={styles.floor} d={sitting.floor}></path>
+    <path class={catStyles.tailInk} d={sitting.tail}></path>
+    <path class={catStyles.tailFur} d={sitting.tail}></path>
+    <path class={catStyles.fur} d={sitting.body}></path>
+    <path class={catStyles.fur} d={sitting.legs}></path>
+    <path class={catStyles.fine} d={sitting.fine}></path>
+    <path class={catStyles.fur} d={cat.head}></path>
+    <path class={catStyles.ears} d={cat.ears}></path>
+    <path class={catStyles.fine} d={cat.hatching}></path>
+    <path class={catStyles.eyes} d={cat.eyes}></path>
+    <circle class={catStyles.pupil} cx="52" cy="88" r="4.5"></circle>
+    <circle class={catStyles.pupil} cx="103" cy="89" r="4"></circle>
+    <path d={cat.lids}></path>
+    <path class={catStyles.nose} d={cat.nose}></path>
+    <path class={catStyles.plaster} d={cat.plaster}></path>
+    <path class={catStyles.fine} d={cat.plasterMarks}></path>
+  </svg>
+</aside>

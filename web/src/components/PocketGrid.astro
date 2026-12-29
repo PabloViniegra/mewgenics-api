@@ -1,5 +1,6 @@
 ---
 import type { Pockets } from "../data/resources";
+import { resources } from "../drawings/resources";
 import { slots } from "../drawings/slots";
 import Pocket from "./Pocket.astro";
 import SlotIcon from "./SlotIcon.astro";
@@ -15,41 +16,45 @@ const { columns, rows, unit } = pockets;
 const hasIcon = (label: string): label is keyof typeof slots => label in slots;
 ---
 
-{
-  columns ? (
-    <table class={styles.grid}>
-      <thead>
-        <tr>
-          <th class={styles.corner} scope="col">{columns.corner}</th>
-          {columns.names.map((name) => <th class={styles.column} scope="col">{name}</th>)}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map(({ label, pockets }) => (
+<div role="radiogroup" aria-labelledby="pockets">
+  {
+    columns ? (
+      <table class={styles.grid}>
+        <thead>
           <tr>
-            <th class={styles.row} scope="row">
-              <span class={styles.slot}>
-                {hasIcon(label) && <SlotIcon slot={label} />}
-                {label}
-              </span>
-            </th>
-            {pockets.map((pocket) => (
-              <td><Pocket pocket={pocket} unit={unit} picked={pocket.target === picked} /></td>
-            ))}
+            <th class={styles.corner} scope="col">{columns.corner}</th>
+            {columns.names.map((name) => <th class={styles.column} scope="col">{name}</th>)}
           </tr>
-        ))}
-      </tbody>
-    </table>
-  ) : (
-    <ul class={styles.list}>
-      {rows.map(({ label, pockets }) => (
-        <li>
-          <span class={styles.name} aria-hidden="true">{label}</span>
-          {pockets.map((pocket) => (
-            <Pocket pocket={pocket} unit={unit} picked={pocket.target === picked} />
+        </thead>
+        <tbody>
+          {rows.map(({ label, pockets }) => (
+            <tr>
+              <th class={styles.row} scope="row">
+                <span class={styles.slot}>
+                  {hasIcon(label) && <SlotIcon shapes={slots[label]} />}
+                  {label}
+                </span>
+              </th>
+              {pockets.map((pocket) => (
+                <td><Pocket pocket={pocket} unit={unit} picked={pocket.target === picked} /></td>
+              ))}
+            </tr>
           ))}
-        </li>
-      ))}
-    </ul>
-  )
-}
+        </tbody>
+      </table>
+    ) : (
+      <ul class={styles.list}>
+        {rows.map(({ label, pockets }) => (
+          <li>
+            <span class={styles.name} aria-hidden="true">{label}</span>
+            {pockets.map((pocket) => (
+              <Pocket pocket={pocket} unit={unit} picked={pocket.target === picked}>
+                {resources[label] && <SlotIcon shapes={resources[label]} large />}
+              </Pocket>
+            ))}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</div>

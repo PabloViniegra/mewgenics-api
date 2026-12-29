@@ -1,6 +1,7 @@
 ---
 import Fields from "../components/Fields.astro";
 import FilterTable from "../components/FilterTable.astro";
+import Label from "../components/Label.astro";
 import Page from "../components/Page.astro";
 import PocketGrid from "../components/PocketGrid.astro";
 import RequestPanel from "../components/RequestPanel.astro";
@@ -33,14 +34,14 @@ const path = `/v1/${slug}`;
           <code>GET {path}</code> returns a list, and <code>GET {path}/&lbrace;id&rbrace;</code> one record.{" "}
           Both have the same <a href="#fields">fields</a>.
         </p>
-        <h2>{pockets.title}</h2>
+        <h2 id="pockets">{pockets.title}</h2>
         <p>{pockets.intro}</p>
         <PocketGrid pockets={pockets} picked={picked} />
       </Page>
     </div>
     <div class={columns.request}><RequestPanel target={picked} examples={examples} /></div>
     <Sheet class={columns.more}>
-      <h2>{filters.length > 4 ? "All filters" : "Parameters"}</h2>
+      <Label>{filters.length > 4 ? "All filters" : "Parameters"}</Label>
       <p>
         Fill in what you need and the request changes with it. Several values of one filter match any of
         them; different filters must all match.

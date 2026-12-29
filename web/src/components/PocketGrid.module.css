@@ -69,3 +69,15 @@
     text-align: center;
   }
 }
+
+/* The request leaves little room for the first column. */
+@media (min-width: 75rem) and (max-width: 87.49rem) {
+  .slot {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .row {
+    text-align: center;
+  }
+}

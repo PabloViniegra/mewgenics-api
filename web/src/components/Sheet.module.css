@@ -1,16 +1,19 @@
-.sheet {
-  composes: sheet from "../styles/ink.module.css";
+.paper,
+.side,
+.night {
+  composes: paper from "../styles/ink.module.css";
 }
 
 .paper {
-  background: var(--color-paper);
+  background: var(--color-paper) url("../assets/paper-wear.svg") top center;
 }
 
 .side {
-  background: var(--color-paper-side);
+  background: var(--color-paper-side) url("../assets/paper-wear.svg") 30% 40%;
 }
 
 .white {
+  composes: sheet from "../styles/ink.module.css";
   background: var(--color-white);
 }
 

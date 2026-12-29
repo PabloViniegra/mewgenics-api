@@ -1,12 +1,16 @@
 ---
 import AccountDesk from "../components/AccountDesk.astro";
 import Page from "../components/Page.astro";
+import Sitter from "../components/Sitter.astro";
 import Reference from "../layouts/Reference.astro";
 import columns from "../styles/columns.module.css";
 ---
 
 <Reference title="Your keys" description="Sign in to create and revoke your keys for the Mewgenics API.">
   <div class={columns.single}>
-    <Page title="Your keys"><AccountDesk /></Page>
+    <div>
+      <Page title="Your keys"><AccountDesk /></Page>
+    </div>
+    <Sitter>Never show your key to strangers. Or dogs.</Sitter>
   </div>
 </Reference>

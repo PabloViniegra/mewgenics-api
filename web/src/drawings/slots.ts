@@ -1,5 +1,10 @@
 type Tone = "plain" | "line" | "green" | "red" | "yellow" | "lavender";
 
+export interface Shape {
+  tone: Tone;
+  d: string;
+}
+
 export const slots = {
   face: [
     { tone: "plain", d: "M4 20.2L4.1 24.2L5.9 26.8L8.7 27.5L11.8 27.7L14.9 27.3L17.5 25.7L19.2 23.1L19.8 20.1L19.3 16.9L18.1 14.2L15.2 12.5L11.5 12L8.6 12.5L6.4 14.2L4.8 16.9zM20.7 20.3L21.5 23.3L23.4 25.8L26.1 27.4L28.7 27.9L31.9 27.2L34.6 25.4L36.3 22.8L37.1 19.9L36.6 16.8L34.3 14.2L31.9 12.7L29.1 12.1L26.2 12.4L23.4 14.3L21.3 17.3z" },
@@ -25,4 +30,4 @@ export const slots = {
     { tone: "lavender", d: "M15.1 11.9L18.4 11.9L21 11.8L23.6 11.6L26.2 11.8L25.9 15.2L25.5 18.6L27.9 20L29.5 21.7L30.4 23.9L30.7 26.8L30.7 29.6L30.8 32L30.9 34.3L27.9 34.6L24.8 35.4L21.8 35.2L18.8 34.6L15.9 34.5L13.3 34.6L10.1 34.6L9.9 31.9L9.8 29.3L9.7 27L10 24.6L11 21.7L12.6 19.3L14.9 17.7L15 14.8z" },
     { tone: "plain", d: "M16 5.1L19 5.1L21.6 5L24.6 5L24.8 8.3L25.3 11.7L22.4 11.7L19.6 11.9L16.4 11.9L16.2 8.5z" },
   ],
-} satisfies Record<string, { tone: Tone; d: string }[]>;
+} satisfies Record<string, Shape[]>;

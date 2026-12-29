@@ -19,7 +19,8 @@ const { pocket, unit, picked } = Astro.props;
     value={pocket.target}
     checked={picked}
     autocomplete="off"
-    aria-label={`${pocket.label}: ${pocket.total} ${unit}`}
+    aria-label={`${pocket.label}: ${pocket.total.toLocaleString("en")} ${unit}`}
   />
+  <slot />
   {pocket.total.toLocaleString("en")}
 </label>

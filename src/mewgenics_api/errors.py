@@ -33,6 +33,8 @@ def _respond(
 ) -> JSONResponse:
     code = HTTPStatus(status).name.lower()
     body = ErrorResponse(error=Error(code=code, message=message, details=details))
+    # Without it Firebase Hosting keeps a 404 for ten minutes.
+    headers = {"Cache-Control": "no-store"} | (headers or {})
     return JSONResponse(body.model_dump(), status, headers)
 
 

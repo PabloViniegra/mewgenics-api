@@ -1,13 +1,17 @@
 ---
 import Page from "../components/Page.astro";
+import Sitter from "../components/Sitter.astro";
 import Reference from "../layouts/Reference.astro";
 import columns from "../styles/columns.module.css";
 ---
 
 <Reference title="Empty pocket" description="This page does not exist.">
   <div class={columns.single}>
-    <Page title="Empty pocket">
-      <p>There is no page at this address. Look for it in the contents, or <a href="/">start here</a>.</p>
-    </Page>
+    <div>
+      <Page title="Empty pocket">
+        <p>There is no page at this address. Look for it in the contents, or <a href="/">start here</a>.</p>
+      </Page>
+    </div>
+    <Sitter>I checked. Only lint.</Sitter>
   </div>
 </Reference>

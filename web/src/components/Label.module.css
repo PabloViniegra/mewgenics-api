@@ -1,0 +1,41 @@
+/* The name of a sheet on a slip of paper, taped over its top edge. */
+.label {
+  composes: paper from "../styles/ink.module.css";
+  position: relative;
+  width: fit-content;
+  padding: 0.45rem 3.5rem 0.6rem 2rem;
+  background: var(--color-pocket);
+  rotate: -0.8deg;
+}
+
+/* Wins over the margin of the headings of a sheet. */
+.label.label {
+  margin: -2.75rem 0 var(--space-5) -0.25rem;
+}
+
+.label::before,
+.label::after {
+  position: absolute;
+  width: 66px;
+  height: 28px;
+  background: url("../assets/tape.svg");
+  content: "";
+}
+
+.label::before {
+  bottom: -0.55rem;
+  left: -1.9rem;
+  rotate: -62deg;
+}
+
+.label::after {
+  right: -1.4rem;
+  bottom: -0.4rem;
+  rotate: 34deg;
+}
+
+@media (min-width: 40rem) {
+  .label.label {
+    margin-top: -3.5rem;
+  }
+}

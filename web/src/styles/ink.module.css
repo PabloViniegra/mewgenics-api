@@ -1,7 +1,9 @@
 /* The line runs through the middle of each slice, so the outset puts it over the edge of the
    background and any background colour works. */
 .sheet,
-.small {
+.small,
+.paper,
+.pocket {
   border: 1px solid transparent;
 }
 
@@ -15,6 +17,17 @@
   border-radius: var(--radius-small);
 }
 
+/* The thin pen: paper and the pockets drawn on it. The thick one is for what speaks or is pressed. */
+.paper {
+  border-image: url("../assets/ink-paper.svg") 24 / 24px / 7.5px round;
+  border-radius: 2px;
+}
+
+.pocket {
+  border-image: url("../assets/ink-pocket.svg") 12 / 12px / 5.5px round;
+  border-radius: 2px;
+}
+
 .hidden {
   position: absolute;
   width: 1px;
@@ -22,4 +35,14 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* The ink is an image, which does not change with the colours that the visitor forces. */
+@media (forced-colors: active) {
+  .sheet,
+  .small,
+  .paper,
+  .pocket {
+    border: 2px solid CanvasText;
+  }
 }

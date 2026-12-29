@@ -1,0 +1,69 @@
+.sitter {
+  display: flex;
+  gap: var(--space-5);
+  align-items: center;
+  justify-content: end;
+  margin-top: var(--space-5);
+}
+
+.speech {
+  composes: sheet from "../styles/ink.module.css";
+  position: relative;
+  max-width: 15rem;
+  padding: 0.85rem 1.25rem 1.05rem;
+  background: var(--color-white);
+  font: 700 var(--text-group) / 1.2 var(--font-hand);
+  font-variant-caps: small-caps;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.pointer {
+  position: absolute;
+  top: calc(50% - 1rem);
+  right: -1.75rem;
+  width: 2.25rem;
+  overflow: visible;
+  fill: var(--color-white);
+  stroke: var(--color-ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  rotate: -90deg;
+}
+
+.cat {
+  flex: none;
+  width: 8.5rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.floor {
+  fill: var(--color-rule);
+  stroke: none;
+}
+
+@media (min-width: 88rem) {
+  .sitter {
+    flex-direction: column;
+    gap: 2.25rem;
+    align-self: start;
+    margin-top: 7.5rem;
+  }
+
+  .pointer {
+    top: auto;
+    right: auto;
+    bottom: -1.8rem;
+    left: calc(50% - 0.5rem);
+    rotate: none;
+  }
+
+  .cat {
+    width: 11.5rem;
+  }
+}

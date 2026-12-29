@@ -31,3 +31,10 @@
     margin-right: 6.5rem;
   }
 }
+
+/* The narrowest main sheet beside a request: the longest titles do not fit in their ribbon. */
+@media (min-width: 75rem) and (max-width: 79.99rem) {
+  .title h1 {
+    font-size: 3.75rem;
+  }
+}

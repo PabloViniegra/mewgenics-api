@@ -14,7 +14,7 @@ const query = new URLSearchParams(picked.startsWith(`${path}?`) ? picked.split("
 ---
 
 <form class={styles.form} data-builder={path} autocomplete="off" novalidate>
-  <table class={styles.table}>
+  <table class={styles.table} aria-label="Filters">
     <thead>
       <tr><th scope="col">Parameter</th><th scope="col">Meaning and value</th></tr>
     </thead>
@@ -84,7 +84,7 @@ const query = new URLSearchParams(picked.startsWith(`${path}?`) ? picked.split("
                     spellcheck="false"
                     autocapitalize="none"
                     maxlength={control.kind === "text" ? 100 : undefined}
-                    aria-describedby={`${id}-error ${id}-meaning`}
+                    aria-describedby={control.kind === "ids" ? `${id}-error ${id}-meaning` : `${id}-meaning`}
                   />
                 )}
                 {control.kind === "ids" && (

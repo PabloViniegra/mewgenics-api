@@ -3,6 +3,7 @@ import Page from "../components/Page.astro";
 import Snippet from "../components/Snippet.astro";
 import { valuesOf } from "../data/catalog";
 import { origin } from "../data/origin";
+import Sitter from "../components/Sitter.astro";
 import Reference from "../layouts/Reference.astro";
 import { curl } from "../scripts/request";
 import columns from "../styles/columns.module.css";
@@ -33,37 +34,40 @@ const errors = [
   description="The error format of the Mewgenics API, its status codes and what to do about each one."
 >
   <div class={columns.single}>
-    <Page title="Errors">
-      <p>All errors have the same shape. This request asks for a kind of mutation that does not exist:</p>
-      <Snippet code={curl(origin, "/v1/mutations?kind=curse")} />
-      <Snippet response code={JSON.stringify(example, null, 2)} />
-      <p>
-        Read <code>code</code> in your program and show <code>message</code> to people. In a 422,{" "}
-        <code>details</code> says which parameters are wrong. If several filters have unknown values, it names
-        only the first. <code>allowed</code> lists the values of that filter, except when they are ids of other
-        records, such as in <code>class</code> or <code>status_effect</code>; then it is empty.
-      </p>
-      <h2>Status codes</h2>
-      <table class={tables.table}>
-        <thead>
-          <tr><th scope="col">Status</th><th scope="col">Code</th><th scope="col">What to do</th></tr>
-        </thead>
-        <tbody>
-          {errors.map(([status, code, meaning]) => (
-            <tr>
-              <th scope="row"><code>{status}</code></th>
-              <td><code>{code}</code></td>
-              <td>{meaning}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <h2>Nothing is ignored</h2>
-      <p>
-        A misspelled filter returns a 422 instead of the whole list, so a typing mistake never looks like a
-        result. A filter with a real value and no matches is not an error: <code>data</code> is empty and{" "}
-        <code>total</code> is 0.
-      </p>
-    </Page>
+    <div>
+      <Page title="Errors">
+        <p>All errors have the same shape. This request asks for a kind of mutation that does not exist:</p>
+        <Snippet code={curl(origin, "/v1/mutations?kind=curse")} />
+        <Snippet response code={JSON.stringify(example, null, 2)} />
+        <p>
+          Read <code>code</code> in your program and show <code>message</code> to people. In a 422,{" "}
+          <code>details</code> says which parameters are wrong. If several filters have unknown values, it names
+          only the first. <code>allowed</code> lists the values of that filter, except when they are ids of other
+          records, such as in <code>class</code> or <code>status_effect</code>; then it is empty.
+        </p>
+        <h2 id="status-codes">Status codes</h2>
+        <table class={tables.table} aria-labelledby="status-codes">
+          <thead>
+            <tr><th scope="col">Status</th><th scope="col">Code</th><th scope="col">What to do</th></tr>
+          </thead>
+          <tbody>
+            {errors.map(([status, code, meaning]) => (
+              <tr>
+                <th scope="row"><code>{status}</code></th>
+                <td><code>{code}</code></td>
+                <td>{meaning}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <h2>Nothing is ignored</h2>
+        <p>
+          A misspelled filter returns a 422 instead of the whole list, so a typing mistake never looks like a
+          result. A filter with a real value and no matches is not an error: <code>data</code> is empty and{" "}
+          <code>total</code> is 0.
+        </p>
+      </Page>
+    </div>
+    <Sitter>4xx is you. 5xx is me.</Sitter>
   </div>
 </Reference>

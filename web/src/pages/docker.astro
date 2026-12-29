@@ -1,6 +1,7 @@
 ---
 import Page from "../components/Page.astro";
 import Snippet from "../components/Snippet.astro";
+import Sitter from "../components/Sitter.astro";
 import Reference from "../layouts/Reference.astro";
 import columns from "../styles/columns.module.css";
 
@@ -16,31 +17,34 @@ docker compose up --build`;
   description="Run your own copy of the Mewgenics API with one command, without accounts, keys or limits."
 >
   <div class={columns.single}>
-    <Page title="With Docker">
-      <p>
-        Your own copy has the same data and the same paths, without accounts, keys or limits. You need{" "}
-        <a href="https://docs.docker.com/get-started/get-docker/">Docker</a>.
-      </p>
-      <Snippet code={run} />
-      <p>The API is then on port 8000 of your machine:</p>
-      <Snippet code={`curl "http://localhost:8000/v1/abilities?class=mage&mana_cost_max=3"`} />
-      <p>
-        Your copy also has a page to try every endpoint at <code>http://localhost:8000/docs</code>, and its
-        OpenAPI document at <code>http://localhost:8000/openapi.json</code>.
-      </p>
-      <h2>Fresh data</h2>
-      <p>
-        The repository includes a snapshot of the wiki, so a copy starts without contacting it. To take a
-        new one, install <a href="https://docs.astral.sh/uv/">uv</a> and run:
-      </p>
-      <Snippet code={refresh} />
-      <p>The build stops if the new data looks wrong. Do not download more often than you need: the wiki is
-        a community service.</p>
-      <h2>More options</h2>
-      <p>
-        The <a href="https://github.com/PabloViniegra/mewgenics-api#readme">README</a> explains how to run
-        it without Docker, use the SQLite file directly, or turn on accounts and keys.
-      </p>
-    </Page>
+    <div>
+      <Page title="With Docker">
+        <p>
+          Your own copy has the same data and the same paths, without accounts, keys or limits. You need{" "}
+          <a href="https://docs.docker.com/get-started/get-docker/">Docker</a>.
+        </p>
+        <Snippet code={run} />
+        <p>The API is then on port 8000 of your machine:</p>
+        <Snippet code={`curl "http://localhost:8000/v1/abilities?class=mage&mana_cost_max=3"`} />
+        <p>
+          Your copy also has a page to try every endpoint at <code>http://localhost:8000/docs</code>, and its
+          OpenAPI document at <code>http://localhost:8000/openapi.json</code>.
+        </p>
+        <h2>Fresh data</h2>
+        <p>
+          The repository includes a snapshot of the wiki, so a copy starts without contacting it. To take a
+          new one, install <a href="https://docs.astral.sh/uv/">uv</a> and run:
+        </p>
+        <Snippet code={refresh} />
+        <p>The build stops if the new data looks wrong. Do not download more often than you need: the wiki is
+          a community service.</p>
+        <h2>More options</h2>
+        <p>
+          The <a href="https://github.com/PabloViniegra/mewgenics-api#readme">README</a> explains how to run
+          it without Docker, use the SQLite file directly, or turn on accounts and keys.
+        </p>
+      </Page>
+    </div>
+    <Sitter>My own box? Finally.</Sitter>
   </div>
 </Reference>

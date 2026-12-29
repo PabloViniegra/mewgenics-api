@@ -34,6 +34,7 @@ Firestore.
 
 - `src/mewgenics_api/app.py`: creates the FastAPI application.
 - `src/mewgenics_api/errors.py`: the single error shape of the API.
+- `src/mewgenics_api/docs.py`: the `/docs` page, with a pinned Swagger UI.
 - `src/mewgenics_api/catalog/models.py`: public shape of the data, shared by the build and the API. The
   text under each field is its documentation in OpenAPI and on the website.
 - `src/mewgenics_api/catalog/filters.py`: query parameters of each list endpoint.

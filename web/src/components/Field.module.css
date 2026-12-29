@@ -31,3 +31,9 @@
   font-size: var(--text-small);
   line-height: 1.4;
 }
+
+@media (forced-colors: active) {
+  .input[aria-invalid="true"] {
+    border-width: 4px;
+  }
+}

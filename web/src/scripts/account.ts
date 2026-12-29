@@ -1,4 +1,5 @@
 import { copy } from "./copy";
+import { waitText } from "./wait";
 
 interface Key {
   id: string;
@@ -14,11 +15,12 @@ interface Account {
 
 type View = "loading" | "failed" | "no-accounts" | "signed-out" | "signed-in";
 
+const NOTICE = "[data-notice]";
+const CREATE_NOTICE = "[data-create-notice]";
 const NO_ANSWER = "The API did not answer. Check your connection and try again.";
 
 /** What to tell the visitor about an answer that is not the expected one. */
 function problem(response: Response): string {
-  const seconds = Number(response.headers.get("Retry-After"));
   switch (response.status) {
     case 401:
       return "Your session has ended. Sign in again.";
@@ -29,7 +31,7 @@ function problem(response: Response): string {
     case 422:
       return "The key needs a name of 1 to 50 characters, not only spaces.";
     case 429:
-      return `Too many changes. Try again in ${Math.max(1, Math.ceil(seconds / 60))} min.`;
+      return `Too many changes. Try again in ${waitText(response.headers.get("Retry-After"))}.`;
     case 503:
       return "Accounts are not available right now. Your keys are safe; try again in a minute.";
     default:
@@ -42,7 +44,10 @@ class AccountDesk extends HTMLElement {
   #created = "";
 
   connectedCallback() {
-    this.#find("[data-retry]").addEventListener("click", () => this.#load());
+    this.#find("[data-retry]").addEventListener("click", async () => {
+      await this.#load();
+      this.querySelector<HTMLElement>("[data-view]:not([hidden]) [data-landing]")?.focus();
+    });
     this.#find("[data-log-out]").addEventListener("click", async () => {
       if (await this.#send("POST", "/auth/logout")) this.#leave("You have logged out. ");
     });
@@ -54,7 +59,11 @@ class AccountDesk extends HTMLElement {
     copyButton.addEventListener("click", () => copy(copyButton, this.#find("[data-key]")));
     this.#find("[data-create]").addEventListener("submit", (event) => {
       event.preventDefault();
-      this.#create();
+      if (this.#createButton.ariaDisabled !== "true") this.#create();
+    });
+    this.#find("#key-name").addEventListener("input", ({ currentTarget }) => {
+      (currentTarget as HTMLInputElement).ariaInvalid = null;
+      this.#tell("", CREATE_NOTICE);
     });
     this.#start();
   }
@@ -93,9 +102,13 @@ class AccountDesk extends HTMLElement {
     this.#find("[data-sign-in]").focus();
   }
 
-  #tell(message: string) {
-    this.#find("[data-notice]").hidden = !message;
-    this.#find("[data-notice] p").textContent = message;
+  #tell(message: string, notice = NOTICE) {
+    this.#find(notice).hidden = !message;
+    this.#find(`${notice} p`).textContent = message;
+  }
+
+  get #createButton(): HTMLButtonElement {
+    return this.#find("[data-create] button");
   }
 
   async #load() {
@@ -157,13 +170,19 @@ class AccountDesk extends HTMLElement {
 
   async #create() {
     const name = this.#find<HTMLInputElement>("#key-name");
-    const button = this.#find<HTMLButtonElement>("[data-create] button");
-    button.disabled = true;
+    const button = this.#createButton;
+    // A disabled button would lose the focus.
+    button.ariaDisabled = "true";
     button.textContent = "Creating";
-    const response = await this.#send("POST", "/auth/keys", { name: name.value });
-    button.disabled = false;
+    const response = await this.#send("POST", "/auth/keys", { name: name.value }, CREATE_NOTICE);
+    button.ariaDisabled = null;
     button.textContent = "Create key";
-    if (!response) return;
+    if (!response) {
+      // The length is limited by the field, so the API only refuses a name without letters.
+      name.ariaInvalid = name.value.trim() ? null : "true";
+      if (name.checkVisibility()) name.focus();
+      return;
+    }
     const { key, ...stored } = (await response.json()) as Key & { key: string };
     this.#created = stored.id;
     this.#find("[data-key]").textContent = key;
@@ -176,8 +195,14 @@ class AccountDesk extends HTMLElement {
   }
 
   /** Ask the API for a change. Returns nothing, and says why, when it was not made. */
-  async #send(method: string, path: string, body?: object): Promise<Response | undefined> {
+  async #send(
+    method: string,
+    path: string,
+    body?: object,
+    notice = NOTICE,
+  ): Promise<Response | undefined> {
     this.#tell("");
+    this.#tell("", CREATE_NOTICE);
     try {
       const response = await fetch(path, {
         method,
@@ -185,11 +210,12 @@ class AccountDesk extends HTMLElement {
       });
       // Another tab may have revoked the key already.
       if (response.ok || (method === "DELETE" && response.status === 404)) return response;
-      if (response.status === 401) this.#leave();
-      this.#tell(problem(response));
+      const ended = response.status === 401;
+      if (ended) this.#leave();
+      this.#tell(problem(response), ended ? NOTICE : notice);
     } catch (error) {
       console.error(error);
-      this.#tell(NO_ANSWER);
+      this.#tell(NO_ANSWER, notice);
     }
     return undefined;
   }

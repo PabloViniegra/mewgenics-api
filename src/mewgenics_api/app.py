@@ -8,12 +8,14 @@ from pathlib import Path
 
 from fastapi import Depends, FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 
 from mewgenics_api.accounts.router import KEY_ERRORS, KEY_HEADER, LIMIT_HEADERS, require_key
 from mewgenics_api.accounts.router import router as account_router
 from mewgenics_api.accounts.service import Accounts, accounts_from_env
 from mewgenics_api.catalog.router import details, lists
 from mewgenics_api.catalog.store import CatalogStore
+from mewgenics_api.docs import router as docs_router
 from mewgenics_api.errors import add_error_handlers
 
 DEFAULT_DATABASE = "data/mewgenics.sqlite"
@@ -53,6 +55,8 @@ def create_app(database: Path | None = None, accounts: Accounts | None = None) -
         description=DESCRIPTION,
         # Behind a TLS proxy the redirect would point to http://, which browsers block.
         redirect_slashes=False,
+        docs_url=None,
+        redoc_url=None,
         lifespan=_lifespan,
     )
     app.state.store = CatalogStore(
@@ -66,7 +70,9 @@ def create_app(database: Path | None = None, accounts: Accounts | None = None) -
         allow_headers=[KEY_HEADER],
         expose_headers=LIMIT_HEADERS,
     )
+    app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=6)
     add_error_handlers(app)
+    app.include_router(docs_router)
     if accounts:
         app.middleware("http")(_limit_headers)
         app.include_router(account_router)

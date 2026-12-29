@@ -19,6 +19,17 @@
   padding: var(--space-3) var(--space-4);
 }
 
+.bar a {
+  white-space: nowrap;
+}
+
+/* With a high zoom it would cover half of the page. */
+@media (max-height: 24rem) {
+  .bar {
+    display: none;
+  }
+}
+
 .short {
   grid-column: 1 / -1;
   max-width: 100%;
@@ -40,7 +51,7 @@
 /* Keeps the end of the page and the focused control out from under the bar. */
 html:has(.bar:not([hidden])) {
   padding-bottom: 6rem;
-  scroll-padding-bottom: 7rem;
+  scroll-padding-bottom: 9rem;
 }
 
 .request {
@@ -90,6 +101,13 @@ html:has(.bar:not([hidden])) {
   line-height: 1.55;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+/* Above the filters its height is fixed, so that a response does not push them. */
+@media (max-width: 74.99rem) {
+  .json {
+    height: 26rem;
+  }
 }
 
 /* Beside the grid the panel is sticky, so the whole of it has to fit in the window: the response

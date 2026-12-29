@@ -1,37 +1,74 @@
 .button {
-  composes: small from "../styles/ink.module.css";
   padding: 0.45rem 1.35rem 0.55rem;
   font: 700 var(--text-group) / 1.2 var(--font-hand);
   text-decoration: none;
   cursor: pointer;
 }
 
+/* A sign that points at the response. The label changes from the script, so the board is not markup. */
 .go {
-  background: var(--color-green);
+  --board: var(--color-green);
+  position: relative;
+  isolation: isolate;
+  padding: 0.75rem 4.25rem 0.9rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  background: none;
   color: var(--color-white);
 }
 
-.go:hover {
-  background: var(--color-green-hover);
+.go::before,
+.go::after {
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  background: var(--board);
+  mask: url("../assets/sign-board.svg") 0 0 / 100% 100%;
+  content: "";
+}
+
+.go::after {
+  background: var(--color-ink);
+  mask-image: url("../assets/sign-line.svg");
+}
+
+/* A touch screen would keep the hover after the tap. */
+@media (hover: hover) and (pointer: fine) {
+  .go:hover {
+    --board: var(--color-green-hover);
+  }
 }
 
 .quiet {
+  composes: small from "../styles/ink.module.css";
   padding: 0.2rem 0.75rem 0.3rem;
   background: var(--color-pocket);
   font-size: var(--text-body);
 }
 
-.quiet:hover {
-  background: var(--color-yellow);
+@media (hover: hover) and (pointer: fine) {
+  .quiet:hover {
+    background: var(--color-yellow);
+  }
+}
+
+/* The width of "Copied", so that the neighbours do not move. */
+.button[data-copy] {
+  min-width: 5.5rem;
 }
 
 .button:active {
   translate: 0 2px;
 }
 
-.button:disabled {
+.button:is(:disabled, [aria-disabled="true"]) {
   background: var(--color-pocket);
   color: var(--color-ink);
   cursor: wait;
   translate: none;
+}
+
+.go:is(:disabled, [aria-disabled="true"]) {
+  --board: var(--color-pocket);
+  background: none;
 }

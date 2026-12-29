@@ -7,6 +7,7 @@ import Ribbon from "../components/Ribbon.astro";
 import ServiceIcon from "../components/ServiceIcon.astro";
 import Sheet from "../components/Sheet.astro";
 import SiteIndex from "../components/SiteIndex.astro";
+import ink from "../styles/ink.module.css";
 import styles from "./Reference.module.css";
 
 interface Props {
@@ -15,6 +16,10 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const fullTitle = `${title} | Mewgenics API`;
+// Hosting redirects the addresses that end in a slash.
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const canonical = Astro.site && path !== "/404" && new URL(path, Astro.site).href;
 ---
 
 <!doctype html>
@@ -22,9 +27,17 @@ const { title, description } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>{`${title} | Mewgenics API`}</title>
+    <title>{fullTitle}</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mewgenics API" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
     <Font cssVariable="--font-mali" preload={[{ subset: "latin" }]} />
     <Font cssVariable="--font-andika" preload={[{ subset: "latin", weight: 400 }]} />
     <Font cssVariable="--font-mplus-code" />
@@ -51,12 +64,13 @@ const { title, description } = Astro.props;
         </p>
       </footer>
     </div>
+    <p class={ink.hidden} id="announcer" role="status"></p>
     <script>
       const toggle = document.querySelector<HTMLButtonElement>("#index-toggle");
       const index = document.querySelector<HTMLElement>("#index");
       function show(open: boolean) {
         toggle?.setAttribute("aria-expanded", String(open));
-        if (index) index.style.display = open ? "" : "none";
+        if (index) index.style.display = open ? "block" : "none";
       }
       toggle?.addEventListener("click", () => show(toggle.ariaExpanded === "false"));
       show(false);

@@ -3,8 +3,11 @@ import { idsProblem, numberProblem, splitIds } from "./filter-values";
 import { searchFor, targetFrom } from "./page-address";
 import { curl } from "./request";
 import { readJson, summary } from "./response";
+import { waitText } from "./wait";
 
 const KEY = "api-key";
+/** Milliseconds that the cat stays down at least. With a fast answer the gesture would not be seen. */
+const DUCK = 400;
 
 interface ErrorBody {
   error?: { message: string; details: { field: string; message: string }[] };
@@ -69,6 +72,8 @@ class RequestPanel extends HTMLElement {
   #path: string | undefined;
   #examples: Record<string, unknown> = {};
   #running: AbortController | undefined;
+  #duckedAt = 0;
+  #rise: ReturnType<typeof setTimeout> | undefined;
 
   connectedCallback() {
     this.#target = this.dataset["target"] ?? "";
@@ -92,9 +97,12 @@ class RequestPanel extends HTMLElement {
       if (target instanceof HTMLInputElement && target.ariaInvalid) mark(target);
       build(builder);
     });
-    builder?.addEventListener("change", ({ target }) => {
+    // Not on change: a number field does not send it for text that is not a number.
+    builder?.addEventListener("focusout", ({ target }) => {
       if (target instanceof HTMLInputElement) mark(target);
     });
+    // Leaving a field can show its error, which would move the button away before the click.
+    builder?.querySelector("[type=reset]")?.addEventListener("mousedown", (event) => event.preventDefault());
     builder?.addEventListener("reset", (event) => {
       event.preventDefault();
       write(builder, "");
@@ -105,19 +113,27 @@ class RequestPanel extends HTMLElement {
     }
     this.#find("form").addEventListener("submit", (event) => {
       event.preventDefault();
-      this.#run();
+      if (this.#submit.ariaDisabled !== "true") this.#run();
     });
     this.#keepKey();
     this.#followScroll();
 
     const names = [...(builder?.elements ?? [])].map((control) => control.getAttribute("name") ?? "");
     const targets = [...pockets].map((pocket) => pocket.value);
-    const saved = targetFrom(location.search, this.#path, names.filter(Boolean), targets);
-    if (!saved) return;
-    if (builder) write(builder, saved);
-    if (builder && !targets.includes(saved)) return build(builder);
-    for (const pocket of pockets) pocket.checked = pocket.value === saved;
-    this.#pick(saved);
+    const saved = () => targetFrom(location.search, this.#path, names.filter(Boolean), targets);
+    const open = (target: string) => {
+      if (builder) write(builder, target);
+      if (builder && !targets.includes(target)) return build(builder);
+      for (const pocket of pockets) pocket.checked = pocket.value === target;
+      this.#pick(target);
+    };
+    const first = saved();
+    if (first) open(first);
+    window.addEventListener("popstate", () => {
+      const target = saved() ?? this.dataset["target"] ?? "";
+      // The links inside the page also get here, and they must not clear the response.
+      if (target !== this.#target) open(target);
+    });
   }
 
   /** Keep the key while the tab is open, so that another page does not ask for it again. */
@@ -171,10 +187,11 @@ class RequestPanel extends HTMLElement {
     this.#find("[data-status]").textContent = status;
     const json = this.#find("[data-json]");
     json.textContent = JSON.stringify(body, null, 2) ?? "";
-    json.hidden = body === undefined;
+    json.style.visibility = body === undefined ? "hidden" : "";
     json.scrollTop = 0;
     this.#fail("");
     this.#key.removeAttribute("aria-invalid");
+    this.#key.setAttribute("aria-describedby", "api-key-hint");
   }
 
   #fail(message: string, needsKey = false) {
@@ -188,10 +205,15 @@ class RequestPanel extends HTMLElement {
     return this.#find("input");
   }
 
+  get #submit(): HTMLButtonElement {
+    return this.#find("[type=submit]");
+  }
+
   async #run() {
     const running = new AbortController();
     this.#running = running;
     this.#busy(true);
+    this.#find("[data-status]").textContent = "Running";
     this.#fail("");
     try {
       const key = this.#key.value.trim();
@@ -204,6 +226,7 @@ class RequestPanel extends HTMLElement {
       this.#show(summary(`Response ${response.status}`, body, left), body);
       if (response.status === 401) {
         this.#key.setAttribute("aria-invalid", "true");
+        this.#key.setAttribute("aria-describedby", "request-problem api-key-hint");
         this.#fail(
           key
             ? "The API did not accept this key. Check that you copied all of it."
@@ -211,8 +234,9 @@ class RequestPanel extends HTMLElement {
           true,
         );
       } else if (response.status === 429) {
-        const minutes = Math.ceil(Number(response.headers.get("Retry-After")) / 60);
-        this.#fail(`This key has used its requests. Try again in ${minutes} min.`);
+        const period = response.headers.get("X-RateLimit-Daily-Remaining") === "0" ? "today" : "this minute";
+        const wait = waitText(response.headers.get("Retry-After"));
+        this.#fail(`This key has used its requests for ${period}. Try again in ${wait}.`);
       } else if (!body) {
         this.#fail("The answer did not come from the API: it is not JSON. Try again in a minute.");
       } else if (body.error) {
@@ -230,11 +254,21 @@ class RequestPanel extends HTMLElement {
   }
 
   #busy(busy: boolean) {
-    const button = this.#find<HTMLButtonElement>("[type=submit]");
-    button.disabled = busy;
+    const button = this.#submit;
+    button.style.minWidth = busy ? `${button.offsetWidth}px` : "";
+    // A disabled button would lose the focus.
+    button.ariaDisabled = busy ? "true" : null;
     button.textContent = busy ? "Running" : "Run with your key";
     const cat = this.#find("[data-cat]");
-    cat.classList.toggle(cat.dataset["ducked"] ?? "", busy);
+    const ducked = cat.dataset["ducked"] ?? "";
+    clearTimeout(this.#rise);
+    if (busy) {
+      this.#duckedAt = performance.now();
+      cat.classList.add(ducked);
+    } else {
+      const left = DUCK - (performance.now() - this.#duckedAt);
+      this.#rise = setTimeout(() => cat.classList.remove(ducked), Math.max(0, left));
+    }
   }
 }
 

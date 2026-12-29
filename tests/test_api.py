@@ -1,3 +1,4 @@
+import re
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -260,6 +261,27 @@ def test_openapi_documents_filters_and_errors(client: TestClient) -> None:
     operation = schema["paths"]["/v1/abilities"]["get"]
     assert {"class", "mana_cost_max", "limit"} <= {p["name"] for p in operation["parameters"]}
     assert "ErrorResponse" in str(operation["responses"]["422"])
+
+
+def test_docs_only_run_the_pinned_files(client: TestClient) -> None:
+    page = client.get("/docs").text
+    tags = re.findall(r"<(?:script|link)[^>]+https://[^>]+>", page)
+    assert len(tags) == 2
+    for tag in tags:
+        assert re.search(r"swagger-ui-dist@\d+\.\d+\.\d+/", tag)
+        assert 'integrity="sha384-' in tag and 'crossorigin="anonymous"' in tag
+    assert client.get("/redoc").status_code == 404
+
+
+def test_long_responses_are_compressed(client: TestClient) -> None:
+    assert client.get("/v1/abilities").headers["content-encoding"] == "gzip"
+    plain = client.get("/v1/abilities", headers={"Accept-Encoding": "identity"})
+    assert "content-encoding" not in plain.headers
+
+
+@pytest.mark.parametrize("path", ["/v1/items/missing", "/v1/items?bad=1", "/nothing"])
+def test_errors_are_not_cached(client: TestClient, path: str) -> None:
+    assert client.get(path).headers["cache-control"] == "no-store"
 
 
 def test_missing_database_says_how_to_create_it(tmp_path: Path) -> None:

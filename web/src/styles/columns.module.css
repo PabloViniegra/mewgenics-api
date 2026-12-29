@@ -44,5 +44,13 @@
 
 /* A page without a request. */
 .single {
-  max-width: 48rem;
+  display: grid;
+  grid-template-columns: minmax(0, 48rem);
+}
+
+@media (min-width: 88rem) {
+  .single {
+    grid-template-columns: minmax(0, 48rem) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
 }

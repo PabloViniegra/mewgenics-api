@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="web/public/favicon.svg" width="220" alt="Mewgenics API logo: the head of a lavender cat with a single yellow eye and one tooth">
+</p>
+
 # Mewgenics API
 
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
@@ -133,6 +137,17 @@ pnpm dev
 ```
 
 Open <http://localhost:4321>. To run requests from its pages, keep the API running on port 8000.
+
+## Architecture
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.png">
+  <img src="docs/images/architecture.png" alt="Architecture of the public instance. Firebase Hosting serves the website and passes API requests to FastAPI on Cloud Run, which reads the game data from SQLite, the accounts from Firestore and its secrets from Secret Manager. GitHub Actions deploys each push to main and refreshes the wiki data every week.">
+</picture>
+
+This is the public instance. The game data travels inside the Docker image, so the API never queries
+the wiki. A copy run with Docker, without accounts, only needs FastAPI and SQLite.
+[docs/deployment.md](docs/deployment.md) has the details.
 
 ## Game data
 

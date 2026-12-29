@@ -1,4 +1,5 @@
 ---
+import Label from "../components/Label.astro";
 import Page from "../components/Page.astro";
 import PocketGrid from "../components/PocketGrid.astro";
 import RequestPanel from "../components/RequestPanel.astro";
@@ -15,7 +16,7 @@ const { pockets, picked, examples } = start;
 ---
 
 <Reference
-  title="Start here"
+  title="Free game data API"
   description="A free, read-only HTTP API with the abilities, items, enemies and mutations of Mewgenics, taken from the Mewgenics Wiki."
 >
   <div class={columns.columns}>
@@ -31,14 +32,14 @@ const { pockets, picked, examples } = start;
           Discord, or <a href="/docker">run your own copy</a> without keys. The examples on these pages work
           without one.
         </p>
-        <h2>{pockets.title}</h2>
+        <h2 id="pockets">{pockets.title}</h2>
         <p>{pockets.intro}</p>
         <PocketGrid pockets={pockets} picked={picked} />
       </Page>
     </div>
     <div class={columns.request}><RequestPanel target={picked} examples={examples} /></div>
     <Sheet class={columns.more}>
-      <h2>Lists and records</h2>
+      <Label>Lists and records</Label>
       <p>
         Each resource has a list and a path for one record. A list returns <code>data</code> and{" "}
         <code>pagination</code>, whose <code>total</code> counts every match and not only this page.

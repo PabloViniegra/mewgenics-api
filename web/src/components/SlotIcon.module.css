@@ -8,6 +8,11 @@
   stroke-linejoin: round;
 }
 
+.large {
+  width: 3rem;
+  height: 3rem;
+}
+
 .plain {
   fill: var(--color-pocket-hover);
 }
@@ -30,4 +35,10 @@
 
 .lavender {
   fill: var(--color-lavender);
+}
+
+@media (forced-colors: active) {
+  .icon {
+    stroke: CanvasText;
+  }
 }

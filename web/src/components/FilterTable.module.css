@@ -64,3 +64,9 @@
   margin-top: var(--space-5);
   padding-left: 6px;
 }
+
+@media (forced-colors: active) {
+  .control[aria-invalid="true"] {
+    border-width: 4px;
+  }
+}

@@ -17,7 +17,7 @@ html {
 
 body {
   min-width: 20rem;
-  background: var(--color-ground) url("../assets/paper-ground.webp");
+  background: var(--color-ground) url("../assets/paper-ground.svg");
   color: var(--color-ink);
   font: 400 var(--text-body) / 1.55 var(--font-text);
 }

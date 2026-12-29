@@ -17,11 +17,11 @@ import styles from "./AccountDesk.module.css";
   </div>
 
   <div class={styles.view} data-view="no-accounts" hidden>
-    <p>This copy of the API has no accounts, so its requests do not need a key. <a href="/">Start here</a>.</p>
+    <p tabindex="-1" data-landing>This copy of the API has no accounts, so its requests do not need a key. <a href="/">Start here</a>.</p>
   </div>
 
   <div class={styles.view} data-view="signed-out" hidden>
-    <p tabindex="-1" data-sign-in>
+    <p tabindex="-1" data-sign-in data-landing>
       <span data-goodbye></span>Sign in to create a key. It is free, and there is no password to remember.
     </p>
     <div class={styles.row}>
@@ -50,7 +50,7 @@ import styles from "./AccountDesk.module.css";
       </Sheet>
     </div>
 
-    <h2 tabindex="-1" data-keys-title>Keys</h2>
+    <h2 tabindex="-1" data-keys-title data-landing>Keys</h2>
     <p data-empty>You have no keys yet.</p>
     <ul class={styles.keys} data-keys></ul>
     <template data-key-row>
@@ -68,7 +68,9 @@ import styles from "./AccountDesk.module.css";
         required
         maxlength={50}
         autocomplete="off"
+        aria-describedby="create-problem key-name-hint"
       />
+      <Notice hidden id="create-problem" data-create-notice />
       <Button type="submit">Create key</Button>
     </form>
 

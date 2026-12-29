@@ -43,7 +43,7 @@
 }
 
 .title {
-  --ribbon-line: 6px;
+  --ribbon-line: 3.5px;
   --ribbon-tail: 2rem;
   min-width: min(28rem, 100%);
   padding: 0.95rem 2rem 1.35rem;
@@ -51,7 +51,7 @@
 }
 
 .brand {
-  --ribbon-line: 5px;
+  --ribbon-line: 3.5px;
   --ribbon-tail: 1.75rem;
   padding: 0.85rem 2.25rem 0.95rem;
   font-size: var(--text-heading);
@@ -60,7 +60,7 @@
 @media (max-width: 30rem) {
   .title,
   .brand {
-    --ribbon-line: 4px;
+    --ribbon-line: 3px;
     --ribbon-tail: 1.1rem;
   }
 

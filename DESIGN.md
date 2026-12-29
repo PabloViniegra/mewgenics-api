@@ -2,10 +2,10 @@
 name: Mewgenics API
 description: A reference drawn like the backpack of a scruffy cat, with real data in every pocket.
 colors:
-  ground: "#b9b7ad"
-  paper: "#e4e3e0"
-  paper-side: "#d9d8d5"
-  ribbon: "#dedcd8"
+  ground: "#b9b89c"
+  paper: "#e0dfdc"
+  paper-side: "#d6d5d2"
+  ribbon: "#ecebe8"
   ribbon-tail: "#a9a7a3"
   pocket: "#c9c7c3"
   pocket-hover: "#efede8"
@@ -57,6 +57,7 @@ typography:
     fontWeight: 500
     lineHeight: 1.6
 rounded:
+  paper: "2px"
   sheet: "6px"
   small: "5px"
 spacing:
@@ -70,12 +71,12 @@ components:
   sheet-paper:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.sheet}"
+    rounded: "{rounded.paper}"
     padding: "{spacing.6}"
   sheet-side:
     backgroundColor: "{colors.paper-side}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.sheet}"
+    rounded: "{rounded.paper}"
   sheet-white:
     backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
@@ -84,7 +85,7 @@ components:
     backgroundColor: "{colors.night}"
     textColor: "{colors.night-text}"
     typography: "{typography.code-small}"
-    rounded: "{rounded.sheet}"
+    rounded: "{rounded.paper}"
   ribbon-title:
     backgroundColor: "{colors.ribbon}"
     textColor: "{colors.ink}"
@@ -100,7 +101,7 @@ components:
     textColor: "{colors.white}"
     typography: "{typography.group}"
     rounded: "{rounded.small}"
-    padding: "0.45rem 1.35rem 0.55rem"
+    padding: "0.75rem 4.25rem 0.9rem 1.5rem"
   button-go-hover:
     backgroundColor: "{colors.green-hover}"
   button-quiet:
@@ -113,7 +114,7 @@ components:
   pocket:
     backgroundColor: "{colors.pocket}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.small}"
+    rounded: "{rounded.paper}"
     height: "3.125rem"
   pocket-hover:
     backgroundColor: "{colors.pocket-hover}"
@@ -136,6 +137,18 @@ components:
     typography: "{typography.small}"
     rounded: "{rounded.small}"
     padding: "{spacing.3} {spacing.4}"
+  label:
+    backgroundColor: "{colors.pocket}"
+    textColor: "{colors.ink}"
+    typography: "{typography.heading}"
+    rounded: "{rounded.paper}"
+    padding: "0.45rem 3.5rem 0.6rem 2rem"
+  sitter:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    typography: "{typography.group}"
+    rounded: "{rounded.sheet}"
+    padding: "0.85rem 1.25rem 1.05rem"
 ---
 
 # Design System: Mewgenics API
@@ -150,11 +163,11 @@ The look serves a reference for experienced developers. The hand-drawn part is t
 
 **Key Characteristics:**
 
-- Warm grey paper in several tones, with one thick ink line around everything that matters.
+- Warm grey paper in several tones, with a thin line around paper and a thick one around what speaks or is pressed.
 - Small-cap hand lettering for names, a plain text face for reading, a code face for data.
 - Three working colours, each with a single meaning: yellow, red and green.
 - Real records and counts, never sample shapes.
-- One character, the cat, which reacts to the request.
+- One character, the cat, which reacts to the request and comments on the pages that have none.
 
 ## Colors
 
@@ -176,8 +189,8 @@ Worn paper greys with black ink, and muted colours that always mean something.
 
 ### Neutral
 
-- **Worn Ground** (`ground`): the page, under the paper texture. Its darkest patches reach `#868379`.
-- **Sheet Greys** (`paper`, `paper-side`): the main sheet and the index.
+- **Worn Ground** (`ground`): the page, with scribbled doodles. The darkest thing on it is their line, `#a5a386`.
+- **Sheet Greys** (`paper`, `paper-side`): the main sheet and the index, with worn patches.
 - **Ribbon Greys** (`ribbon`, `ribbon-tail`): the front of a ribbon and its folded tails.
 - **Pocket Greys** (`pocket`, `pocket-hover`): things to press.
 - **Ink** (`ink`, `rule`): text and lines; `rule` is ink at a third of its strength, for table rows.
@@ -209,13 +222,13 @@ Mali in small caps gives names a hand-lettered voice. Andika keeps similar lette
 
 ### Named Rules
 
-**The Name Rule.** Mali is for names, buttons and pocket numbers. Sentences are set in Andika.
+**The Name Rule.** Mali is for names, buttons, pocket numbers and what the cat says. Every other sentence is set in Andika.
 
 **The Exact Text Rule.** Anything that goes in a request appears in M PLUS 1 Code, spelled and cased as the API expects it.
 
 ## Layout
 
-The page is at most 90rem wide. From 75rem the pages of a resource and the home have three columns: the index (16.375rem), the main sheet (up to 40.625rem) and the request panel (20 to 24.5rem), which stays in view while the filters scroll. The response gives up its height so that the panel fits in the window. Under 48rem of height the cat leaves, and under 43rem the panel scrolls with the page. From 60rem to 75rem the panel moves into the main column, between the pockets and the filters. Pages that only explain, and the account, use a single sheet of up to 48rem. Below 60rem the index folds behind a "Contents" button. Below 40rem tables lose their columns and the slot names go under their drawings. Nothing scrolls sideways at 320px.
+The page is at most 90rem wide. From 75rem the pages of a resource and the home have three columns: the index (16.375rem), the main sheet (up to 40.625rem) and the request panel (20 to 24.5rem), which stays in view while the filters scroll. The response gives up its height so that the panel fits in the window. Under 48rem of height the cat leaves, and under 43rem the panel scrolls with the page. From 60rem to 75rem the panel moves into the main column, between the pockets and the filters. Between 75rem and 80rem the title is smaller, and up to 87.5rem the slot names go under their drawings, because the main sheet is at its narrowest. Pages that only explain, and the account, use a single column of up to 48rem, and from 88rem the cat sits beside it. Below 60rem the index folds behind a "Contents" button. Below 40rem tables lose their columns and the slot names go under their drawings. Nothing scrolls sideways at 320px.
 
 Sheets are separated by 2.25rem. Inside them, padding is 2.25rem, or 1.5rem by 1rem on narrow screens. Related lines sit 0.5 to 0.75rem apart, and there is more space above a heading than below it.
 
@@ -229,9 +242,9 @@ There are no shadows. Depth comes from overlap and ink: a ribbon covers the top 
 
 ## Shapes
 
-The ink line is a nine-slice SVG used as `border-image`, in two weights: `sheet` for large surfaces and `small` for controls. It sits over the edge of the background, so any background colour works. Classes get it with `composes` from `web/src/styles/ink.module.css`. Corners are nearly square (6px and 5px); the wobble does the work.
+The ink line is a nine-slice SVG used as `border-image`. Its weight says what the thing does, not how big it is. The thin pens, `paper` and `pocket`, draw paper and the pockets on it. The thick ones, `sheet` and `small`, draw what speaks or is pressed: the request, the cat's words, notices, buttons and fields. The line sits over the edge of the background, so any background colour works. Classes get it with `composes` from `web/src/styles/ink.module.css`. Corners are nearly square (2px, 5px and 6px); the wobble does the work.
 
-A picked or invalid control has a thicker line (`border-image-width: 19px; border-image-outset: 9px`).
+A picked or invalid control has a thicker line (19px wide, 9px outside).
 
 Drawings have black outlines with round joins and flat fills from the palette. They live as paths in `web/src/drawings/`.
 
@@ -239,7 +252,7 @@ The icons of GitHub, Discord and Docker are our own drawings in one flat colour,
 
 ### Named Rules
 
-**The One Pen Rule.** Every edge comes from `ink.module.css` or a drawing with the same uneven line. Table rows are the only straight lines.
+**The One Pen Rule.** Every edge comes from `ink.module.css` or a drawing with the same uneven line. Table rows are the only straight lines. Only with forced colours do edges become plain borders, because the ink is an image.
 
 ## Components
 
@@ -251,31 +264,35 @@ A piece of paper with an inked edge. The tone says what is on it: `paper` for co
 
 ### Ribbon
 
-A folded ribbon with a name on it. `title` holds the only `h1` of the page and overlaps its sheet; `brand` holds the name of the site. The line and the tails get smaller on narrow screens.
+A folded ribbon with a name on it. `title` holds the only `h1` of the page and overlaps its sheet; `brand` holds the name of the site. The line is 3.5px, and 3px on narrow screens, where the tails are shorter too.
 
 ### Button
 
-- **Go:** green with white Mali text; darker on hover. One per page.
+- **Go:** a green sign that points at the response, with white Mali text; darker on hover. One per page.
 - **Quiet:** pocket grey, smaller; yellow on hover. For everything else: copying, opening, signing in, revoking. With an address it is a link.
+- **Hover:** only with a mouse. A touch screen would keep it after the tap.
 - **Pressed:** moves down 2px.
-- **Disabled:** pocket grey with ink text, and a label that says what is happening ("Running").
+- **Busy:** pocket grey with ink text, the same width, and a label that says what is happening ("Running"). It is `aria-disabled`, not `disabled`, so it keeps the focus.
+- **Copy:** says "Copied" for two seconds. If the browser refuses, it selects the text and says so.
 - **Focus:** a 3px `focus` ring, 5px away from the edge; `yellow` on night sheets.
 
 ### Pocket grid
 
-The signature component. A table of radio buttons where each pocket shows how many records match its row and column. Picking one turns it red, thickens its line, enlarges its number, and rewrites the request and the response. The arrow keys move between pockets.
+The signature component. A table of radio buttons where each pocket shows how many records match its row and column. Picking one turns it red, thickens its line, enlarges its number, and rewrites the request and the response. The arrow keys move between pockets. A pocket moves down 2px when pressed, like a button.
+
+On the home each pocket also has a drawing of what is inside. Those are 6.75rem high, or 3.75rem on narrow screens, with the drawing beside the number.
 
 Resources that divide in one way only use a list of labelled pockets, with the same behaviour.
 
 ### Request panel
 
-A white sheet with the request and a quiet "Copy" button, the key field, the green button and a night sheet with the response. The example response is in the page from the start, so it works without a key. Its heading says whether the body is an example or a live response, with its status, the matches of a list and the requests left.
+A white sheet with the request and a quiet "Copy" button, the key field, the green button and a night sheet with the response. The example response is in the page from the start, so it works without a key. Its heading says whether the body is an example or a live response, with its status, the matches of a list and the requests left. Below 75rem the response has a fixed height, so that the filters under it do not move.
 
 The key is masked, with a quiet "Show key" button, and stays in the tab until it closes. The link to get a key is in the hint, and in the notice when the API asks for one. The address of the page keeps the request, so it survives a reload and can be shared; the first request of a page leaves the address clean.
 
 ### Request bar
 
-A white sheet fixed to the bottom of the window while the request panel is out of view: the request in one line, "Copy" and a link to the panel. It has no green button. The page scrolls focused controls clear of it.
+A white sheet fixed to the bottom of the window while the request panel is out of view: the request in one line, "Copy" and a link to the panel. It has no green button. The page scrolls focused controls clear of it. It leaves when the window is under 24rem high, as with a high zoom.
 
 ### Field
 
@@ -283,7 +300,7 @@ A bold label above, a white input with code text, and a hint below. An invalid f
 
 ### Notice
 
-White, with a red warning triangle and a sentence that names the problem and the next step. It appears next to what failed.
+White, with a red warning triangle and a sentence that names the problem and the next step. It appears next to what failed, and describes the field when the field is the problem.
 
 ### Index
 
@@ -303,6 +320,10 @@ One row per field of a record: its name, its type and its meaning. Each object i
 
 The title ribbon over its paper sheet. The sheet leaves 6rem at the top, so the tails of the ribbon never cover text.
 
+### Label
+
+A slip of `pocket` paper, slightly turned and held with tape, over the top edge of a sheet. It holds the `h2` of the sheets that follow the first one on a page.
+
 ### Snippet
 
 A white sheet with a request and its "Copy" button, or a night sheet with a response. For code inside a page.
@@ -313,7 +334,11 @@ A white `dialog` over a `rule` backdrop, before anything that cannot be undone. 
 
 ### Cat
 
-It hangs over the request and ducks while one runs (0.5s, `--ease-out`). It is decoration for screen readers and stays still with reduced motion.
+It hangs over the request and ducks while one runs. It hides in 0.2s and comes back in 0.5s, with `--ease-out`, and stays down for at least 0.4s so that a fast answer still shows the gesture. The answer never waits for it.
+
+On the pages without a request (`Sitter`) it sits still and says one short sentence in a white bubble. The sentence is a joke about the page, never the only place where something is explained.
+
+The drawing is decoration for screen readers and stays still with reduced motion.
 
 ## Do's and Don'ts
 
@@ -321,7 +346,7 @@ It hangs over the request and ducks while one runs (0.5s, `--ease-out`). It is d
 
 - **Do** take counts, values and example responses from the built database.
 - **Do** keep "Unofficial fan project" visible on every page, and the wiki attribution in the footer.
-- **Do** check text over `ground` against its darkest patch (`#868379`): only `ink` text reaches 4.5:1 there.
+- **Do** check text over `ground` against the line of its doodles (`#a5a386`), and use `ink` for it.
 - **Do** keep requests and responses upright, still and selectable.
 - **Do** add a new colour, size or space to `tokens.css` before using it in more than one component.
 
@@ -331,5 +356,5 @@ It hangs over the request and ducks while one runs (0.5s, `--ease-out`). It is d
 - **Don't** add shadows, gradients, blur or rounded pills.
 - **Don't** draw an edge with a plain CSS border.
 - **Don't** put small text in white on `red` or `green` below body size; those pairs barely pass 4.5:1.
-- **Don't** animate anything other than the cat and the press of a button.
+- **Don't** animate anything other than the cat. Buttons and pockets move down 2px when pressed, without a transition.
 - **Don't** show a second green button on a page.

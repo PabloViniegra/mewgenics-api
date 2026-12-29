@@ -1,5 +1,5 @@
 .pocket {
-  composes: small from "../styles/ink.module.css";
+  composes: pocket from "../styles/ink.module.css";
   display: grid;
   place-items: center;
   height: 3.125rem;
@@ -8,13 +8,18 @@
   cursor: pointer;
 }
 
-.pocket:hover {
-  background: var(--color-pocket-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pocket:hover {
+    background: var(--color-pocket-hover);
+  }
+}
+
+.pocket:active {
+  translate: 0 2px;
 }
 
 .pocket:has(:checked) {
-  border-image-width: 19px;
-  border-image-outset: 9px;
+  border-image: url("../assets/ink-small.svg") 12 / 19px / 9px round;
   background: var(--color-red);
   color: var(--color-white);
   font-size: 1.75rem;
@@ -25,6 +30,30 @@
   outline-offset: 5px;
 }
 
+/* A pocket with something in it. */
+.pocket:has(svg) {
+  gap: 0.35rem;
+  align-content: center;
+  height: 6.75rem;
+}
+
+@media (max-width: 40rem) {
+  .pocket:has(svg) {
+    display: flex;
+    justify-content: center;
+    height: 3.75rem;
+  }
+}
+
 .radio {
   composes: hidden from "../styles/ink.module.css";
+}
+
+@media (forced-colors: active) {
+  .pocket:has(:checked) {
+    border: 2px solid CanvasText;
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
 }

@@ -1,12 +1,13 @@
 ---
-import { slots } from "../drawings/slots";
+import type { Shape } from "../drawings/slots";
 import styles from "./SlotIcon.module.css";
 
 interface Props {
-  slot: keyof typeof slots;
+  shapes: Shape[];
+  large?: boolean;
 }
 ---
 
-<svg class={styles.icon} viewBox="0 0 40 40" aria-hidden="true">
-  {slots[Astro.props.slot].map(({ tone, d }) => <path class={styles[tone]} d={d} />)}
+<svg class:list={[styles.icon, Astro.props.large && styles.large]} viewBox="0 0 40 40" aria-hidden="true">
+  {Astro.props.shapes.map(({ tone, d }) => <path class={styles[tone]} d={d} />)}
 </svg>
