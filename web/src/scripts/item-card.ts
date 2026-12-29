@@ -19,7 +19,6 @@ interface Item extends Named {
 
 export interface Card {
   name: string;
-  slot: string | null;
   /** Slot and rarity, as the filters write them. */
   kind: string;
   description: string;
@@ -37,7 +36,6 @@ export function itemCard(target: string, body: unknown): Card | undefined {
   const { name, slot, rarity, description, uses, damage, sets, status_effects } = item;
   return {
     name,
-    slot,
     kind: [slot, rarity].filter(Boolean).join(" · "),
     description: description ?? "",
     facts: [

@@ -1,4 +1,4 @@
-type Tone = "plain" | "line" | "green" | "red" | "yellow" | "lavender";
+type Tone = "plain" | "ink" | "line" | "green" | "red" | "yellow" | "lavender";
 
 export interface Shape {
   tone: Tone;

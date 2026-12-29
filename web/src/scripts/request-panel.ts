@@ -1,7 +1,8 @@
-import { NOTHING, SILENCE, slotLines, STRANGER, TIRED } from "../data/cat-lines";
+import { NOTHING, SILENCE, STRANGER, TIRED, wornLines } from "../data/cat-lines";
 import { copy } from "./copy";
 import { idsProblem, numberProblem, splitIds } from "./filter-values";
 import { itemCard } from "./item-card";
+import { outfit } from "./outfit";
 import { searchFor, targetFrom } from "./page-address";
 import { curl, liveRequest } from "./request";
 import { readJson, summary } from "./response";
@@ -88,7 +89,7 @@ class RequestPanel extends HTMLElement {
   connectedCallback() {
     this.#target = this.dataset["target"] ?? "";
     this.#examples = JSON.parse(this.#find("[data-examples]").textContent);
-    this.#wears = itemCard(this.#target, this.#examples[this.#target])?.slot ?? null;
+    this.#wears = outfit(this.#target, this.#examples[this.#target]);
     const builder = document.querySelector<HTMLFormElement>("[data-builder]");
     this.#path = builder?.dataset["builder"];
     const pockets = document.querySelectorAll<HTMLInputElement>("input[name=pocket]");
@@ -300,8 +301,8 @@ class RequestPanel extends HTMLElement {
     this.#view(!card || live || this.#prefersJson);
     json.hidden ||= body === undefined;
     const { data } = (body ?? {}) as { data?: unknown[] };
-    const slot = card?.slot ?? null;
-    this.#dress(slot, data?.length === 0 ? NOTHING : (slotLines[slot ?? ""] ?? ""));
+    const wears = outfit(this.#target, body);
+    this.#dress(wears, data?.length === 0 ? NOTHING : (wornLines[wears ?? ""] ?? ""));
     this.#fail("");
     this.#clearKeyError();
   }
@@ -313,19 +314,19 @@ class RequestPanel extends HTMLElement {
   }
 
   /** Change what the cat has on. It ducks for it, unless a request already keeps it down. */
-  #dress(slot: string | null, line: string) {
+  #dress(wears: string | null, line: string) {
     // The arrow keys can pick another pocket before the cat has changed.
     const changing = this.#change !== undefined;
     clearTimeout(this.#change);
     const change = () => {
       this.#change = undefined;
       for (const worn of this.querySelectorAll<SVGElement>("[data-worn]")) {
-        worn.toggleAttribute("data-off", worn.dataset["worn"] !== slot);
+        worn.toggleAttribute("data-off", worn.dataset["worn"] !== wears);
       }
       this.#say(line);
     };
-    const same = slot === this.#wears;
-    this.#wears = slot;
+    const same = wears === this.#wears;
+    this.#wears = wears;
     if ((same && !changing) || this.#running) {
       change();
       return;

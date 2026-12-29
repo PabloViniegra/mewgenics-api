@@ -2,6 +2,7 @@
 import { origin } from "../data/origin";
 import { curl } from "../scripts/request";
 import { itemCard } from "../scripts/item-card";
+import { outfit } from "../scripts/outfit";
 import { summary } from "../scripts/response";
 import Button from "./Button.astro";
 import Cat from "./Cat.astro";
@@ -23,6 +24,7 @@ interface Props {
 
 const { target, examples } = Astro.props;
 const card = itemCard(target, examples[target]);
+const wears = outfit(target, examples[target]);
 const keyRequired = import.meta.env.PUBLIC_API_KEY_REQUIRED === "true";
 ---
 
@@ -34,13 +36,13 @@ const keyRequired = import.meta.env.PUBLIC_API_KEY_REQUIRED === "true";
   data-target={target}
 >
   <div class={styles.request}>
-    <Cat wears={card?.slot ?? null} />
+    <Cat wears={wears} />
     <Sheet tone="white" class={styles.sheet}>
       <svg class={catStyles.paws} viewBox="0 0 134 34" aria-hidden="true">
         <path d={paws}></path><path class={catStyles.fine} d={toes}></path>
         {
-          Object.entries(hanging).map(([slot, shapes]) => (
-            <g class={catStyles.worn} data-worn={slot} data-off={card?.slot !== slot || undefined}>
+          Object.entries(hanging).map(([name, shapes]) => (
+            <g class={catStyles.worn} data-worn={name} data-off={wears !== name || undefined}>
               {shapes.map(({ tone, d }) => <path class={tones[tone]} d={d} />)}
             </g>
           ))

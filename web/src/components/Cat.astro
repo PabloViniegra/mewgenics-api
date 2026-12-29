@@ -1,5 +1,5 @@
 ---
-import { slotLines } from "../data/cat-lines";
+import { wornLines } from "../data/cat-lines";
 import * as cat from "../drawings/cat";
 import { glasses, worn } from "../drawings/worn";
 import styles from "./Cat.module.css";
@@ -7,12 +7,12 @@ import CatHead from "./CatHead.astro";
 import tones from "./SlotIcon.module.css";
 
 interface Props {
-  /** Slot of the item that it has on. */
+  /** What it has on: the slot of an item or a resource. */
   wears: string | null;
 }
 
 const { wears } = Astro.props;
-const line = slotLines[wears ?? ""];
+const line = wornLines[wears ?? ""];
 ---
 
 <div class={styles.spot} aria-hidden="true">
@@ -27,8 +27,8 @@ const line = slotLines[wears ?? ""];
         <path class={styles.frame} d={glasses}></path>
       </g>
       {
-        Object.entries(worn).map(([slot, shapes]) => (
-          <g class={styles.worn} data-worn={slot} data-off={wears !== slot || undefined}>
+        Object.entries(worn).map(([name, shapes]) => (
+          <g class={styles.worn} data-worn={name} data-off={wears !== name || undefined}>
             {shapes.map(({ tone, d }) => <path class={tones[tone]} d={d} />)}
           </g>
         ))
