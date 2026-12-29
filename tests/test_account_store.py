@@ -7,12 +7,19 @@ import os
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime
+from unittest.mock import Mock
 
 import pytest
-from google.api_core.exceptions import Aborted
+from google.api_core.exceptions import Aborted, InternalServerError, ServiceUnavailable
 from memory_store import MemoryStore
 
-from mewgenics_api.accounts.firestore import FirestoreStore, _available
+from mewgenics_api.accounts.firestore import (
+    COMMIT,
+    FirestoreStore,
+    _account,
+    _available,
+    _Transaction,
+)
 from mewgenics_api.accounts.store import (
     MAX_KEYS,
     AccountMissing,
@@ -53,6 +60,21 @@ def test_sign_in_creates_the_account_and_then_updates_its_name(store: AccountSto
     assert [(key.digest, key.name, key.hint) for key in account.keys] == [
         (digest(1), "bot", "abcd")
     ]
+
+
+def test_sessions_last_until_they_are_ended(store: AccountStore) -> None:
+    first = store.save_login("github:1", "Tom", NOW)
+    assert first.session
+    assert store.save_login("github:1", "Thomas", NOW).session == first.session
+    store.end_sessions("github:1")
+    account = store.account("github:1")
+    assert account is not None
+    assert account.session not in ("", first.session)
+    assert account.name == "Thomas"
+
+    store.delete_account("github:1")
+    store.end_sessions("github:1")
+    assert store.account("github:1") is None
 
 
 def test_a_removed_key_stops_working_and_frees_its_slot(store: AccountStore) -> None:
@@ -117,6 +139,58 @@ def test_simultaneous_requests_cannot_exceed_the_maximum_of_keys() -> None:
     # Under contention some requests may have to be retried, but none gets past the maximum.
     assert 1 <= added.count(True) == len(account.keys) <= MAX_KEYS
     assert len({key.slot for key in account.keys}) == len(account.keys)
+
+
+@pytest.fixture
+def firestore_api(monkeypatch: pytest.MonkeyPatch) -> tuple[FirestoreStore, Mock]:
+    """A store whose calls never leave the process."""
+    monkeypatch.setenv("FIRESTORE_EMULATOR_HOST", "localhost:1")
+    store, api = FirestoreStore("test"), Mock()
+    store._db._firestore_api_internal = api
+    return store, api
+
+
+def test_a_transaction_that_cannot_begin(firestore_api: tuple[FirestoreStore, Mock]) -> None:
+    store, api = firestore_api
+    api.begin_transaction.side_effect = ServiceUnavailable("down")  # type: ignore[no-untyped-call]
+    with pytest.raises(StoreUnavailable, match="down"):
+        store.save_login("github:1", "Tom", NOW)
+    api.rollback.assert_not_called()
+
+
+def test_every_call_of_a_transaction_has_a_short_limit(
+    firestore_api: tuple[FirestoreStore, Mock],
+) -> None:
+    store, api = firestore_api
+    api.begin_transaction.return_value.transaction = b"id"
+    api.batch_get_documents.side_effect = ServiceUnavailable("down")  # type: ignore[no-untyped-call]
+    with pytest.raises(StoreUnavailable):
+        store.save_login("github:1", "Tom", NOW)
+
+    transaction = _Transaction(store._db)
+    transaction._begin()
+    api.commit.return_value.write_results = []
+    transaction._commit()
+    for call in (api.begin_transaction, api.batch_get_documents, api.rollback, api.commit):
+        assert call.call_args.kwargs["timeout"] == 5
+        assert call.call_args.kwargs["retry"].timeout == 5
+
+
+def test_a_commit_is_repeated_only_after_some_errors() -> None:
+    refused = Mock(side_effect=[ServiceUnavailable("busy"), "done"])  # type: ignore[no-untyped-call]
+    assert COMMIT["retry"](refused)() == "done"
+    failed = Mock(side_effect=InternalServerError("lost"))  # type: ignore[no-untyped-call]
+    with pytest.raises(InternalServerError):
+        COMMIT["retry"](failed)()
+    failed.assert_called_once()
+
+
+def test_an_account_from_before_sessions_had_a_value() -> None:
+    snapshot = Mock(id="github:1")
+    snapshot.to_dict.return_value = {"name": "Tom", "created_at": NOW, "keys": []}
+    account = _account(snapshot)
+    assert account is not None
+    assert account.session == ""
 
 
 def test_a_transaction_that_always_loses_can_be_retried_later() -> None:

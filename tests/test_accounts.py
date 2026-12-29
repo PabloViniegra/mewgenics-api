@@ -18,9 +18,11 @@ from mewgenics_api.accounts.service import (
     OWNER_CACHE_SECONDS,
     REQUESTS_PER_DAY,
     REQUESTS_PER_MINUTE,
+    SIGN_INS_AT_ONCE,
     Accounts,
 )
 from mewgenics_api.accounts.settings import OAuthClient, Settings, SettingsError, load_settings
+from mewgenics_api.accounts.store import Account, KeyOwner, StoreUnavailable
 from mewgenics_api.app import create_app
 
 SITE = "https://mewgenics.example"
@@ -206,6 +208,16 @@ def test_failed_sign_in(
     assert client.get("/auth/gitlab/login").status_code == 422
 
 
+def test_sign_ins_at_once_are_limited(client: TestClient, accounts: Accounts) -> None:
+    for _ in range(SIGN_INS_AT_ONCE + 1):
+        assert "error=" in sign_in(client, code="bad").headers["location"]
+    for _ in range(SIGN_INS_AT_ONCE):
+        assert accounts.sign_ins.acquire(blocking=False)
+    assert "error=" in sign_in(client).headers["location"]
+    accounts.sign_ins.release()
+    assert sign_in(client).headers["location"] == f"{SITE}/account"
+
+
 def test_session_expires_and_cannot_be_forged(client: TestClient, clock: Clock) -> None:
     assert client.get("/auth/account").status_code == 401
     sign_in(client)
@@ -231,6 +243,41 @@ def test_logout(client: TestClient) -> None:
     assert client.post("/auth/logout").status_code == 403
     assert client.post("/auth/logout", headers=ORIGIN).status_code == 204
     assert client.get("/auth/account").status_code == 401
+    assert client.post("/auth/logout", headers=ORIGIN).status_code == 204
+
+
+def test_logout_ends_every_session(browser: Callable[[], TestClient], store: MemoryStore) -> None:
+    client, other = browser(), browser()
+    sign_in(client)
+    sign_in(other)
+    old = {"Cookie": f"__session={client.cookies['__session']}"}
+
+    store.down = True
+    assert client.post("/auth/logout", headers=ORIGIN).status_code == 503
+    store.down = False
+    assert client.get("/auth/account").status_code == 200
+
+    assert client.post("/auth/logout", headers=ORIGIN).status_code == 204
+    assert other.get("/auth/account").status_code == 401
+    sign_in(client)
+    # An ended session cannot end the new one.
+    assert browser().post("/auth/logout", headers=ORIGIN | old).status_code == 204
+    assert client.get("/auth/account").status_code == 200
+
+    client.delete("/auth/account", headers=ORIGIN)
+    sign_in(client)
+    assert browser().get("/auth/account", headers=old).status_code == 401
+
+
+def test_sessions_from_before_they_had_a_value(
+    client: TestClient, store: MemoryStore, clock: Clock
+) -> None:
+    store.accounts["github:7"] = Account("github:7", "tom", datetime.fromtimestamp(START, UTC))
+    cookie = tokens.sign(SECRET, "session", {"account": "github:7"}, clock() + 60)
+    headers = ORIGIN | {"Cookie": f"__session={cookie}"}
+    assert client.get("/auth/account", headers=headers).status_code == 200
+    assert client.post("/auth/logout", headers=headers).status_code == 204
+    assert client.get("/auth/account", headers=headers).status_code == 401
 
 
 # Keys
@@ -313,6 +360,20 @@ def test_account_requests_are_limited(client: TestClient) -> None:
     assert codes == [200] * REQUESTS_PER_MINUTE + [429]
 
 
+def test_an_ended_session_does_not_use_up_the_requests_of_the_owner(
+    browser: Callable[[], TestClient],
+) -> None:
+    client, other = browser(), browser()
+    sign_in(client)
+    sign_in(other)
+    client.post("/auth/logout", headers=ORIGIN)
+    sign_in(client)
+    codes = {other.get("/auth/account").status_code for _ in range(REQUESTS_PER_MINUTE + 1)}
+    assert codes == {401, 429}
+    assert client.get("/auth/account").status_code == 200
+    assert client.post("/auth/logout", headers=ORIGIN).status_code == 204
+
+
 # Key check of the catalog
 
 
@@ -347,6 +408,61 @@ def test_key_lookups_are_cached_for_a_while(
     clock.time += 1
     call(client, key)
     assert store.key_reads == 2
+
+
+def test_a_key_revoked_while_it_is_read_is_not_cached(
+    accounts: Accounts, store: MemoryStore, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    store.save_login("github:7", "tom", accounts.now())
+    read = store.key_owner
+    changes: list[Callable[[str], object]] = [
+        lambda key_id: accounts.revoke_key("github:7", key_id),
+        lambda _: accounts.delete_account("github:7"),
+    ]
+    for change in changes:
+        key, stored = accounts.create_key("github:7", "bot")
+
+        def read_then_change(
+            digest: str, change: Callable[[str], object] = change, key_id: str = stored.id
+        ) -> KeyOwner | None:
+            owner = read(digest)
+            change(key_id)
+            return owner
+
+        monkeypatch.setattr(store, "key_owner", read_then_change)
+        accounts.owner(key)
+        monkeypatch.setattr(store, "key_owner", read)
+        assert accounts.owner(key) is None
+
+
+def test_a_change_whose_answer_is_lost_still_clears_the_cache(
+    accounts: Accounts, store: MemoryStore, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    remove_key, delete_account = store.remove_key, store.delete_account
+
+    def lose_removal(account_id: str, key_id: str) -> None:
+        remove_key(account_id, key_id)
+        raise StoreUnavailable
+
+    def lose_deletion(account_id: str) -> None:
+        delete_account(account_id)
+        raise StoreUnavailable
+
+    monkeypatch.setattr(store, "remove_key", lose_removal)
+    monkeypatch.setattr(store, "delete_account", lose_deletion)
+    store.save_login("github:7", "tom", accounts.now())
+
+    key, stored = accounts.create_key("github:7", "bot")
+    assert accounts.owner(key)
+    with pytest.raises(StoreUnavailable):
+        accounts.revoke_key("github:7", stored.id)
+    assert accounts.owner(key) is None
+
+    key, _ = accounts.create_key("github:7", "bot")
+    assert accounts.owner(key)
+    with pytest.raises(StoreUnavailable):
+        accounts.delete_account("github:7")
+    assert accounts.owner(key) is None
 
 
 def test_limit_per_minute(client: TestClient, clock: Clock) -> None:

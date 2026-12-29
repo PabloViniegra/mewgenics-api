@@ -33,15 +33,15 @@ const requestPaths = ["/", ...resourcePages.map(({ slug }) => `/${slug}`)];
     </div>
     <h2>What is stored</h2>
     <p>
-      The id and name of your GitHub or Discord account, the names of your keys, and how many requests each
-      one made today. Not your email. You can delete the account from this page at any time.
+      The id and name of your GitHub or Discord account, the names of your keys, how many requests each one
+      made today, and a random value that keeps you signed in. Not your email. You can delete the account from this page at any time.
     </p>
   </div>
 
   <div class={styles.view} data-view="signed-in" hidden>
     <div class={styles.who}>
       <p>Signed in as <strong data-name></strong></p>
-      <Button kind="quiet" data-log-out>Log out</Button>
+      <Button kind="quiet" data-log-out>Log out everywhere</Button>
     </div>
 
     <div class={styles.created} tabindex="-1" data-created hidden>

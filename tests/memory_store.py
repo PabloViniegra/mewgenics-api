@@ -9,6 +9,7 @@ from mewgenics_api.accounts.store import (
     KeyOwner,
     StoreUnavailable,
     free_slot,
+    new_session,
 )
 
 
@@ -28,10 +29,18 @@ class MemoryStore:
         self._check()
         return self.accounts.get(account_id)
 
-    def save_login(self, account_id: str, name: str, now: datetime) -> None:
+    def save_login(self, account_id: str, name: str, now: datetime) -> Account:
         self._check()
-        account = self.accounts.get(account_id) or Account(account_id, name, now)
+        account = self.accounts.get(account_id) or Account(
+            account_id, name, now, session=new_session()
+        )
         self.accounts[account_id] = replace(account, name=name)
+        return self.accounts[account_id]
+
+    def end_sessions(self, account_id: str) -> None:
+        self._check()
+        if account := self.accounts.get(account_id):
+            self.accounts[account_id] = replace(account, session=new_session())
 
     def delete_account(self, account_id: str) -> None:
         self.accounts.pop(account_id, None)
