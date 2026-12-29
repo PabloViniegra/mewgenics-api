@@ -3,6 +3,7 @@ import { slotLines } from "../data/cat-lines";
 import * as cat from "../drawings/cat";
 import { glasses, worn } from "../drawings/worn";
 import styles from "./Cat.module.css";
+import CatHead from "./CatHead.astro";
 import tones from "./SlotIcon.module.css";
 
 interface Props {
@@ -20,16 +21,7 @@ const line = slotLines[wears ?? ""];
     <svg class={styles.cat} viewBox="0 0 190 140">
       <path class={styles.tailInk} d={cat.tail}></path>
       <path class={styles.tailFur} d={cat.tail}></path>
-      <path class={styles.fur} d={cat.head}></path>
-      <path class={styles.ears} d={cat.ears}></path>
-      <path class={styles.fine} d={cat.hatching}></path>
-      <path class={styles.eyes} d={cat.eyes}></path>
-      <circle class={styles.pupil} cx="59" cy="88" r="4.5"></circle>
-      <circle class={styles.pupil} cx="107" cy="89" r="4"></circle>
-      <path d={cat.lids}></path>
-      <path class={styles.nose} d={cat.nose}></path>
-      <path class={styles.plaster} d={cat.plaster}></path>
-      <path class={styles.fine} d={cat.plasterMarks}></path>
+      <CatHead />
       <g class={styles.worn} data-worn="face" data-off={wears !== "face" || undefined}>
         <path class={styles.frameInk} d={glasses}></path>
         <path class={styles.frame} d={glasses}></path>

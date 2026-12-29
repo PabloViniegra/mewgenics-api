@@ -1,0 +1,22 @@
+---
+import { cross, speaker, waves } from "../drawings/sound";
+import Button from "./Button.astro";
+import styles from "./SoundButton.module.css";
+---
+
+<span class={styles.sound}>
+  <Button kind="quiet" id="sound-button" aria-label="Meow when you copy" aria-pressed="true">
+    <svg class={styles.icon} viewBox="0 0 24 24" aria-hidden="true">
+      <path class={styles.speaker} d={speaker}></path>
+      <path class={styles.waves} d={waves}></path>
+      <path class={styles.cross} d={cross}></path>
+    </svg>MEOW
+  </Button>
+</span>
+
+<script>
+  import { soundButton } from "../scripts/sound";
+
+  const button = document.getElementById("sound-button");
+  if (button) soundButton(button);
+</script>

@@ -8,6 +8,7 @@ import ServiceIcon from "../components/ServiceIcon.astro";
 import Sheet from "../components/Sheet.astro";
 import SiteIndex from "../components/SiteIndex.astro";
 import ink from "../styles/ink.module.css";
+import SoundButton from "../components/SoundButton.astro";
 import styles from "./Reference.module.css";
 
 interface Props {
@@ -48,6 +49,7 @@ const canonical = Astro.site && path !== "/404" && new URL(path, Astro.site).hre
       <a class={styles.brand} href="/"><Ribbon size="brand">Mewgenics API</Ribbon></a>
       <div class={styles.links}>
         <a href="https://github.com/PabloViniegra/mewgenics-api"><ServiceIcon service="github" />GitHub</a>
+        <SoundButton />
         <span class={styles.toggle}>
           <Button kind="quiet" id="index-toggle" aria-expanded="true" aria-controls="index">Contents</Button>
         </span>

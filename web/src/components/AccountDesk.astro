@@ -1,5 +1,6 @@
 ---
 import Button from "./Button.astro";
+import CatHead from "./CatHead.astro";
 import Field from "./Field.astro";
 import Notice from "./Notice.astro";
 import ServiceIcon from "./ServiceIcon.astro";
@@ -12,11 +13,21 @@ const requestPaths = ["/", ...resourcePages.map(({ slug }) => `/${slug}`)];
 
 <account-desk class={styles.desk} data-request-paths={JSON.stringify(requestPaths)}>
   <Notice hidden data-notice />
-  <p role="status" data-view="loading">Looking for your account</p>
+  <div class={styles.loading} data-view="loading">
+    <p role="status">The cat is looking for your keys</p>
+    <div class={styles.pockets} aria-hidden="true">
+      <svg class={styles.cat} viewBox="0 0 190 140">
+        <CatHead />
+      </svg>
+      <span class={styles.pocket}></span>
+      <span class={styles.pocket}></span>
+      <span class={styles.pocket}></span>
+    </div>
+  </div>
   <noscript><p>This page needs JavaScript to show your keys.</p></noscript>
 
   <div class={styles.view} data-view="failed" hidden>
-    <div><Button kind="quiet" data-retry>Try again</Button></div>
+    <div><Button kind="quiet" data-retry data-landing>Try again</Button></div>
   </div>
 
   <div class={styles.view} data-view="no-accounts" hidden>
