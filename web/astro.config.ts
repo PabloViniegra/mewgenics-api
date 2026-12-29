@@ -29,5 +29,5 @@ export default defineConfig({
       fallbacks: ["monospace"],
     },
   ],
-  vite: { server: { proxy: { "/v1": api, "/auth": api } } },
+  vite: { server: { proxy: { "/v1": api, "/auth": api, "/docs": api, "/openapi.json": api } } },
 });

@@ -1,0 +1,10 @@
+---
+import { services } from "../drawings/services";
+import styles from "./ServiceIcon.module.css";
+
+interface Props {
+  service: keyof typeof services;
+}
+---
+
+<svg class={styles.icon} viewBox="0 0 24 24" aria-hidden="true"><path d={services[Astro.props.service]}></path></svg>

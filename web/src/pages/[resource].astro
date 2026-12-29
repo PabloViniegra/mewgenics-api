@@ -1,4 +1,5 @@
 ---
+import Fields from "../components/Fields.astro";
 import FilterTable from "../components/FilterTable.astro";
 import Page from "../components/Page.astro";
 import PocketGrid from "../components/PocketGrid.astro";
@@ -29,7 +30,8 @@ const path = `/v1/${slug}`;
       <Page title={title}>
         <p>{intro}</p>
         <p>
-          <code>GET {path}</code> returns a list, and <code>GET {path}/&lbrace;id&rbrace;</code> one record.
+          <code>GET {path}</code> returns a list, and <code>GET {path}/&lbrace;id&rbrace;</code> one record.{" "}
+          Both have the same <a href="#fields">fields</a>.
         </p>
         <h2>{pockets.title}</h2>
         <p>{pockets.intro}</p>
@@ -45,6 +47,7 @@ const path = `/v1/${slug}`;
       </p>
       {notes.map((note) => <p>{note}</p>)}
       <FilterTable path={path} filters={filters} picked={picked} />
+      <Fields resource={slug.replace("-", "_")} />
     </Sheet>
   </div>
 </Reference>

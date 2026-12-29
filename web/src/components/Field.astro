@@ -9,6 +9,9 @@ const { id, label, hint, ...rest } = Astro.props;
 
 <div class={styles.field}>
   <label class={styles.label} for={id}>{label}</label>
-  <input class={styles.input} id={id} aria-describedby={`${id}-hint`} {...rest} />
-  <p class={styles.hint} id={`${id}-hint`}>{hint}</p>
+  <div class={styles.control}>
+    <input class={styles.input} id={id} aria-describedby={`${id}-hint`} {...rest} />
+    <slot name="action" />
+  </div>
+  <p class={styles.hint} id={`${id}-hint`}>{hint} <slot /></p>
 </div>

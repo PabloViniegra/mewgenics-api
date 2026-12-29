@@ -3,6 +3,46 @@
   gap: var(--space-5);
 }
 
+.bar {
+  position: fixed;
+  z-index: 5;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  left: var(--space-4);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  justify-items: start;
+  max-width: 45rem;
+  margin-left: auto;
+  padding: var(--space-3) var(--space-4);
+}
+
+.short {
+  grid-column: 1 / -1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 40rem) {
+  .bar {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .short {
+    grid-column: auto;
+  }
+}
+
+/* Keeps the end of the page and the focused control out from under the bar. */
+html:has(.bar:not([hidden])) {
+  padding-bottom: 6rem;
+  scroll-padding-bottom: 7rem;
+}
+
 .request {
   position: relative;
 }
@@ -52,9 +92,41 @@
   overflow-wrap: anywhere;
 }
 
-/* Beside the grid the panel is sticky, so the whole of it has to fit in the window. */
-@media (min-width: 75rem) {
+/* Beside the grid the panel is sticky, so the whole of it has to fit in the window: the response
+   gives up its height first. */
+@media (min-width: 75rem) and (min-height: 43rem) {
+  .panel {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 4rem);
+  }
+
+  .panel > * {
+    flex: none;
+  }
+
+  .curl {
+    max-height: 9.5rem;
+    overflow: auto;
+  }
+
+  .panel > .response {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 7rem;
+  }
+
   .json {
-    max-height: max(12rem, calc(100dvh - 38.5rem));
+    max-height: 26rem;
+    min-height: 0;
+  }
+}
+
+/* No room for the cat. */
+@media (min-width: 75rem) and (max-height: 47.99rem) {
+  .request > :first-child,
+  .sheet > svg {
+    display: none;
   }
 }

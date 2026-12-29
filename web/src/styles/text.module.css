@@ -17,7 +17,7 @@
 }
 
 .text > ul {
-  max-width: 68ch;
+  max-width: var(--measure);
   padding-left: 1.25rem;
 }
 

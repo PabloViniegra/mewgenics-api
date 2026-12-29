@@ -13,7 +13,7 @@ const { path, filters, picked } = Astro.props;
 const query = new URLSearchParams(picked.startsWith(`${path}?`) ? picked.split("?")[1] : "limit=1");
 ---
 
-<form class={styles.form} data-builder={path} autocomplete="off">
+<form class={styles.form} data-builder={path} autocomplete="off" novalidate>
   <table class={styles.table}>
     <thead>
       <tr><th scope="col">Parameter</th><th scope="col">Meaning and value</th></tr>
@@ -33,10 +33,12 @@ const query = new URLSearchParams(picked.startsWith(`${path}?`) ? picked.split("
                 )}
               </th>
               <td>
-                <p id={`${id}-meaning`}>
-                  {meaning}
-                  {control.kind === "ids" && " Separate several with commas."}
-                </p>
+                {meaning && (
+                  <p id={`${id}-meaning`}>
+                    {meaning}
+                    {control.kind === "ids" && " Separate several with commas."}
+                  </p>
+                )}
                 {control.kind === "choices" && (
                   <div class={styles.choices} role="group" aria-labelledby={id}>
                     {control.values.map((choice) => (
@@ -69,7 +71,7 @@ const query = new URLSearchParams(picked.startsWith(`${path}?`) ? picked.split("
                     min={control.min}
                     max={control.max}
                     value={value}
-                    aria-describedby={`${id}-meaning`}
+                    aria-describedby={`${id}-error ${id}-meaning`}
                   />
                 )}
                 {(control.kind === "text" || control.kind === "ids") && (
@@ -82,13 +84,16 @@ const query = new URLSearchParams(picked.startsWith(`${path}?`) ? picked.split("
                     spellcheck="false"
                     autocapitalize="none"
                     maxlength={control.kind === "text" ? 100 : undefined}
-                    aria-describedby={`${id}-meaning`}
+                    aria-describedby={`${id}-error ${id}-meaning`}
                   />
                 )}
                 {control.kind === "ids" && (
                   <datalist id={`${id}-values`}>
                     {control.values.map((known) => <option value={known} />)}
                   </datalist>
+                )}
+                {(control.kind === "ids" || control.kind === "number") && (
+                  <p class={styles.error} id={`${id}-error`} role="alert" />
                 )}
               </td>
             </tr>
@@ -99,6 +104,5 @@ const query = new URLSearchParams(picked.startsWith(`${path}?`) ? picked.split("
   </table>
   <div class={styles.end}>
     <Button type="reset" kind="quiet">Clear filters</Button>
-    <a class={styles.back} href="#request">See the request</a>
   </div>
 </form>

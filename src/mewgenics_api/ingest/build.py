@@ -8,6 +8,7 @@ from contextlib import closing
 from pathlib import Path
 
 from mewgenics_api.catalog.models import (
+    RESOURCES,
     SCHEMA_VERSION,
     Ability,
     Disorder,
@@ -142,6 +143,13 @@ def build(raw_directory: Path, database: Path, *, allow_shrink: bool = False) ->
         "source": "https://mewgenics.wiki.gg/",
         "license": "CC BY-SA 4.0",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        # The website has no Python to ask, and it lists the fields of each resource.
+        "json_schemas": json.dumps(
+            {
+                resource: model.model_json_schema(mode="serialization")
+                for resource, model in RESOURCES.items()
+            }
+        ),
     }
     database.parent.mkdir(parents=True, exist_ok=True)
     temporary = database.with_suffix(".tmp")

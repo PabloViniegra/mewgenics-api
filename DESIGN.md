@@ -203,7 +203,7 @@ Mali in small caps gives names a hand-lettered voice. Andika keeps similar lette
 - **Title** (`title`): the page name, once, inside a ribbon.
 - **Heading** (`heading`): sections of a sheet and the brand.
 - **Group** (`group`): groups of the index, and the label of the green button.
-- **Body** (`body`): reading text, at most 68 characters wide.
+- **Body** (`body`): reading text, at most `--measure` wide (58ch, about 65 characters).
 - **Small** (`small`): hints, notices and the footer.
 - **Code** (`code`, `code-small`): parameters, values, counts, requests and responses.
 
@@ -215,7 +215,7 @@ Mali in small caps gives names a hand-lettered voice. Andika keeps similar lette
 
 ## Layout
 
-The page is at most 90rem wide. From 75rem the pages of a resource and the home have three columns: the index (16.375rem), the main sheet (up to 40.625rem) and the request panel (20 to 24.5rem), which stays in view while the filters scroll. From 60rem to 75rem the panel moves into the main column, between the pockets and the filters. Pages that only explain, and the account, use a single sheet of up to 48rem. Below 60rem the index folds behind a "Contents" button. Below 40rem tables lose their columns and the slot names go under their drawings. Nothing scrolls sideways at 320px.
+The page is at most 90rem wide. From 75rem the pages of a resource and the home have three columns: the index (16.375rem), the main sheet (up to 40.625rem) and the request panel (20 to 24.5rem), which stays in view while the filters scroll. The response gives up its height so that the panel fits in the window. Under 48rem of height the cat leaves, and under 43rem the panel scrolls with the page. From 60rem to 75rem the panel moves into the main column, between the pockets and the filters. Pages that only explain, and the account, use a single sheet of up to 48rem. Below 60rem the index folds behind a "Contents" button. Below 40rem tables lose their columns and the slot names go under their drawings. Nothing scrolls sideways at 320px.
 
 Sheets are separated by 2.25rem. Inside them, padding is 2.25rem, or 1.5rem by 1rem on narrow screens. Related lines sit 0.5 to 0.75rem apart, and there is more space above a heading than below it.
 
@@ -234,6 +234,8 @@ The ink line is a nine-slice SVG used as `border-image`, in two weights: `sheet`
 A picked or invalid control has a thicker line (`border-image-width: 19px; border-image-outset: 9px`).
 
 Drawings have black outlines with round joins and flat fills from the palette. They live as paths in `web/src/drawings/`.
+
+The icons of GitHub, Discord and Docker are our own drawings in one flat colour, the one of the text beside them. They go only before the name of the service, in a link or a button, and never replace it.
 
 ### Named Rules
 
@@ -267,7 +269,13 @@ Resources that divide in one way only use a list of labelled pockets, with the s
 
 ### Request panel
 
-A white sheet with the request and a quiet "Copy" button, the key field, the green button and a night sheet with the response. The example response is in the page from the start, so it works without a key. Its heading says whether the body is an example or a live response, with its status and the requests left.
+A white sheet with the request and a quiet "Copy" button, the key field, the green button and a night sheet with the response. The example response is in the page from the start, so it works without a key. Its heading says whether the body is an example or a live response, with its status, the matches of a list and the requests left.
+
+The key is masked, with a quiet "Show key" button, and stays in the tab until it closes. The link to get a key is in the hint, and in the notice when the API asks for one. The address of the page keeps the request, so it survives a reload and can be shared; the first request of a page leaves the address clean.
+
+### Request bar
+
+A white sheet fixed to the bottom of the window while the request panel is out of view: the request in one line, "Copy" and a link to the panel. It has no green button. The page scrolls focused controls clear of it.
 
 ### Field
 
@@ -283,7 +291,13 @@ Entries with their record counts aligned on the right. The current page is a bol
 
 ### Filter form
 
-One row per filter, separated by `rule` lines: the parameter, its meaning and a control with the real values. Changing one rewrites the request, and picking a pocket fills in the form. On narrow screens each filter becomes a small block, with a link to the request.
+One row per filter, separated by `rule` lines: the parameter, its meaning and a control with the real values. Changing one rewrites the request, and picking a pocket fills in the form. On narrow screens each filter becomes a small block. A filter has a meaning only when its name and values do not say it.
+
+A value that the API would refuse, or an id that matches nothing, stays out of the request. When the field is left it gets the thicker line and a bold sentence below that says so.
+
+### Fields
+
+One row per field of a record: its name, its type and its meaning. Each object inside the record has its own table under its name, and the types link to it. The text comes from the models of the API, never from the website.
 
 ### Page
 

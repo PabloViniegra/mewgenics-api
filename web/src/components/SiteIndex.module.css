@@ -48,6 +48,12 @@
   }
 }
 
+@media (min-width: 60rem) {
+  .narrow {
+    display: none;
+  }
+}
+
 .count {
   font: 500 var(--text-code) / 1 var(--font-code);
   font-variant-numeric: tabular-nums;

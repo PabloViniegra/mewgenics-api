@@ -2,6 +2,7 @@
 import Button from "./Button.astro";
 import Field from "./Field.astro";
 import Notice from "./Notice.astro";
+import ServiceIcon from "./ServiceIcon.astro";
 import Sheet from "./Sheet.astro";
 import styles from "./AccountDesk.module.css";
 ---
@@ -24,8 +25,8 @@ import styles from "./AccountDesk.module.css";
       <span data-goodbye></span>Sign in to create a key. It is free, and there is no password to remember.
     </p>
     <div class={styles.row}>
-      <Button kind="quiet" href="/auth/github/login">Sign in with GitHub</Button>
-      <Button kind="quiet" href="/auth/discord/login">Sign in with Discord</Button>
+      <Button kind="quiet" href="/auth/github/login"><ServiceIcon service="github" />Sign in with GitHub</Button>
+      <Button kind="quiet" href="/auth/discord/login"><ServiceIcon service="discord" />Sign in with Discord</Button>
     </div>
     <h2>What is stored</h2>
     <p>

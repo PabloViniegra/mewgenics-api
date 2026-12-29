@@ -2,11 +2,12 @@ import { countOf, firstMatch, one, valuesOf } from "./catalog";
 
 export interface Filter {
   name: string;
-  meaning: string;
+  /** Only when the name and the values do not say it already. */
+  meaning?: string;
   control:
     | { kind: "text" | "flag" }
     | { kind: "choices" | "ids" | "sort"; values: string[] }
-    | { kind: "number"; min: number; max?: number };
+    | { kind: "number"; min: number; max: number };
 }
 
 export interface Pocket {
@@ -49,20 +50,22 @@ interface Definition extends Omit<ResourcePage, "pockets" | "examples" | "picked
   };
 }
 
-function choices(resource: string, name: string, meaning: string): Filter {
-  return { name, meaning, control: { kind: "choices", values: valuesOf(resource, name) } };
+function choices(resource: string, name: string, meaning?: string): Filter {
+  const control = { kind: "choices" as const, values: valuesOf(resource, name) };
+  return meaning ? { name, meaning, control } : { name, control };
 }
 
 function ids(resource: string, name: string, meaning: string): Filter {
   return { name, meaning, control: { kind: "ids", values: valuesOf(resource, name) } };
 }
 
-function flag(name: string, meaning: string): Filter {
+function flag(name: string, records: string): Filter {
+  const meaning = `${records}: true asks for only these, and false leaves them out.`;
   return { name, meaning, control: { kind: "flag" } };
 }
 
 function bound(name: string, meaning: string): Filter {
-  return { name, meaning, control: { kind: "number", min: 0 } };
+  return { name, meaning, control: { kind: "number", min: 0, max: 1_000_000 } };
 }
 
 function withCommon(own: Filter[], sorts: string[] = []): Filter[] {
@@ -169,17 +172,17 @@ export const resourcePages: ResourcePage[] = [
     ],
     filters: withCommon(
       [
-        choices("abilities", "kind", "Active or passive."),
-        choices("abilities", "class", "Class id."),
+        choices("abilities", "kind"),
+        choices("abilities", "class", "Class it belongs to."),
         choices("abilities", "type", "What it does. Only active abilities have one."),
         choices("abilities", "power_type", "What its power does."),
-        choices("abilities", "element", "Element."),
-        choices("abilities", "tag", "Tag."),
+        choices("abilities", "element"),
+        choices("abilities", "tag", "Tag that the wiki gives it."),
         ids("abilities", "status_effect", EFFECT_ID),
         bound("mana_cost_min", "Lowest mana cost."),
         bound("mana_cost_max", "Highest mana cost."),
-        flag("basic_attack", "Basic attacks."),
-        flag("unused", "Abilities in the files that the game does not use."),
+        flag("basic_attack", "Basic attacks"),
+        flag("unused", "Abilities in the files that the game does not use"),
       ],
       ["mana_cost"],
     ),
@@ -200,16 +203,16 @@ export const resourcePages: ResourcePage[] = [
       "Everything a cat can wear, wield or swallow. Filter by slot, rarity, element or set, and get each item with its status effects linked by id.",
     notes: [],
     filters: withCommon([
-      choices("items", "rarity", "Rarity."),
+      choices("items", "rarity"),
       choices("items", "slot", "Where it goes."),
-      choices("items", "element", "Element."),
+      choices("items", "element"),
       ids("items", "set", "Item set id, such as barbed."),
       ids("items", "status_effect", "Status effect id, such as thorns."),
-      flag("cursed", "Cursed items."),
-      flag("parasite", "Parasites."),
-      flag("quest", "Quest items."),
-      flag("side_quest", "Side quest items."),
-      flag("unused", "Items in the files that the game does not use."),
+      flag("cursed", "Cursed items"),
+      flag("parasite", "Parasites"),
+      flag("quest", "Quest items"),
+      flag("side_quest", "Side quest items"),
+      flag("unused", "Items in the files that the game does not use"),
     ]),
     pockets: {
       title: "Pick a pocket",
@@ -258,11 +261,11 @@ export const resourcePages: ResourcePage[] = [
     ],
     filters: withCommon(
       [
-        choices("enemies", "type", "Kind of enemy."),
-        choices("enemies", "location", "Location id."),
+        choices("enemies", "type"),
+        choices("enemies", "location", "Place where it appears."),
         bound("health_min", "Lowest health."),
         bound("health_max", "Highest health."),
-        flag("champion", "Whether it has a champion version."),
+        flag("champion", "Enemies with a champion version"),
       ],
       ["health"],
     ),
@@ -285,9 +288,9 @@ export const resourcePages: ResourcePage[] = [
       "Mutations and birth defects by body part, with the stats they raise and lower and the status effects they refer to.",
     notes: [],
     filters: withCommon([
-      choices("mutations", "kind", "Mutation or birth defect."),
-      choices("mutations", "body_part", "Body part."),
-      choices("mutations", "tag", "Tag."),
+      choices("mutations", "kind"),
+      choices("mutations", "body_part"),
+      choices("mutations", "tag", "Tag that the wiki gives it."),
       choices("mutations", "stat_up", "Stat it raises."),
       choices("mutations", "stat_down", "Stat it lowers."),
       ids("mutations", "status_effect", EFFECT_ID),
@@ -327,9 +330,9 @@ export const resourcePages: ResourcePage[] = [
       "Buffs, debuffs and the other effects that abilities, items, sets, mutations and disorders refer to by id.",
     notes: ["The type is null when the wiki does not give one."],
     filters: withCommon([
-      choices("status_effects", "type", "Kind of effect."),
+      choices("status_effects", "type"),
       ids("status_effects", "status_effect", "Id of another status effect that it refers to."),
-      flag("unused", "Effects in the files that the game does not use."),
+      flag("unused", "Effects in the files that the game does not use"),
     ]),
     pockets: {
       title: "Pick a type",
@@ -354,7 +357,7 @@ export const start: Pick<ResourcePage, "pockets" | "picked" | "examples"> = {
       ],
     })),
   },
-  picked: "/v1/abilities?limit=1",
+  picked: "/v1/items?limit=1",
   examples: Object.fromEntries(
     resourcePages.map(({ slug }) => [
       `/v1/${slug}?limit=1`,

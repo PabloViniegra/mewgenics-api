@@ -30,10 +30,15 @@
   }
 
   .request {
-    position: sticky;
-    top: 0;
     align-self: start;
     padding-top: 2.75rem;
+  }
+}
+
+@media (min-width: 75rem) and (min-height: 43rem) {
+  .request {
+    position: sticky;
+    top: 0;
   }
 }
 

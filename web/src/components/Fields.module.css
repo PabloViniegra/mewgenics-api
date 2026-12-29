@@ -1,0 +1,12 @@
+.table {
+  composes: table from "../styles/table.module.css";
+}
+
+.table tbody th {
+  width: 13.5rem;
+}
+
+.object {
+  margin-top: var(--space-5);
+  font-variant-caps: normal;
+}

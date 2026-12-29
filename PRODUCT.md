@@ -68,7 +68,7 @@ run by anyone.
 
 - 3,411 real records in `data/mewgenics.sqlite`, built from the snapshot in `data/raw/`.
 - The OpenAPI document of the running API, at `/openapi.json`.
-- There are no users, usage figures, testimonials or public address yet. Do not invent them.
+- There are no users, usage figures or testimonials yet. Do not invent them.
 
 ## Product Principles
 

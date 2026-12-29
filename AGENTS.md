@@ -1,8 +1,9 @@
 # Agent guide
 
 Public, read-only API with Mewgenics game data taken from https://mewgenics.wiki.gg/.
-Today the repository contains the data pipeline, the catalog API, the accounts with API keys and the
-website. The deployment does not exist yet. Check the code before describing a feature as available.
+The repository contains the data pipeline, the catalog API, the accounts with API keys, the website
+and their deployment: each push to `main` that passes CI goes live at https://mewgenics-api.web.app.
+Check the code before describing a feature as available.
 
 ## Commands
 
@@ -33,7 +34,8 @@ Firestore.
 
 - `src/mewgenics_api/app.py`: creates the FastAPI application.
 - `src/mewgenics_api/errors.py`: the single error shape of the API.
-- `src/mewgenics_api/catalog/models.py`: public shape of the data, shared by the build and the API.
+- `src/mewgenics_api/catalog/models.py`: public shape of the data, shared by the build and the API. The
+  text under each field is its documentation in OpenAPI and on the website.
 - `src/mewgenics_api/catalog/filters.py`: query parameters of each list endpoint.
 - `src/mewgenics_api/catalog/store.py`: read-only queries on the database.
 - `src/mewgenics_api/catalog/router.py`: the `/v1` endpoints.
@@ -54,6 +56,7 @@ Firestore.
 - `web/src/styles/`: design tokens, base styles and the ink borders.
 - `web/src/data/catalog.ts`: counts and example responses taken from the database.
 - `web/src/data/resources.ts`: filters, pockets and texts of each resource page.
+- `web/src/data/fields.ts`: fields of each record, from the JSON Schema that the build stores.
 - `web/src/scripts/`: what runs in the browser: the request panel and the account page.
 - `firebase.json`: what the website serves and what it passes to the API.
 - `.github/workflows/`: `ci.yml` checks and calls `deploy.yml`; `refresh.yml` updates the data weekly.

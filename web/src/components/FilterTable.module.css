@@ -40,20 +40,27 @@
   font: 500 var(--text-code) / 1.6 var(--font-code);
 }
 
+.control[aria-invalid="true"] {
+  border-image-width: 19px;
+  border-image-outset: 9px;
+}
+
+.error {
+  margin-top: var(--space-1);
+  font-size: var(--text-small);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.error:empty {
+  display: none;
+}
+
 .wide {
   width: min(20rem, calc(100% - 12px));
 }
 
 .end {
-  display: flex;
-  gap: var(--space-5);
-  align-items: center;
   margin-top: var(--space-5);
   padding-left: 6px;
-}
-
-@media (min-width: 75rem) {
-  .back {
-    display: none;
-  }
 }

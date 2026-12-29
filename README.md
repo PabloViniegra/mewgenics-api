@@ -10,8 +10,8 @@
 Read-only HTTP API with structured game data for Mewgenics, taken from the
 [Mewgenics Wiki](https://mewgenics.wiki.gg/).
 
-**Status:** you can run the API yourself, without accounts or keys. The code of the accounts and of the
-website is ready, but there is no official public instance yet; see the [roadmap](#roadmap).
+**Use it:** the public instance is at <https://mewgenics-api.web.app>. Sign in there with GitHub or
+Discord to create a free API key, or run the API yourself, without accounts or keys.
 
 ## Run it
 
@@ -187,7 +187,7 @@ Google Cloud.
 2. Read-only HTTP API with filters and pagination, and a Docker image to host it yourself (done)
 3. Accounts and API keys for the official instance (done)
 4. Website with interactive documentation (done)
-5. Weekly data refresh and deployment
+5. Weekly data refresh and deployment (done)
 
 ## Licence
 

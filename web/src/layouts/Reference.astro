@@ -4,6 +4,7 @@ import "../styles/tokens.css";
 import "../styles/global.css";
 import Button from "../components/Button.astro";
 import Ribbon from "../components/Ribbon.astro";
+import ServiceIcon from "../components/ServiceIcon.astro";
 import Sheet from "../components/Sheet.astro";
 import SiteIndex from "../components/SiteIndex.astro";
 import styles from "./Reference.module.css";
@@ -33,7 +34,7 @@ const { title, description } = Astro.props;
       <a class={styles.skip} href="#main">Skip to the page</a>
       <a class={styles.brand} href="/"><Ribbon size="brand">Mewgenics API</Ribbon></a>
       <div class={styles.links}>
-        <a href="https://github.com/PabloViniegra/mewgenics-api">GitHub</a>
+        <a href="https://github.com/PabloViniegra/mewgenics-api"><ServiceIcon service="github" />GitHub</a>
         <span class={styles.toggle}>
           <Button kind="quiet" id="index-toggle" aria-expanded="true" aria-controls="index">Contents</Button>
         </span>

@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { describe, type Schema } from "./fields";
 
 const path = resolve("../data/mewgenics.sqlite");
 if (!existsSync(path)) {
@@ -24,11 +25,23 @@ export function valuesOf(resource: string, facet: string): string[] {
     .map((row) => String(row["value"]));
 }
 
+function metadata(key: string): string {
+  const row = database.prepare("SELECT value FROM metadata WHERE key = ?").get(key);
+  if (!row) throw new Error(`The database has no ${key}. Run "uv run mewgenics-ingest build" again.`);
+  return String(row["value"]);
+}
+
 /** Day the wiki was read, such as `2026-12-28`. */
 export function dataDate(): string {
-  const row = database.prepare("SELECT value FROM metadata WHERE key = 'downloaded_at'").get();
-  if (!row) throw new Error("The database has no date.");
-  return String(row["value"]).slice(0, 10);
+  return metadata("downloaded_at").slice(0, 10);
+}
+
+/** Fields of the records of a resource, as the models of the API describe them. */
+export function fieldsOf(resource: string) {
+  const schemas: Record<string, Schema> = JSON.parse(metadata("json_schemas"));
+  const schema = schemas[resource];
+  if (!schema) throw new Error(`The database does not describe ${resource}.`);
+  return describe(schema);
 }
 
 export interface Page {
