@@ -17,6 +17,10 @@
   fill: var(--color-pocket-hover);
 }
 
+.ink {
+  fill: var(--color-ink);
+}
+
 .line {
   fill: none;
 }
