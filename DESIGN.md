@@ -340,7 +340,7 @@ A white `dialog` over a `rule` backdrop, before anything that cannot be undone. 
 
 It hangs over the request and ducks while one runs. It hides in 0.2s and comes back in 0.5s, with `--ease-out`, and stays down for at least 0.4s so that a fast answer still shows the gesture. The answer never waits for it.
 
-It wears the slot of the first item in the response: glasses, a hat, beads, a ring on the tail, a sword in its paw, or a fish bone in its mouth. One drawing per slot, not per item, in `web/src/drawings/worn.ts`. It ducks to change. A white bubble beside it has one short joke about the slot, an empty list, a key that was not accepted, a limit or a lost connection; the panel says what happened in plain words. The bubble is hidden from screen readers. The cat and what it wears are 0.6 of their size in low windows beside the grid, and 0.75 below 26rem of width.
+It wears the slot of the first item in the response: glasses, a hat, beads, a ring on the tail, a sword in its teeth, or a fish bone. One drawing per slot, not per item, in `web/src/drawings/worn.ts`. It ducks to change. A white bubble beside it has one short joke about the slot, an empty list, a key that was not accepted, a limit or a lost connection; the panel says what happened in plain words. The bubble is hidden from screen readers. The cat and what it wears are 0.6 of their size in low windows beside the grid, and 0.75 below 26rem of width.
 
 On the pages without a request (`Sitter`) it sits still and says one short sentence in a white bubble. The sentence is a joke about the page, never the only place where something is explained.
 

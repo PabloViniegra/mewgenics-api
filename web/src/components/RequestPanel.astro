@@ -37,6 +37,7 @@ const keyRequired = import.meta.env.PUBLIC_API_KEY_REQUIRED === "true";
     <Cat wears={card?.slot ?? null} />
     <Sheet tone="white" class={styles.sheet}>
       <svg class={catStyles.paws} viewBox="0 0 134 34" aria-hidden="true">
+        <path d={paws}></path><path class={catStyles.fine} d={toes}></path>
         {
           Object.entries(hanging).map(([slot, shapes]) => (
             <g class={catStyles.worn} data-worn={slot} data-off={card?.slot !== slot || undefined}>
@@ -44,7 +45,6 @@ const keyRequired = import.meta.env.PUBLIC_API_KEY_REQUIRED === "true";
             </g>
           ))
         }
-        <path d={paws}></path><path class={catStyles.fine} d={toes}></path>
       </svg>
       <pre
         class={styles.curl}
