@@ -92,6 +92,35 @@ uv run uvicorn --no-access-log --factory mewgenics_api.app:create_app
 `MEWGENICS_DATABASE` changes the path of the database, `data/mewgenics.sqlite` by default. Restart
 the API after building the database again.
 
+## MCP for AI agents
+
+Connect a Streamable HTTP MCP client to `http://127.0.0.1:8000/mcp` locally or to
+`https://mewgenics-api.web.app/mcp` after deployment.
+
+- Use `search_*` to browse the eight catalog resources. Pass an optional `filters` object with
+  the same fields as the corresponding REST endpoint. Use arrays for repeatable filters and
+  `limit` and `offset` for pagination.
+- Use `get_record` with the resource path segment from the [endpoint list](#endpoints) and the
+  exact `record_id` from a search result.
+- Use `catalog_info` for the Mewgenics Wiki source, CC BY-SA 4.0 license, snapshot date and counts.
+
+Try a local instance with accounts disabled.
+
+```sh
+uv run fastmcp list http://127.0.0.1:8000/mcp
+uv run fastmcp call http://127.0.0.1:8000/mcp search_items --input-json '{"filters":{"q":"barbed","limit":1}}'
+```
+
+With accounts enabled, tool discovery is public and tool calls require the same `X-API-Key`
+header as REST. Both transports share the key's quota. For Codex, add this to its `config.toml`
+and set `MEWGENICS_API_KEY` in the environment that starts Codex.
+
+```toml
+[mcp_servers.mewgenics]
+url = "https://mewgenics-api.web.app/mcp"
+env_http_headers = { "X-API-Key" = "MEWGENICS_API_KEY" }
+```
+
 ## Accounts and API keys
 
 They are off by default, and a copy for yourself does not need them. When they are on, every `/v1`

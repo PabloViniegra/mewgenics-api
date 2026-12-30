@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 import httpx
+import httpx2
 import pytest
 from fastapi.testclient import TestClient
 from memory_store import MemoryStore
@@ -111,11 +112,11 @@ def client(browser: Callable[[], TestClient]) -> TestClient:
     return browser()
 
 
-def sign_in(client: TestClient, provider: str = "github", code: str = "good") -> httpx.Response:
+def sign_in(client: TestClient, provider: str = "github", code: str = "good") -> httpx2.Response:
     location = client.get(f"/auth/{provider}/login").headers["location"]
     state = parse_qs(urlsplit(location).query)["state"][0]
     params = {"code": code, "state": state}
-    response: httpx.Response = client.get(f"/auth/{provider}/callback", params=params)
+    response: httpx2.Response = client.get(f"/auth/{provider}/callback", params=params)
     return response
 
 
@@ -126,8 +127,8 @@ def create_key(client: TestClient, name: str = "bot") -> dict[str, str]:
     return created
 
 
-def call(client: TestClient, key: str, path: str = "/v1") -> httpx.Response:
-    response: httpx.Response = client.get(path, headers={"X-API-Key": key})
+def call(client: TestClient, key: str, path: str = "/v1") -> httpx2.Response:
+    response: httpx2.Response = client.get(path, headers={"X-API-Key": key})
     return response
 
 
@@ -227,7 +228,7 @@ def test_session_expires_and_cannot_be_forged(client: TestClient, clock: Clock) 
 
     client.cookies.clear()
     for forged in (session[:-1] + ("0" if session[-1] != "0" else "1"), "x", "a.b", "é"):
-        cookie = {"Cookie": f"__session={forged}".encode()}
+        cookie = {b"Cookie": f"__session={forged}".encode()}
         assert client.get("/auth/account", headers=cookie).status_code == 401
 
     # The cookie of an unfinished sign-in has the right signature but another purpose.
@@ -419,7 +420,7 @@ def test_catalog_needs_a_key(client: TestClient, store: MemoryStore, clock: Cloc
         assert client.get(path).status_code == 200
 
     for made_up in ("x", "mew_" + "a" * 51, "é"):
-        headers = {"X-API-Key": made_up.encode()}
+        headers = {b"X-API-Key": made_up.encode()}
         assert client.get("/v1", headers=headers).status_code == 401
     assert store.key_reads == 0
 

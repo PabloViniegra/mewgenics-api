@@ -3,7 +3,7 @@
 How the official instance runs on Google Cloud, and how to set up your own with accounts and a
 website. To use the API yourself, [Docker](../README.md#run-it) is enough.
 
-- **Firebase Hosting** serves the website and passes `/v1`, `/auth`, `/docs` and `/openapi.json` to
+- **Firebase Hosting** serves the website and passes `/v1`, `/auth`, `/docs`, `/openapi.json` and `/mcp` to
   the API ([firebase.json](../firebase.json)).
 - **Cloud Run** runs the API, with the game data inside its image. It stops when nobody uses it and
   is limited to one instance, because the request limits are counted in memory.
@@ -107,11 +107,12 @@ done
 gcloud run deploy mewgenics-api --image=us-docker.pkg.dev/cloudrun/container/hello \
   --region=$REGION --project=$PROJECT --service-account=$API --allow-unauthenticated \
   --min=0 --max=1 --cpu=1 --memory=512Mi --timeout=60 \
-  --set-env-vars="MEWGENICS_ACCOUNTS=true,MEWGENICS_PUBLIC_URL=$PUBLIC_URL,GOOGLE_CLOUD_PROJECT=$PROJECT,MEWGENICS_GITHUB_CLIENT_ID=$GITHUB_ID,MEWGENICS_DISCORD_CLIENT_ID=$DISCORD_ID" \
+  --set-env-vars="MEWGENICS_ACCOUNTS=true,MEWGENICS_PUBLIC_URL=$PUBLIC_URL,FASTAPI_PUBLIC_URL=$PUBLIC_URL,GOOGLE_CLOUD_PROJECT=$PROJECT,MEWGENICS_GITHUB_CLIENT_ID=$GITHUB_ID,MEWGENICS_DISCORD_CLIENT_ID=$DISCORD_ID" \
   --set-secrets="MEWGENICS_SECRET=session-secret:latest,MEWGENICS_GITHUB_CLIENT_SECRET=github-client-secret:latest,MEWGENICS_DISCORD_CLIENT_SECRET=discord-client-secret:latest"
 ```
 
-Deployments only change the image. To change the configuration, use `gcloud run services update`.
+The deployment workflow updates the image and sets the MCP host allowlist from the public URL and
+the Cloud Run service URL. It then verifies tool discovery through Firebase Hosting.
 
 The container disables Uvicorn access logs because OAuth callback URLs carry a code and state.
 Cloud Run creates its own [request logs](https://docs.cloud.google.com/run/docs/logging).

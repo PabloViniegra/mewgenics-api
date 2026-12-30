@@ -22,7 +22,7 @@
         "run": { "serviceId": "mewgenics-api", "region": "europe-west1" }
       },
       {
-        "source": "/@(docs|openapi.json)",
+        "source": "/@(docs|openapi.json|mcp)",
         "run": { "serviceId": "mewgenics-api", "region": "europe-west1" }
       }
     ]

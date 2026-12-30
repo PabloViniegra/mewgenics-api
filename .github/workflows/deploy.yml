@@ -59,9 +59,14 @@ jobs:
           service_account: deploy@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com
       - run: gcloud auth configure-docker europe-west1-docker.pkg.dev --quiet
       - run: docker push "$IMAGE"
-      - run: >
-          gcloud run deploy mewgenics-api --image "$IMAGE" --region europe-west1
-          --project "$PROJECT" --quiet
+      - run: |
+          service_url=$(gcloud run services describe mewgenics-api --region europe-west1 \
+            --project "$PROJECT" --format='value(status.url)')
+          service_host=${service_url#https://}
+          test -n "$service_host"
+          gcloud run deploy mewgenics-api --image "$IMAGE" --region europe-west1 \
+            --update-env-vars "FASTAPI_PUBLIC_URL=$PUBLIC_URL,FASTMCP_HTTP_ALLOWED_HOSTS=[\"$service_host\"]" \
+            --project "$PROJECT" --quiet
       - run: >
           pnpm dlx firebase-tools@16.0.1 deploy --only hosting
           --project "$PROJECT" --non-interactive
@@ -69,3 +74,5 @@ jobs:
         run: >
           curl --fail --silent --show-error --retry 5 --retry-all-errors
           --output /dev/null "$PUBLIC_URL/openapi.json"
+      - name: Check MCP discovery through Firebase Hosting
+        run: uv run --locked --no-dev fastmcp list "${PUBLIC_URL%/}/mcp"

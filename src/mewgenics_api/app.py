@@ -13,6 +13,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from mewgenics_api.accounts.router import KEY_ERRORS, KEY_HEADER, LIMIT_HEADERS, require_key
 from mewgenics_api.accounts.router import router as account_router
 from mewgenics_api.accounts.service import Accounts, accounts_from_env
+from mewgenics_api.catalog.mcp import add_catalog_tools
 from mewgenics_api.catalog.router import details, lists
 from mewgenics_api.catalog.store import CatalogStore
 from mewgenics_api.docs import router as docs_router
@@ -62,9 +63,8 @@ def create_app(database: Path | None = None, accounts: Accounts | None = None) -
         redoc_url=None,
         lifespan=_lifespan,
     )
-    app.state.store = CatalogStore(
-        database or Path(os.environ.get("MEWGENICS_DATABASE", DEFAULT_DATABASE))
-    )
+    store = CatalogStore(database or Path(os.environ.get("MEWGENICS_DATABASE", DEFAULT_DATABASE)))
+    app.state.store = store
     app.state.accounts = accounts
     app.add_middleware(
         CORSMiddleware,
@@ -84,6 +84,7 @@ def create_app(database: Path | None = None, accounts: Accounts | None = None) -
     else:
         app.include_router(lists)
         app.include_router(details)
+    add_catalog_tools(app, store, accounts)
 
     @app.get("/health", tags=["service"])
     def health() -> dict[str, str]:
