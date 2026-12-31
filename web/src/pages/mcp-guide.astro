@@ -1,0 +1,70 @@
+---
+import Page from "../components/Page.astro";
+import Sitter from "../components/Sitter.astro";
+import Snippet from "../components/Snippet.astro";
+import { origin } from "../data/origin";
+import Reference from "../layouts/Reference.astro";
+import columns from "../styles/columns.module.css";
+
+const endpoint = new URL("/mcp", origin).href;
+const localEndpoint = "http://127.0.0.1:8000/mcp";
+const keyRequired = import.meta.env.PUBLIC_API_KEY_REQUIRED === "true";
+const keyHeader = keyRequired ? '\nenv_http_headers = { "X-API-Key" = "MEWGENICS_API_KEY" }' : "";
+const codex = `[mcp_servers.mewgenics]
+url = "${endpoint}"${keyHeader}`;
+const localExample = `uv run fastmcp list ${localEndpoint}
+uv run fastmcp call ${localEndpoint} search_items --input-json '{"filters":{"q":"barbed","limit":1}}'`;
+---
+
+<Reference
+  title="MCP for AI agents"
+  description="Connect Codex or another MCP client to the Mewgenics game catalog."
+>
+  <div class={columns.single}>
+    <div>
+      <Page title="MCP for AI agents">
+        <p>
+          Use the Model Context Protocol (MCP) to search the read-only Mewgenics catalog from Codex or
+          another client that supports Streamable HTTP. Connect your client to this URL.
+        </p>
+        <Snippet code={endpoint} copyLabel="Copy MCP server URL" />
+        {keyRequired && (
+          <p>
+            Tool discovery is public. To call a tool on the public server, <a href="/account">create a free
+            API key</a> and send it in the <code>X-API-Key</code> header. MCP and REST share the key's
+            <a href="/keys-and-limits#limits">request limits</a>.
+          </p>
+        )}
+        <h2>Connect Codex</h2>
+        <p>
+          Add this to <code>config.toml</code>.
+          {keyRequired && (
+            <> Set <code>MEWGENICS_API_KEY</code> in the environment that launches Codex.</>
+          )}
+        </p>
+        <Snippet code={codex} copyLabel="Copy Codex configuration" />
+        <h2>Catalog tools</h2>
+        <ul>
+          <li>
+            <code>search_*</code> searches any of the eight catalog resources. Pass an optional
+            <code>filters</code> object with the corresponding REST filters. Use arrays for repeatable
+            values and <code>limit</code> and <code>offset</code> for pagination.
+          </li>
+          <li>
+            <code>get_record</code> takes the resource path segment (for example, <code>items</code>) and
+            the exact record ID from a search result as <code>record_id</code>.
+          </li>
+          <li><code>catalog_info</code> returns the data source, licence, snapshot date and record counts.</li>
+        </ul>
+        <h2>Try it locally</h2>
+        <p>
+          <a href="/docker">Run your own copy</a> with accounts disabled to call tools without a key.
+          With the API running and the project installed locally with uv, list the tools and search for
+          an item.
+        </p>
+        <Snippet code={localExample} copyLabel="Copy FastMCP commands" />
+      </Page>
+    </div>
+    <Sitter>Search for fish first.</Sitter>
+  </div>
+</Reference>

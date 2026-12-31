@@ -5,17 +5,18 @@ import styles from "./Snippet.module.css";
 
 interface Props {
   code: string;
+  copyLabel?: string;
   /** What the API answers, instead of something to copy. */
   response?: boolean;
 }
 
-const { code, response = false } = Astro.props;
+const { code, copyLabel, response = false } = Astro.props;
 ---
 
 <copy-snippet class={styles.snippet}>
   <Sheet tone={response ? "night" : "white"} class={styles.sheet}>
     <pre class={styles.code}>{code}</pre>
-    {!response && <Button kind="quiet" data-copy>Copy</Button>}
+    {!response && <Button kind="quiet" aria-label={copyLabel} data-copy>Copy</Button>}
   </Sheet>
 </copy-snippet>
 
