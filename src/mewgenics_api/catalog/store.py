@@ -4,8 +4,9 @@ import json
 import sqlite3
 from collections import defaultdict
 from collections.abc import Iterator
-from contextlib import closing
+from contextlib import closing, contextmanager
 from pathlib import Path
+from queue import Empty, Full, LifoQueue
 
 from mewgenics_api.catalog.filters import Filters, fold
 from mewgenics_api.catalog.models import SCHEMA_VERSION
@@ -18,6 +19,7 @@ REFERENCES = {
     "status_effect": "status_effects",
 }
 EVERYWHERE = "all"
+POOL_SIZE = 16
 
 type Condition = tuple[str, list[str | int]]
 
@@ -37,7 +39,8 @@ class CatalogStore:
             )
         # The file never changes while it is being served, so SQLite can skip locking.
         self._uri = f"{database.absolute().as_uri()}?mode=ro&immutable=1"
-        with closing(self._connect()) as connection:
+        self._pool: LifoQueue[sqlite3.Connection] = LifoQueue(maxsize=POOL_SIZE)
+        with closing(self._open()) as connection:
             self.metadata: dict[str, str] = dict(
                 connection.execute("SELECT key, value FROM metadata")
             )
@@ -61,12 +64,36 @@ class CatalogStore:
                 for key, target in REFERENCES.items():
                     self._known[resource, key] = set(self._names[target])
 
-    def _connect(self) -> sqlite3.Connection:
-        return sqlite3.connect(self._uri, uri=True)
+    def _open(self) -> sqlite3.Connection:
+        # Pooled connections are borrowed by one thread at a time across worker threads.
+        return sqlite3.connect(self._uri, uri=True, check_same_thread=False)
+
+    @contextmanager
+    def _connection(self) -> Iterator[sqlite3.Connection]:
+        try:
+            connection = self._pool.get_nowait()
+        except Empty:
+            connection = self._open()
+        try:
+            yield connection
+        except Exception:
+            connection.close()
+            raise
+        try:
+            self._pool.put_nowait(connection)
+        except Full:
+            connection.close()
+
+    def close(self) -> None:
+        while True:
+            try:
+                self._pool.get_nowait().close()
+            except Empty:
+                return
 
     def get(self, resource: str, record_id: str) -> str | None:
         """Return the JSON document of a record."""
-        with closing(self._connect()) as connection:
+        with self._connection() as connection:
             row = connection.execute(
                 "SELECT document FROM records WHERE resource = ? AND id = ?", (resource, record_id)
             ).fetchone()
@@ -74,12 +101,15 @@ class CatalogStore:
 
     def search(self, resource: str, filters: Filters) -> tuple[list[str], int]:
         """Return one page of JSON documents and the total number of matches."""
+        facet_conditions = list(self._facet_conditions(resource, filters))
         conditions: list[Condition] = [("resource = ?", [resource])]
         if filters.q:
             text = fold(filters.q)
             found = [record for record, name in self._names[resource].items() if text in name]
+            if not found:
+                return [], 0
             conditions.append(("id IN (SELECT value FROM json_each(?))", [json.dumps(found)]))
-        conditions.extend(self._facet_conditions(resource, filters))
+        conditions.extend(facet_conditions)
         where = " AND ".join(sql for sql, _ in conditions)
         parameters = [value for _, values in conditions for value in values]
 
@@ -93,10 +123,12 @@ class CatalogStore:
                 AND id = records.id AND key = ?) {direction} NULLS LAST, name COLLATE NOCASE, id"""
             order_parameters.append(f"{field}_max" if descending else f"{field}_min")
 
-        with closing(self._connect()) as connection:
+        with self._connection() as connection:
             total: int = connection.execute(
                 f"SELECT count(*) FROM records WHERE {where}", parameters
             ).fetchone()[0]
+            if total == 0 or filters.offset >= total:
+                return [], total
             rows = connection.execute(
                 f"SELECT document FROM records WHERE {where} ORDER BY {order} LIMIT ? OFFSET ?",
                 [*parameters, *order_parameters, filters.limit, filters.offset],

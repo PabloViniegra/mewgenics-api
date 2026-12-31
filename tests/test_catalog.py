@@ -125,3 +125,32 @@ def test_failed_build_keeps_the_previous_database(
     with pytest.raises(ValidationFailed):
         build(broken, copy)
     assert record_counts(copy) == record_counts(database)
+
+
+def test_schema_rejects_invalid_records_and_facets(database: Path, tmp_path: Path) -> None:
+    copy = tmp_path / "checked.sqlite"
+    copy.write_bytes(database.read_bytes())
+    with closing(sqlite3.connect(copy)) as conn:
+        conn.execute("PRAGMA foreign_keys = ON")
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute("INSERT INTO records VALUES ('items', 'bad', 'Bad', '{not-json')")
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute("INSERT INTO records VALUES ('items', 'blank', '   ', '{}')")
+        record_id = conn.execute(
+            "SELECT id FROM records WHERE resource = 'abilities' LIMIT 1"
+        ).fetchone()[0]
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute("INSERT INTO facets VALUES ('abilities', 'element', '', ?)", (record_id,))
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute(
+                "INSERT INTO facets VALUES ('abilities', 'mana_cost_min', 1.5, ?)", (record_id,)
+            )
+        existing = conn.execute(
+            "SELECT id, value FROM facets"
+            " WHERE resource = 'abilities' AND key = 'mana_cost_min' LIMIT 1"
+        ).fetchone()
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute(
+                "INSERT INTO facets VALUES ('abilities', 'mana_cost_min', ?, ?)",
+                (existing[1] + 1, existing[0]),
+            )

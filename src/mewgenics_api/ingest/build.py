@@ -26,24 +26,34 @@ from mewgenics_api.ingest.wiki import SNAPSHOT_FILE, TABLES
 
 # `document` is the response body; the other columns and `facets` exist to filter and sort.
 SCHEMA = """
-CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL) WITHOUT ROWID;
+CREATE TABLE metadata (
+    key TEXT PRIMARY KEY CHECK (length(trim(key)) > 0),
+    value TEXT NOT NULL
+) WITHOUT ROWID, STRICT;
 CREATE TABLE records (
-    resource TEXT NOT NULL,
-    id TEXT NOT NULL,
-    name TEXT NOT NULL,
-    document TEXT NOT NULL,
+    resource TEXT NOT NULL CHECK (length(trim(resource)) > 0),
+    id TEXT NOT NULL CHECK (length(trim(id)) > 0),
+    name TEXT NOT NULL CHECK (length(trim(name)) > 0),
+    document TEXT NOT NULL CHECK (json_valid(document)),
     PRIMARY KEY (resource, id)
-) WITHOUT ROWID;
+) WITHOUT ROWID, STRICT;
 CREATE INDEX records_by_name ON records (resource, name COLLATE NOCASE, id);
 CREATE TABLE facets (
     resource TEXT NOT NULL,
-    key TEXT NOT NULL,
-    value NOT NULL,
+    key TEXT NOT NULL CHECK (length(trim(key)) > 0),
+    value ANY NOT NULL CHECK (
+        typeof(value) = 'integer' OR (typeof(value) = 'text' AND length(value) > 0)
+    ),
     id TEXT NOT NULL,
     PRIMARY KEY (resource, key, value, id),
     FOREIGN KEY (resource, id) REFERENCES records (resource, id)
-) WITHOUT ROWID;
+) WITHOUT ROWID, STRICT;
 CREATE INDEX facets_by_record ON facets (resource, id, key);
+CREATE UNIQUE INDEX facets_single_value ON facets (resource, id, key)
+WHERE key IN (
+    'mana_cost_min', 'mana_cost_max', 'health_min', 'health_max',
+    'unused', 'basic_attack', 'champion', 'cursed', 'parasite', 'quest', 'side_quest'
+);
 """
 
 type Facet = tuple[str, str | int | None]

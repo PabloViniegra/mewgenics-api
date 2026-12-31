@@ -35,6 +35,7 @@ Unofficial fan project, not affiliated with the developers of Mewgenics.
 @asynccontextmanager
 async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     yield
+    app.state.store.close()
     if app.state.accounts:
         app.state.accounts.close()
 

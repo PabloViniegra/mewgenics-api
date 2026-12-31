@@ -1,5 +1,6 @@
 import re
 import sqlite3
+import threading
 from contextlib import closing
 from pathlib import Path
 from typing import Any
@@ -296,3 +297,25 @@ def test_database_from_another_version_is_rejected(database: Path, tmp_path: Pat
         connection.execute("UPDATE metadata SET value = '0' WHERE key = 'schema_version'")
     with pytest.raises(RuntimeError, match="schema version"):
         CatalogStore(old)
+
+
+def test_empty_text_search_still_validates_facets(client: TestClient) -> None:
+    error = get(client, "/v1/abilities?q=zzzzzz&element=not-an-element", status=422)
+    assert error["error"]["code"] == "unprocessable_content"
+
+
+def test_store_reuses_and_closes_pooled_connections(database: Path) -> None:
+    store = CatalogStore(database)
+    for _ in range(3):
+        thread = threading.Thread(target=store.get, args=("classes", "fighter"))
+        thread.start()
+        thread.join()
+    assert store._pool.qsize() == 1
+    pooled = store._pool.get_nowait()
+    store._pool.put_nowait(pooled)
+    store.close()
+    assert store._pool.empty()
+    with pytest.raises(sqlite3.ProgrammingError):
+        pooled.execute("SELECT 1")
+    assert store.get("classes", "fighter") is not None
+    store.close()
