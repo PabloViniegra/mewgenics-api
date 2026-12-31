@@ -12,41 +12,69 @@ const keyRequired = import.meta.env.PUBLIC_API_KEY_REQUIRED === "true";
 const keyHeader = keyRequired ? '\nenv_http_headers = { "X-API-Key" = "MEWGENICS_API_KEY" }' : "";
 const codex = `[mcp_servers.mewgenics]
 url = "${endpoint}"${keyHeader}`;
+const claude = `claude mcp add-json --scope user mewgenics '${JSON.stringify({
+  type: "http",
+  url: endpoint,
+  ...(keyRequired && { headers: { "X-API-Key": "${MEWGENICS_API_KEY}" } }),
+})}'`;
+const openCode = JSON.stringify({
+  mcp: {
+    servers: {
+      mewgenics: {
+        type: "remote",
+        url: endpoint,
+        oauth: false,
+        ...(keyRequired && { headers: { "X-API-Key": "{env:MEWGENICS_API_KEY}" } }),
+      },
+    },
+  },
+}, null, 2);
+const antigravityHeader = keyRequired ? ' -H "X-API-Key: $MEWGENICS_API_KEY"' : "";
+const antigravity = `agy mcp add --type http${antigravityHeader} mewgenics "${endpoint}"`;
 const localExample = `uv run fastmcp list ${localEndpoint}
 uv run fastmcp call ${localEndpoint} search_items --input-json '{"filters":{"q":"barbed","limit":1}}'`;
 ---
 
 <Reference
   title="MCP for AI agents"
-  description="Connect Codex or another MCP client to the Mewgenics game catalog."
+  description="Connect Codex, Claude Code, OpenCode or Antigravity CLI to the Mewgenics game catalog."
 >
   <div class={columns.single}>
     <div>
       <Page title="MCP for AI agents">
         <p>
-          Use the Model Context Protocol (MCP) to search the read-only Mewgenics catalog from Codex or
-          another client that supports Streamable HTTP. Connect your client to this URL.
+          Search the read-only Mewgenics catalog from any Model Context Protocol (MCP) client that
+          supports Streamable HTTP. Use this server URL.
         </p>
         <Snippet code={endpoint} copyLabel="Copy MCP server URL" />
         {keyRequired && (
           <p>
-            Tool discovery is public. To call a tool on the public server, <a href="/account">create a free
-            API key</a> and send it in the <code>X-API-Key</code> header. MCP and REST share the key's
-            <a href="/keys-and-limits#limits">request limits</a>.
+            Listing tools is public. To call them, <a href="/account">create a free API key</a> and send
+            it in the <code>X-API-Key</code> header. MCP and REST count against the same{" "}
+            <a href="/keys-and-limits#limits">request limits</a> for each key. Export your key as{" "}
+            <code>MEWGENICS_API_KEY</code> before setting up your client.
           </p>
         )}
-        <h2>Connect Codex</h2>
-        <p>
-          Add this to <code>config.toml</code>.
-          {keyRequired && (
-            <> Set <code>MEWGENICS_API_KEY</code> in the environment that launches Codex.</>
-          )}
-        </p>
+        <h2>Codex</h2>
+        <p>Add this to <code>~/.codex/config.toml</code>.</p>
         <Snippet code={codex} copyLabel="Copy Codex configuration" />
+        <h2>Claude Code</h2>
+        <p>Use <code>--scope user</code> to make Mewgenics available in all projects.</p>
+        <Snippet code={claude} copyLabel="Copy Claude Code command" />
+        <h2>OpenCode</h2>
+        <p>
+          Merge this into your project's <code>opencode.json</code>. In OpenCode v1, put{" "}
+          <code>mewgenics</code> directly under <code>mcp</code>.
+        </p>
+        <Snippet code={openCode} copyLabel="Copy OpenCode configuration" />
+        <h2>Antigravity CLI</h2>
+        <p>This command adds Mewgenics to <code>~/.gemini/config/mcp_config.json</code>.</p>
+        <Snippet code={antigravity} copyLabel="Copy Antigravity CLI command" />
+        {keyRequired && <p>Antigravity CLI saves the API key in that file. Keep the file private.</p>}
         <h2>Catalog tools</h2>
         <ul>
           <li>
-            <code>search_*</code> searches any of the eight catalog resources. Pass an optional
+            <code>search_*</code> searches any of the eight catalog resources. Pass an optional{" "}
             <code>filters</code> object with the corresponding REST filters. Use arrays for repeatable
             values and <code>limit</code> and <code>offset</code> for pagination.
           </li>
