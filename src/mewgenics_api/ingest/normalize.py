@@ -60,7 +60,7 @@ class _Effects:
             name for name, row in self._keywords.items() if row["Type"] in EFFECT_KEYWORD_TYPES
         }
 
-    def link(self, name: str, amount: str = "") -> EffectLink:
+    def link(self, name: str, amount: str) -> EffectLink:
         self.names.add(name)
         return EffectLink(id=slug(name), name=name, quantity=quantity(amount))
 

@@ -19,7 +19,7 @@ class _Element:
 
 class _TreeBuilder(HTMLParser):
     def __init__(self) -> None:
-        super().__init__(convert_charrefs=True)
+        super().__init__()
         self.root = _Element("root", {})
         self._open = [self.root]
 

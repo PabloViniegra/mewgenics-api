@@ -17,13 +17,11 @@ interface ErrorBody {
   error?: { message: string; details: { field: string; message: string }[] };
 }
 
-function suggested(list: HTMLDataListElement): Set<string> {
-  return new Set([...list.options].map((option) => option.value));
-}
-
 /** What is wrong with the value of a filter, or nothing. */
 function problemOf(control: HTMLInputElement): string {
-  if (control.list) return idsProblem(control.value, suggested(control.list));
+  if (control.list) {
+    return idsProblem(control.value, new Set([...control.list.options].map((option) => option.value)));
+  }
   return control.validity.valid ? "" : numberProblem(control.min, control.max);
 }
 

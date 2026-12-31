@@ -77,8 +77,7 @@ def _facets(record: Resource) -> Iterator[Facet]:
             yield from (("element", element) for element in record.elements)
             yield from (("tag", tag) for tag in record.tags)
             if record.upgraded:
-                for effect in record.upgraded.status_effects:
-                    yield "status_effect", effect.id
+                yield from (("status_effect", link.id) for link in record.upgraded.status_effects)
         case Item():
             yield from (("rarity", record.rarity), ("slot", record.slot))
             yield from (("cursed", record.cursed), ("parasite", record.parasite))
