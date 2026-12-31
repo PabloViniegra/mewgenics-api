@@ -112,6 +112,38 @@ def test_mcp_items_match_rest_for_generated_pages(database: Path) -> None:
     asyncio.run(check())
 
 
+def test_mcp_searches_return_short_pages_by_default(database: Path) -> None:
+    async def check() -> None:
+        app = create_app(database)
+        async with app.router.lifespan_context(app), connected(app) as client:
+            for arguments in ({}, {"filters": {"q": "a"}}):
+                page = (await client.call_tool("search_items", arguments)).structured_content
+                assert page and len(page["data"]) == page["pagination"]["limit"] == 10
+            schemas = [
+                str(tool.input_schema)
+                for tool in await client.list_tools()
+                if tool.name.startswith("search_")
+            ]
+            assert len(schemas) == len(RESOURCES)
+            assert all("'default': 10" in s and "'default': 50" not in s for s in schemas)
+
+    asyncio.run(check())
+
+
+def test_mcp_errors_say_where_to_find_ids(database: Path) -> None:
+    async def check() -> None:
+        app = create_app(database)
+        async with app.router.lifespan_context(app), connected(app) as client:
+            with pytest.raises(ToolError, match=r"class: Unknown value 'Mage'.*search_classes"):
+                await client.call_tool("search_abilities", {"filters": {"class": ["Mage"]}})
+            with pytest.raises(ToolError, match=r"kind: Unknown value 'x'.*active, passive"):
+                await client.call_tool("search_abilities", {"filters": {"kind": ["x"]}})
+            with pytest.raises(ToolError, match="search_item_sets"):
+                await client.call_tool("get_record", {"resource": "item-sets", "record_id": "x"})
+
+    asyncio.run(check())
+
+
 def test_mcp_validation_and_missing_record(database: Path) -> None:
     async def check() -> None:
         app = create_app(database)

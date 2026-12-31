@@ -1,0 +1,79 @@
+---
+import Page from "../components/Page.astro";
+import Sitter from "../components/Sitter.astro";
+import Snippet from "../components/Snippet.astro";
+import { dataDate, latestChanges, type DataChanges } from "../data/catalog";
+import { origin } from "../data/origin";
+import Reference from "../layouts/Reference.astro";
+import { curl } from "../scripts/request";
+import columns from "../styles/columns.module.css";
+import tables from "../styles/table.module.css";
+
+const shown = 10;
+const refreshes = latestChanges(shown);
+
+function groups({ added, changed, removed }: DataChanges) {
+  return [
+    { title: "Added", records: added },
+    { title: "Changed", records: changed },
+    { title: "Removed", records: removed },
+  ].filter(({ records }) => records.length > 0);
+}
+---
+
+<Reference
+  title="Data changes"
+  description="Records that each weekly refresh of the Mewgenics API added, changed or removed."
+>
+  <div class={columns.single}>
+    <div>
+      <Page title="Data changes">
+        <p>
+          The API reads the <a href="https://mewgenics.wiki.gg/">Mewgenics Wiki</a> again every week. This is
+          what each refresh added, changed or removed. The current data is from{" "}
+          <time datetime={dataDate()}>{dataDate()}</time>.
+        </p>
+        <p>Your program can read the same log, with the latest refresh first:</p>
+        <Snippet code={curl(origin, "/v1/changes?limit=1")} />
+        {refreshes.length === 0 && (
+          <p>No changes are recorded yet. The log starts with the first refresh that finds a difference.</p>
+        )}
+        {refreshes.length === shown && (
+          <p>This page shows the latest {shown} refreshes with changes. The API has them all.</p>
+        )}
+        {refreshes.map((refresh) => {
+          const date = refresh.downloaded_at.slice(0, 10);
+          return (
+            <>
+              <h2><time datetime={date}>{date}</time></h2>
+              {groups(refresh).map(({ title, records }) => (
+                <details>
+                  <summary>{title}: {records.length.toLocaleString("en")}</summary>
+                  <table class={tables.table} aria-label={`${title} on ${date}`}>
+                    <thead>
+                      <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Record</th>
+                        {title === "Changed" && <th scope="col">Fields</th>}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {records.map(({ resource, id, name, fields }) => (
+                        <tr>
+                          <th scope="row">{name}</th>
+                          <td><code>{resource}/{id}</code></td>
+                          {fields && <td><code>{fields.join(", ")}</code></td>}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </details>
+              ))}
+            </>
+          );
+        })}
+      </Page>
+    </div>
+    <Sitter>Same fish. New smell.</Sitter>
+  </div>
+</Reference>

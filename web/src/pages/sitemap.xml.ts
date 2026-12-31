@@ -1,7 +1,7 @@
 import { origin } from "../data/origin";
 import { resourcePages } from "../data/resources";
 
-const paths = ["/", "/keys-and-limits", "/errors", "/mcp-guide", "/docker", "/account"];
+const paths = ["/", "/keys-and-limits", "/errors", "/changes", "/mcp-guide", "/docker", "/account"];
 
 export function GET() {
   const urls = [...paths, ...resourcePages.map(({ slug }) => `/${slug}`)]

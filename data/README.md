@@ -8,5 +8,9 @@ CC BY-SA 4.0 licence; the build cleans, filters and restructures the original da
 
 The fixed copy that the tests use, `tests/data/snapshot.zip`, is under the same licence.
 
-Do not edit these files by hand: `uv run mewgenics-ingest download` replaces them. Corrections
+`changes.json` lists the records that each refresh added, changed or removed. It comes from the same
+tables and has the same licence.
+
+Do not edit these files by hand: `uv run mewgenics-ingest download` replaces the
+tables and `build --record-changes` adds to the log. Corrections
 belong in the wiki.

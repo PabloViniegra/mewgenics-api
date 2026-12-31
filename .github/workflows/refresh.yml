@@ -26,10 +26,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      - name: Build the current data, to notice if the new one loses records
+      - name: Build the current data, to compare the new one with it
         run: uv run --locked --no-dev mewgenics-ingest build
       - run: uv run --locked --no-dev mewgenics-ingest download
-      - run: uv run --locked --no-dev mewgenics-ingest build
+      - run: uv run --locked --no-dev mewgenics-ingest build --record-changes
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -50,7 +50,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/raw
+          git add data/raw data/changes.json
           git commit --message "chore(data): refresh the wiki snapshot"
           gh auth setup-git
           git push origin HEAD:main

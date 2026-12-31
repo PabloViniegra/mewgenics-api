@@ -38,7 +38,7 @@ from mewgenics_api.catalog.models import (
     StatusEffect,
 )
 from mewgenics_api.catalog.router import CatalogInfo, Page, catalog_info
-from mewgenics_api.catalog.store import CatalogStore, UnknownValue
+from mewgenics_api.catalog.store import REFERENCES, CatalogStore, UnknownValue
 
 type CatalogResource = Literal[
     "abilities",
@@ -50,6 +50,42 @@ type CatalogResource = Literal[
     "disorders",
     "status-effects",
 ]
+
+# A page of the REST size would fill the context of an agent.
+SEARCH_LIMIT = 10
+SearchLimit = Annotated[int, Field(ge=1, le=100)]
+
+
+class AbilitySearch(AbilityFilters):
+    limit: SearchLimit = SEARCH_LIMIT
+
+
+class ClassSearch(ClassFilters):
+    limit: SearchLimit = SEARCH_LIMIT
+
+
+class DisorderSearch(DisorderFilters):
+    limit: SearchLimit = SEARCH_LIMIT
+
+
+class EnemySearch(EnemyFilters):
+    limit: SearchLimit = SEARCH_LIMIT
+
+
+class ItemSearch(ItemFilters):
+    limit: SearchLimit = SEARCH_LIMIT
+
+
+class ItemSetSearch(ItemSetFilters):
+    limit: SearchLimit = SEARCH_LIMIT
+
+
+class MutationSearch(MutationFilters):
+    limit: SearchLimit = SEARCH_LIMIT
+
+
+class StatusEffectSearch(StatusEffectFilters):
+    limit: SearchLimit = SEARCH_LIMIT
 
 
 class CatalogAccess(Middleware):
@@ -88,8 +124,11 @@ def add_catalog_tools(app: FastAPI, store: CatalogStore, accounts: Accounts | No
         try:
             documents, total = store.search(resource, filters)
         except UnknownValue as error:
-            allowed = f" Allowed values: {', '.join(error.allowed)}." if error.allowed else ""
-            raise ToolError(f"{error.field}: {error}.{allowed}") from None
+            if target := REFERENCES.get(error.field):
+                hint = f"Use an id returned by search_{target}."
+            else:
+                hint = f"Allowed values: {', '.join(error.allowed)}."
+            raise ToolError(f"{error.field}: {error}. {hint}") from None
         return result.model_validate(
             {
                 "data": [json.loads(document) for document in documents],
@@ -110,48 +149,51 @@ def add_catalog_tools(app: FastAPI, store: CatalogStore, accounts: Accounts | No
         """Get a full catalog record by resource and ID."""
         document = store.get(resource.replace("-", "_"), record_id)
         if document is None:
-            raise ToolError(f"No record with id '{record_id}' in {resource}")
+            raise ToolError(
+                f"No record with id '{record_id}' in {resource}."
+                f" Use an id returned by search_{resource.replace('-', '_')}."
+            )
         record: dict[str, object] = json.loads(document)
         return record
 
     @mcp.tool(annotations=read_only)
-    def search_abilities(filters: AbilityFilters | None = None) -> Page[Ability]:
+    def search_abilities(filters: AbilitySearch | None = None) -> Page[Ability]:
         """Find active and passive abilities by name, class, element or mana cost."""
-        return page("abilities", filters or AbilityFilters.model_validate({}), Page[Ability])
+        return page("abilities", filters or AbilitySearch.model_validate({}), Page[Ability])
 
     @mcp.tool(annotations=read_only)
-    def search_items(filters: ItemFilters | None = None) -> Page[Item]:
+    def search_items(filters: ItemSearch | None = None) -> Page[Item]:
         """Find items by name, rarity, slot, set, element or status effect."""
-        return page("items", filters or ItemFilters.model_validate({}), Page[Item])
+        return page("items", filters or ItemSearch.model_validate({}), Page[Item])
 
     @mcp.tool(annotations=read_only)
-    def search_item_sets(filters: ItemSetFilters | None = None) -> Page[ItemSet]:
+    def search_item_sets(filters: ItemSetSearch | None = None) -> Page[ItemSet]:
         """Find item sets and their bonuses by name, member item or status effect."""
-        return page("item_sets", filters or ItemSetFilters.model_validate({}), Page[ItemSet])
+        return page("item_sets", filters or ItemSetSearch.model_validate({}), Page[ItemSet])
 
     @mcp.tool(annotations=read_only)
-    def search_classes(filters: ClassFilters | None = None) -> Page[CharacterClass]:
+    def search_classes(filters: ClassSearch | None = None) -> Page[CharacterClass]:
         """Find character classes and their stats by name."""
-        return page("classes", filters or ClassFilters.model_validate({}), Page[CharacterClass])
+        return page("classes", filters or ClassSearch.model_validate({}), Page[CharacterClass])
 
     @mcp.tool(annotations=read_only)
-    def search_enemies(filters: EnemyFilters | None = None) -> Page[Enemy]:
+    def search_enemies(filters: EnemySearch | None = None) -> Page[Enemy]:
         """Find enemies, minibosses and bosses by name, location, health or champion status."""
-        return page("enemies", filters or EnemyFilters.model_validate({}), Page[Enemy])
+        return page("enemies", filters or EnemySearch.model_validate({}), Page[Enemy])
 
     @mcp.tool(annotations=read_only)
-    def search_mutations(filters: MutationFilters | None = None) -> Page[Mutation]:
+    def search_mutations(filters: MutationSearch | None = None) -> Page[Mutation]:
         """Find mutations and birth defects by name, body part, stat change or status effect."""
-        return page("mutations", filters or MutationFilters.model_validate({}), Page[Mutation])
+        return page("mutations", filters or MutationSearch.model_validate({}), Page[Mutation])
 
     @mcp.tool(annotations=read_only)
-    def search_disorders(filters: DisorderFilters | None = None) -> Page[Disorder]:
+    def search_disorders(filters: DisorderSearch | None = None) -> Page[Disorder]:
         """Find disorders by name, pool or status effect."""
-        return page("disorders", filters or DisorderFilters.model_validate({}), Page[Disorder])
+        return page("disorders", filters or DisorderSearch.model_validate({}), Page[Disorder])
 
     @mcp.tool(annotations=read_only)
-    def search_status_effects(filters: StatusEffectFilters | None = None) -> Page[StatusEffect]:
+    def search_status_effects(filters: StatusEffectSearch | None = None) -> Page[StatusEffect]:
         """Find status effects, including buffs and debuffs, by name or type."""
         return page(
-            "status_effects", filters or StatusEffectFilters.model_validate({}), Page[StatusEffect]
+            "status_effects", filters or StatusEffectSearch.model_validate({}), Page[StatusEffect]
         )

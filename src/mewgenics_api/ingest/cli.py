@@ -22,12 +22,32 @@ def main() -> None:
     build_command.add_argument(
         "--allow-shrink", action="store_true", help="accept far fewer records than the last build"
     )
+    build_command.add_argument(
+        "--allow-removed",
+        action="append",
+        default=[],
+        metavar="RESOURCE/ID",
+        help="accept that a published id disappears; repeat it for each one",
+    )
+    build_command.add_argument("--changes", type=Path, default=Path("data/changes.json"))
+    build_command.add_argument(
+        "--record-changes",
+        action="store_true",
+        help="add the differences with the last build to the log of changes",
+    )
     arguments = parser.parse_args()
     try:
         if arguments.command == "download":
             download(arguments.raw)
         else:
-            counts = build(arguments.raw, arguments.database, allow_shrink=arguments.allow_shrink)
+            counts = build(
+                arguments.raw,
+                arguments.database,
+                changes_file=arguments.changes,
+                record_changes=arguments.record_changes,
+                allow_shrink=arguments.allow_shrink,
+                allow_removed=arguments.allow_removed,
+            )
             for resource, count in counts.items():
                 print(f"{resource}: {count}")
     except ValidationFailed as error:

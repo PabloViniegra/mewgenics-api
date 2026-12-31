@@ -1,7 +1,7 @@
 """Decide whether a freshly built catalog is good enough to publish."""
 
 import re
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 
 from mewgenics_api.catalog.models import Ref, Resource
 
@@ -50,9 +50,13 @@ def _references(record: Resource) -> Iterator[tuple[str, Ref]]:
 
 
 def validate(
-    catalog: Mapping[str, list[Resource]], previous_counts: Mapping[str, int] | None = None
+    catalog: Mapping[str, list[Resource]],
+    previous_counts: Mapping[str, int] | None = None,
+    removed_ids: Iterable[str] = (),
 ) -> None:
-    problems: list[str] = []
+    problems = []
+    if removed := " ".join(f"--allow-removed {label}" for label in removed_ids):
+        problems.append(f"published ids removed, accept them with {removed}")
     ids = {name: {record.id for record in records} for name, records in catalog.items()}
     for name, minimum in MINIMUM_COUNTS.items():
         count = len(catalog.get(name, []))

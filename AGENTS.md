@@ -21,7 +21,7 @@ Check the code before describing a feature as available.
 | Run it with accounts | `docker compose -f compose.yaml -f compose.accounts.yaml up --build` |
 | Install the website | `pnpm install` in `web/` |
 | Run the website | `pnpm dev` in `web/`, with the API running |
-| Check the website | `pnpm check`, `pnpm test` and `pnpm build` in `web/` |
+| Check the website | `pnpm check`, `pnpm test`, `pnpm build` and `pnpm test:e2e` in `web/` |
 
 The website reads `data/mewgenics.sqlite` when it is built, so run `mewgenics-ingest build` first.
 
@@ -69,6 +69,7 @@ Keep the generated SQLite database, secrets, `.env` files, and personal data out
 - `src/mewgenics_api/ingest/values.py`: numbers, stat modifiers, slugs and ids.
 - `src/mewgenics_api/ingest/normalize.py`: raw tables to linked records.
 - `src/mewgenics_api/ingest/validate.py`: checks that block a bad build.
+- `src/mewgenics_api/ingest/changes.py`: log of what each refresh changed, in `data/changes.json`.
 - `src/mewgenics_api/ingest/build.py`: writes `data/mewgenics.sqlite`.
 - `web/src/pages/`: Astro pages; `web/src/layouts/` and `web/src/components/` hold their parts.
 - `web/src/styles/`: design tokens, base styles and the ink borders.
@@ -76,7 +77,8 @@ Keep the generated SQLite database, secrets, `.env` files, and personal data out
 - `web/src/data/resources.ts`: filters, pockets and texts of each resource page.
 - `web/src/data/fields.ts`: fields of each record, from the JSON Schema that the build stores.
 - `web/src/scripts/`: what runs in the browser: the request panel and the account page.
-- `firebase.json`: what the website serves and what it passes to the API.
+- `web/e2e/`: browser tests of the built website, with the API simulated.
+- `firebase.json`: what the website serves, its security headers and what it passes to the API.
 - `.github/workflows/`: `ci.yml` checks and calls `deploy.yml`; `refresh.yml` updates the data weekly.
 - `docs/deployment.md`: how the official instance is set up on Google Cloud.
 - `tests/data/snapshot.zip`: fixed copy of the wiki data, so a refresh cannot break the tests.
@@ -86,7 +88,8 @@ Keep the generated SQLite database, secrets, `.env` files, and personal data out
 - Every record has a name. Rows without one are left out of the database.
 - Never invent or fill in game data. Unknown values stay `null`; corrections belong in the wiki.
 - Published ids are part of the public contract. Do not change how they are generated without
-  saying so explicitly.
+  saying so explicitly. `build` stops when one disappears; use `--allow-removed` only after finding
+  out why. CI compares with the published version, so record the removal with `--record-changes`.
 - Wiki pages ending in `/beta` are drafts and are excluded.
 - Unexpected input raises `DataError`. Do not skip it silently or loosen a validation limit to make
   a build pass; find out what changed in the wiki first.
@@ -121,6 +124,8 @@ Keep the generated SQLite database, secrets, `.env` files, and personal data out
 - Styles are CSS Modules, one per component, with the values of `web/src/styles/tokens.css`. When a
   token changes, update `DESIGN.md` and `.impeccable/design.json` too.
 - A new filter in the API needs its entry in `web/src/data/resources.ts`.
+- The pages have no inline scripts: the Content-Security-Policy of `firebase.json` refuses them. It
+  also names the version of Swagger UI and the hash of the script in `docs.py`.
 - Do not use art, logos or typefaces from the game: there is no confirmed permission.
 
 ## Working rules
@@ -131,7 +136,7 @@ Keep the generated SQLite database, secrets, `.env` files, and personal data out
 - Cover behaviour changes with a test, using real wiki samples for parsing.
 - Tests must not use the network. Run `download` only when fresh data is needed, and keep its
   delays between requests: the wiki is a community service.
-- Do not edit `data/raw/` by hand.
+- Do not edit `data/raw/` or `data/changes.json` by hand.
 
 ## Licences
 

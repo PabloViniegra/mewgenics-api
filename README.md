@@ -51,6 +51,9 @@ data source, licence, date and number of records.
 
 Records without a name in the wiki are left out.
 
+`/v1/changes` lists what each refresh of the data added, changed or removed, the latest first. It
+accepts `limit` (1 to 100, 10 by default) and `offset`.
+
 Lists accept:
 
 - `limit` (1 to 100, 50 by default) and `offset`. The response has `data` and `pagination`, with the
@@ -99,7 +102,7 @@ Connect a Streamable HTTP MCP client to `http://127.0.0.1:8000/mcp` locally or t
 
 - Use `search_*` to browse the eight catalog resources. Pass an optional `filters` object with
   the same fields as the corresponding REST endpoint. Use arrays for repeatable filters and
-  `limit` and `offset` for pagination.
+  `limit` and `offset` for pagination. `limit` is 10 by default here, to keep the answers short.
 - Use `get_record` with the resource path segment from the [endpoint list](#endpoints) and the
   exact `record_id` from a search result.
 - Use `catalog_info` for the Mewgenics Wiki source, CC BY-SA 4.0 license, snapshot date and counts.
@@ -194,6 +197,14 @@ If the new data fails validation, `build` reports why and keeps the previous dat
 stops when a resource loses more than 5% of its records; use `build --allow-shrink` if the drop is
 legitimate.
 
+Published ids are part of the API, so `build` also stops when one disappears. Find out why in the
+wiki, then accept each one with `--allow-removed`, such as `--allow-removed items/a-snack`. A drop of
+more than 5% needs `--allow-shrink` too. Ids that `data/changes.json` already lists as removed since
+the previous build need nothing. CI makes the same check against the published version.
+
+`build --record-changes` adds the differences with the previous database to `data/changes.json`. The
+weekly refresh uses it. Use it too when a change in the code removes or renames ids.
+
 ## Using the database
 
 Each row of `records` holds a complete JSON document. `facets` holds the values to filter by.
@@ -221,7 +232,8 @@ uv run ruff format --check
 uv run mypy
 ```
 
-For the website, run `pnpm check`, `pnpm test` and `pnpm build` in `web/`.
+For the website, run `pnpm check`, `pnpm test`, `pnpm build` and `pnpm test:e2e` in `web/`. The last
+one tests the built pages in a browser, which `pnpm exec playwright install chromium` downloads.
 
 The tests of the Firestore storage are skipped unless `FIRESTORE_EMULATOR_HOST` points to an
 emulator; CI always runs them.

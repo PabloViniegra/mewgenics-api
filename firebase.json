@@ -8,7 +8,11 @@
         "headers": [
           { "key": "X-Content-Type-Options", "value": "nosniff" },
           { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-          { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'" }
+          { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'" },
+          {
+            "key": "Content-Security-Policy-Report-Only",
+            "value": "default-src 'self'; script-src 'self' 'sha256-yBrUJp48028xuf6DODR4s30WC8mxne7ilBQVt26rywg=' https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0/; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'"
+          }
         ]
       },
       {

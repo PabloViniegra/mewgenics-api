@@ -7,11 +7,13 @@
     "dev": "astro dev",
     "check": "astro check",
     "test": "node --test",
+    "test:e2e": "playwright test",
     "build": "astro build",
     "preview": "astro preview"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.20.8",
     "astro": "^7.5.3",
     "typescript": "^6.0.3"

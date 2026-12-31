@@ -3,7 +3,7 @@
 import json
 import os
 import sqlite3
-from collections.abc import Iterator
+from collections.abc import Collection, Iterator
 from contextlib import closing
 from pathlib import Path
 
@@ -11,6 +11,7 @@ from mewgenics_api.catalog.models import (
     RESOURCES,
     SCHEMA_VERSION,
     Ability,
+    DataChanges,
     Disorder,
     Enemy,
     Item,
@@ -20,8 +21,10 @@ from mewgenics_api.catalog.models import (
     Resource,
     StatusEffect,
 )
+from mewgenics_api.ingest.changes import Documents, add_entry, compare, read_changes, write_changes
 from mewgenics_api.ingest.normalize import Catalog, normalize
 from mewgenics_api.ingest.validate import validate
+from mewgenics_api.ingest.values import DataError
 from mewgenics_api.ingest.wiki import SNAPSHOT_FILE, TABLES
 
 # `document` is the response body; the other columns and `facets` exist to filter and sort.
@@ -49,6 +52,10 @@ CREATE TABLE facets (
     FOREIGN KEY (resource, id) REFERENCES records (resource, id)
 ) WITHOUT ROWID, STRICT;
 CREATE INDEX facets_by_record ON facets (resource, id, key);
+CREATE TABLE changes (
+    downloaded_at TEXT PRIMARY KEY CHECK (length(trim(downloaded_at)) > 0),
+    document TEXT NOT NULL CHECK (json_valid(document))
+) WITHOUT ROWID, STRICT;
 CREATE UNIQUE INDEX facets_single_value ON facets (resource, id, key)
 WHERE key IN (
     'mana_cost_min', 'mana_cost_max', 'health_min', 'health_max',
@@ -103,11 +110,17 @@ def _facets(record: Resource) -> Iterator[Facet]:
             yield from (("type", record.type), ("unused", record.unused))
 
 
-def write_database(catalog: Catalog, metadata: dict[str, str], path: Path) -> None:
+def write_database(
+    catalog: Catalog, metadata: dict[str, str], changes: list[DataChanges], path: Path
+) -> None:
     with closing(sqlite3.connect(path)) as connection, connection:
         connection.execute("PRAGMA foreign_keys = ON")
         connection.executescript(SCHEMA)
         connection.executemany("INSERT INTO metadata VALUES (?, ?)", sorted(metadata.items()))
+        connection.executemany(
+            "INSERT INTO changes VALUES (?, ?)",
+            [(entry.downloaded_at, entry.model_dump_json()) for entry in changes],
+        )
         for resource, records in sorted(catalog.items()):
             connection.executemany(
                 "INSERT INTO records VALUES (?, ?, ?, ?)",
@@ -136,16 +149,62 @@ def record_counts(path: Path) -> dict[str, int]:
         return dict(connection.execute("SELECT resource, count(*) FROM records GROUP BY resource"))
 
 
-def build(raw_directory: Path, database: Path, *, allow_shrink: bool = False) -> dict[str, int]:
-    """Replace `database` only if the new catalog passes validation."""
+def _previous(path: Path) -> tuple[dict[str, str], Documents]:
+    """Metadata of an earlier build, and its documents by resource and id."""
+    documents: Documents = {}
+    with closing(sqlite3.connect(f"{path.absolute().as_uri()}?mode=ro", uri=True)) as connection:
+        metadata = dict(connection.execute("SELECT key, value FROM metadata"))
+        for resource, record_id, document in connection.execute(
+            "SELECT resource, id, document FROM records"
+        ):
+            documents.setdefault(resource, {})[record_id] = json.loads(document)
+    return metadata, documents
+
+
+def build(
+    raw_directory: Path,
+    database: Path,
+    *,
+    changes_file: Path | None = None,
+    record_changes: bool = False,
+    allow_shrink: bool = False,
+    allow_removed: Collection[str] = (),
+) -> dict[str, int]:
+    """Replace `database` only if the new catalog passes validation.
+
+    `changes_file` is the log of earlier refreshes. With `record_changes`, the differences with the
+    database that is replaced are added to it.
+    """
     tables = {
         table: json.loads((raw_directory / f"{table}.json").read_text(encoding="utf-8"))
         for table in TABLES
     }
     snapshot = json.loads((raw_directory / SNAPSHOT_FILE).read_text(encoding="utf-8"))
     catalog = normalize(tables)
-    compare = database.exists() and not allow_shrink
-    validate(catalog, record_counts(database) if compare else None)
+    built, previous = _previous(database) if database.exists() else ({}, {})
+    counts = {resource: len(documents) for resource, documents in previous.items()}
+    difference = compare(previous, catalog, snapshot["downloaded_at"])
+    changes = read_changes(changes_file) if changes_file else []
+    # The log has the ids whose removal was accepted after the previous build.
+    accepted = {
+        f"{record.resource}/{record.id}"
+        for entry in changes
+        if entry.downloaded_at >= built.get("downloaded_at", "")
+        for record in entry.removed
+    }.union(allow_removed)
+    validate(
+        catalog,
+        None if allow_shrink else counts,
+        [
+            label
+            for record in difference.removed
+            if (label := f"{record.resource}/{record.id}") not in accepted
+        ],
+    )
+    if record_changes:
+        if built.get("schema_version") != str(SCHEMA_VERSION):
+            raise DataError("Recording changes needs a database built by this version of the code")
+        changes = add_entry(changes, difference)
     metadata = {
         "schema_version": str(SCHEMA_VERSION),
         "downloaded_at": snapshot["downloaded_at"],
@@ -163,6 +222,8 @@ def build(raw_directory: Path, database: Path, *, allow_shrink: bool = False) ->
     database.parent.mkdir(parents=True, exist_ok=True)
     temporary = database.with_suffix(".tmp")
     temporary.unlink(missing_ok=True)
-    write_database(catalog, metadata, temporary)
+    write_database(catalog, metadata, changes, temporary)
+    if record_changes and changes_file:
+        write_changes(changes_file, changes)
     os.replace(temporary, database)
     return record_counts(database)

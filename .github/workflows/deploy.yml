@@ -59,14 +59,40 @@ jobs:
           service_account: deploy@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com
       - run: gcloud auth configure-docker europe-west1-docker.pkg.dev --quiet
       - run: docker push "$IMAGE"
-      - run: |
+      - name: Deploy the API without traffic
+        id: candidate
+        run: |
           service_url=$(gcloud run services describe mewgenics-api --region europe-west1 \
             --project "$PROJECT" --format='value(status.url)')
           service_host=${service_url#https://}
           test -n "$service_host"
+          candidate_host="candidate---$service_host"
+          # The limit of the service does not count a tagged revision without traffic.
+          # The list of hosts has a comma, so the variables are separated by @.
           gcloud run deploy mewgenics-api --image "$IMAGE" --region europe-west1 \
-            --update-env-vars "FASTAPI_PUBLIC_URL=$PUBLIC_URL,FASTMCP_HTTP_ALLOWED_HOSTS=[\"$service_host\"]" \
+            --no-traffic --tag candidate --max-instances 1 \
+            --update-env-vars "^@^FASTAPI_PUBLIC_URL=$PUBLIC_URL@FASTMCP_HTTP_ALLOWED_HOSTS=[\"$service_host\",\"$candidate_host\"]" \
             --project "$PROJECT" --quiet
+          echo "url=https://$candidate_host" >> "$GITHUB_OUTPUT"
+      - name: Check the API before it gets traffic
+        env:
+          CANDIDATE_URL: ${{ steps.candidate.outputs.url }}
+        run: |
+          for path in /health /openapi.json; do
+            curl --fail --silent --show-error --retry 5 --retry-all-errors \
+              --output /dev/null "$CANDIDATE_URL$path"
+          done
+          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            "$CANDIDATE_URL/v1/items?limit=1")
+          if [ "$status" != 401 ]; then
+            echo "::error::A request without a key returned $status instead of 401"
+            exit 1
+          fi
+          uv run --locked --no-dev fastmcp list "$CANDIDATE_URL/mcp"
+      - name: Send the traffic to the new version
+        run: >
+          gcloud run services update-traffic mewgenics-api --to-latest
+          --region europe-west1 --project "$PROJECT" --quiet
       - run: >
           pnpm dlx firebase-tools@16.0.1 deploy --only hosting
           --project "$PROJECT" --non-interactive
@@ -76,3 +102,8 @@ jobs:
           --output /dev/null "$PUBLIC_URL/openapi.json"
       - name: Check MCP discovery through Firebase Hosting
         run: uv run --locked --no-dev fastmcp list "${PUBLIC_URL%/}/mcp"
+      - name: Close the address of the candidate
+        if: always() && steps.candidate.outcome != 'skipped'
+        run: >
+          gcloud run services update-traffic mewgenics-api --remove-tags candidate
+          --region europe-west1 --project "$PROJECT" --quiet

@@ -9,6 +9,7 @@ from pydantic import BaseModel
 from mewgenics_api.catalog.filters import (
     REPEATABLE,
     AbilityFilters,
+    ChangesQuery,
     ClassFilters,
     DisorderFilters,
     EnemyFilters,
@@ -21,12 +22,13 @@ from mewgenics_api.catalog.filters import (
 from mewgenics_api.catalog.models import (
     Ability,
     CharacterClass,
+    DataChanges,
     Disorder,
     Enemy,
     Item,
     ItemSet,
+    Model,
     Mutation,
-    Resource,
     StatusEffect,
 )
 from mewgenics_api.catalog.store import CatalogStore
@@ -39,7 +41,7 @@ class Pagination(BaseModel):
     offset: int
 
 
-class Page[T: Resource](BaseModel):
+class Page[T: Model](BaseModel):
     data: list[T]
     pagination: Pagination
 
@@ -87,8 +89,11 @@ NOT_FOUND: dict[int | str, dict[str, object]] = {404: {"model": ErrorResponse}}
 
 # Documents are stored as the JSON to send, so they are returned without parsing them again.
 def _page(store: CatalogStore, resource: str, filters: Filters) -> Response:
-    documents, total = store.search(resource, filters)
-    pagination = Pagination(total=total, limit=filters.limit, offset=filters.offset)
+    return _respond(*store.search(resource, filters), filters)
+
+
+def _respond(documents: list[str], total: int, query: Filters | ChangesQuery) -> Response:
+    pagination = Pagination(total=total, limit=query.limit, offset=query.offset)
     body = f'{{"data":[{",".join(documents)}],"pagination":{pagination.model_dump_json()}}}'
     return Response(body, media_type="application/json")
 
@@ -104,6 +109,15 @@ def _detail(store: CatalogStore, resource: str, record_id: str) -> Response:
 def catalog_info(store: Store) -> CatalogInfo:
     """Data source, licence, date and number of records."""
     return CatalogInfo.model_validate(store.metadata | {"resources": store.counts})
+
+
+@lists.get("/changes", response_model=Page[DataChanges])
+def list_changes(store: Store, query: Annotated[ChangesQuery, Query()]) -> Response:
+    """List what each refresh of the data added, changed or removed, the latest first.
+
+    A refresh without differences has no entry.
+    """
+    return _respond(*store.changes(query.limit, query.offset), query)
 
 
 @lists.get("/abilities", response_model=Page[Ability])

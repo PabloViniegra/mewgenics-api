@@ -19,6 +19,7 @@ __pycache__/
 node_modules/
 .astro/
 /web/dist/
+/web/test-results/
 
 # Logs, editors and systems
 *.log

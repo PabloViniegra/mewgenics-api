@@ -10,7 +10,12 @@ from datetime import UTC, date, datetime
 from unittest.mock import Mock
 
 import pytest
-from google.api_core.exceptions import Aborted, InternalServerError, ServiceUnavailable
+from google.api_core.exceptions import (
+    Aborted,
+    InternalServerError,
+    RetryError,
+    ServiceUnavailable,
+)
 from memory_store import MemoryStore
 
 from mewgenics_api.accounts.firestore import (
@@ -198,3 +203,9 @@ def test_a_transaction_that_always_loses_can_be_retried_later() -> None:
         raise ValueError("Failed to commit transaction in 5 attempts.") from Aborted("busy")  # type: ignore[no-untyped-call]
     with pytest.raises(ValueError, match="other"), _available():
         raise ValueError("other")
+
+
+def test_an_outage_is_logged_without_its_message(caplog: pytest.LogCaptureFixture) -> None:
+    with pytest.raises(StoreUnavailable), _available():
+        raise RetryError("accounts/github:7", None) from ServiceUnavailable("keys/abc")  # type: ignore[no-untyped-call]
+    assert caplog.messages == ["Firestore is unavailable: RetryError from ServiceUnavailable"]

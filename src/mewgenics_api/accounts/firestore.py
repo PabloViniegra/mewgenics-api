@@ -1,5 +1,6 @@
 """Accounts in Firestore."""
 
+import logging
 from collections.abc import Iterator
 from contextlib import contextmanager, suppress
 from dataclasses import asdict, replace
@@ -26,6 +27,8 @@ from mewgenics_api.accounts.store import (
     free_slot,
     new_session,
 )
+
+log = logging.getLogger(__name__)
 
 # The client waits for minutes by default, which would exhaust the request threads.
 CALL: dict[str, Any] = {"timeout": 5, "retry": Retry(timeout=5)}
@@ -79,17 +82,28 @@ class _Transaction(firestore.Transaction):
         return self.write_results
 
 
+def _unavailable(error: Exception) -> StoreUnavailable:
+    causes = []
+    cause: BaseException | None = error
+    while cause:
+        causes.append(type(cause).__name__)
+        cause = cause.__cause__
+    # Only the types: the messages can carry account ids and key hashes.
+    log.error("Firestore is unavailable: %s", " from ".join(causes))
+    return StoreUnavailable(str(error))
+
+
 @contextmanager
 def _available() -> Iterator[None]:
     try:
         yield
     except (GoogleAPICallError, RetryError) as error:
-        raise StoreUnavailable(str(error)) from error
+        raise _unavailable(error) from error
     except ValueError as error:
         # How the client reports a transaction that lost to others on every attempt.
         if not isinstance(error.__cause__, Aborted):
             raise
-        raise StoreUnavailable(str(error)) from error
+        raise _unavailable(error) from error
 
 
 def _account(snapshot: Any) -> Account | None:

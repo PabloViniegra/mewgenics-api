@@ -36,6 +36,29 @@ export function dataDate(): string {
   return metadata("downloaded_at").slice(0, 10);
 }
 
+export interface ChangedRecord {
+  resource: string;
+  id: string;
+  name: string;
+  /** Only in the records that changed. */
+  fields?: string[];
+}
+
+export interface DataChanges {
+  downloaded_at: string;
+  added: ChangedRecord[];
+  changed: ChangedRecord[];
+  removed: ChangedRecord[];
+}
+
+/** What the API answers to `/v1/changes`, without its pagination. */
+export function latestChanges(limit: number): DataChanges[] {
+  return database
+    .prepare("SELECT document FROM changes ORDER BY downloaded_at DESC LIMIT ?")
+    .all(limit)
+    .map((row) => JSON.parse(String(row["document"])));
+}
+
 /** Fields of the records of a resource, as the models of the API describe them. */
 export function fieldsOf(resource: string) {
   const schemas: Record<string, Schema> = JSON.parse(metadata("json_schemas"));

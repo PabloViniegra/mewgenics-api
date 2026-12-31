@@ -5,7 +5,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict
 
 # Raise it when these models or the database tables change shape.
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 class Model(BaseModel):
@@ -219,6 +219,33 @@ class StatusEffect(Resource):
     """Other status effects that it refers to."""
     unused: bool
     """Whether it is in the files but the game does not use it."""
+
+
+class ChangedRecord(Model):
+    resource: str
+    """Path segment of its resource, such as item-sets."""
+    id: str
+    """Id of the record."""
+    name: str
+    """Name in the game."""
+
+
+class EditedRecord(ChangedRecord):
+    fields: list[str]
+    """Fields whose value is different."""
+
+
+class DataChanges(Model):
+    """What one reading of the wiki changed."""
+
+    downloaded_at: str
+    """When the wiki was read."""
+    added: list[ChangedRecord]
+    """Records that are new."""
+    changed: list[EditedRecord]
+    """Records with the same id and other values."""
+    removed: list[ChangedRecord]
+    """Records whose id no longer exists."""
 
 
 RESOURCES: dict[str, type[Resource]] = {

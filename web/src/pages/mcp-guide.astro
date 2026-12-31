@@ -76,7 +76,8 @@ uv run fastmcp call ${localEndpoint} search_items --input-json '{"filters":{"q":
           <li>
             <code>search_*</code> searches any of the eight catalog resources. Pass an optional{" "}
             <code>filters</code> object with the corresponding REST filters. Use arrays for repeatable
-            values and <code>limit</code> and <code>offset</code> for pagination.
+            values and <code>limit</code> and <code>offset</code> for pagination. A search returns 10 records
+            unless you set <code>limit</code>, up to 100.
           </li>
           <li>
             <code>get_record</code> takes the resource path segment (for example, <code>items</code>) and

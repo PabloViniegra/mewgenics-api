@@ -38,6 +38,13 @@ class Filters(BaseModel):
         return value
 
 
+class ChangesQuery(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    limit: int = Field(10, ge=1, le=100)
+    offset: int = Field(0, ge=0, le=MAX_OFFSET)
+
+
 class AbilityFilters(Filters):
     sort: Literal["name", "-name", "mana_cost", "-mana_cost"] = "name"
     kind: Values = Field([], description="`active` or `passive`.")

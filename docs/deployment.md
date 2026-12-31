@@ -112,7 +112,11 @@ gcloud run deploy mewgenics-api --image=us-docker.pkg.dev/cloudrun/container/hel
 ```
 
 The deployment workflow updates the image and sets the MCP host allowlist from the public URL and
-the Cloud Run service URL. It then verifies tool discovery through Firebase Hosting.
+the Cloud Run service URL. The new version starts without traffic, at an address with the
+`candidate` tag. It gets the traffic only if it answers there, refuses a request without a key and
+lists its MCP tools. Until then it counts request limits apart from the live version, with one
+instance at most. The workflow then publishes the website and checks both again through Firebase
+Hosting. None of this reaches Firestore, which needs a real key.
 
 The container disables Uvicorn access logs because OAuth callback URLs carry a code and state.
 Cloud Run creates its own [request logs](https://docs.cloud.google.com/run/docs/logging).
@@ -170,13 +174,34 @@ gh variable set GCP_PROJECT --repo $REPO --body "$PROJECT"
 Without the `GCP_PROJECT` variable the workflows skip the deployment. Push to `main`, or run the
 _Refresh data_ workflow, to deploy for the first time.
 
+## Content policy
+
+`firebase.json` sends a `Content-Security-Policy-Report-Only` header: browsers write what it would
+refuse in their console, and refuse nothing. The browser tests already enforce it on the website.
+After checking the console of the live pages, `/docs` included, move its value to
+`Content-Security-Policy`, together with `frame-ancestors 'none'`. The two tests that read the
+header, `tests/test_hosting.py` and `web/e2e/site.ts`, need the new name.
+
 ## When something fails
 
 - **The refresh fails:** if it stops before its commit, nothing is published and the previous data
   stays. If validation stopped it, find out what changed in the wiki. If a resource lost more than
-  5% of its records for a good reason, refresh the snapshot on your computer with
-  `build --allow-shrink` and push it.
+  5% of its records or a published id disappeared for a good reason, refresh the snapshot on your
+  computer: run `build`, `download` and `build --record-changes` with the `--allow-removed` options
+  that the error lists, plus `--allow-shrink` for the 5%. Then push `data/raw` and
+  `data/changes.json`.
+- **CI says that published ids were removed:** the code or the data of the commit removes ids that
+  are live. If that is intended, also when it reverts a commit that added them, build the published
+  version, go to the new one, run `build --record-changes` with the options of the error and commit
+  `data/changes.json`.
+- **The new version fails before it gets traffic:** the previous one keeps answering and the website
+  does not change. The logs of the new revision say why. Its `candidate` address is closed at the
+  end. If that step failed, close it with `gcloud run services update-traffic mewgenics-api
+  --remove-tags=candidate`.
+- **Requests get a 503:** the API cannot reach Firestore. Its logs have `Firestore is unavailable`
+  with the type of the error.
 - **A bad version is live:** `gcloud run revisions list --service=mewgenics-api` shows the earlier
   ones, and `gcloud run services update-traffic mewgenics-api --to-revisions=<revision>=100` goes
-  back to one. New deployments get no traffic until you run it again with `--to-latest`. The website
-  goes back from the release history of Hosting, in the Firebase console.
+  back to one. The next deployment that passes its checks takes the traffic again, also the one of
+  the weekly refresh, so revert the change in `main` too. The website goes back from the release
+  history of Hosting, in the Firebase console.

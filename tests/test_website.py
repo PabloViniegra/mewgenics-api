@@ -23,7 +23,7 @@ def test_the_website_documents_every_filter(database: Path) -> None:
             parameter["name"] for parameter in operation["get"]["parameters"]
         }
         for path, operation in paths.items()
-        if path.startswith("/v1/") and "{" not in path
+        if path.startswith("/v1/") and "{" not in path and path != "/v1/changes"
     }
     assert documented == accepted
 

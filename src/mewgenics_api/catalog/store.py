@@ -99,6 +99,16 @@ class CatalogStore:
             ).fetchone()
         return row[0] if row else None
 
+    def changes(self, limit: int, offset: int) -> tuple[list[str], int]:
+        """Return the JSON documents of the latest refreshes that changed data, and their total."""
+        with self._connection() as connection:
+            total: int = connection.execute("SELECT count(*) FROM changes").fetchone()[0]
+            rows = connection.execute(
+                "SELECT document FROM changes ORDER BY downloaded_at DESC LIMIT ? OFFSET ?",
+                (limit, offset),
+            ).fetchall()
+        return [document for (document,) in rows], total
+
     def search(self, resource: str, filters: Filters) -> tuple[list[str], int]:
         """Return one page of JSON documents and the total number of matches."""
         facet_conditions = list(self._facet_conditions(resource, filters))

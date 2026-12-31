@@ -5,4 +5,5 @@
 !LICENSE
 !src
 !data/raw
+!data/changes.json
 **/__pycache__

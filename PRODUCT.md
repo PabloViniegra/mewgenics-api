@@ -49,6 +49,8 @@ run by anyone.
 - The official instance requires a key. The documentation is open to everyone and shows example
   responses without signing in.
 - Sign-in returns to `/account`, with `?error=sign_in_failed` when it fails.
+- `/changes` lists what the latest weekly refreshes added, changed or removed; `/v1/changes` has the
+  whole log.
 - Unknown data is `null`; the site never fills it in.
 - Site language: English only.
 - Out of scope for v1: events, chapters, weather, tiles, achievements, music, familiars, translations,

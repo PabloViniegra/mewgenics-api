@@ -29,5 +29,9 @@ export default defineConfig({
       fallbacks: ["monospace"],
     },
   ],
-  vite: { server: { proxy: { "/v1": api, "/auth": api, "/docs": api, "/openapi.json": api } } },
+  vite: {
+    // The Content-Security-Policy of firebase.json refuses inline scripts.
+    build: { assetsInlineLimit: (file) => (file.endsWith(".js") ? false : undefined) },
+    server: { proxy: { "/v1": api, "/auth": api, "/docs": api, "/openapi.json": api } },
+  },
 });

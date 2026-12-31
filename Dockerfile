@@ -7,6 +7,7 @@ COPY README.md LICENSE ./
 COPY src src
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-editable
 COPY data/raw data/raw
+COPY data/changes.json data/changes.json
 RUN .venv/bin/mewgenics-ingest build
 
 # The virtual environment points to the interpreter of the builder, so both stages must match.
