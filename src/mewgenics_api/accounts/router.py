@@ -242,9 +242,14 @@ def _key_info(key: Key) -> KeyInfo:
     return KeyInfo(id=key.id, name=key.name, hint=key.hint, created_at=key.created_at)
 
 
-def _signed_out() -> Response:
+def _signed_out(accounts: Accounts) -> Response:
     response = Response(status_code=204)
-    response.delete_cookie(COOKIE)
+    response.delete_cookie(
+        COOKIE,
+        secure=accounts.settings.secure_cookies,
+        httponly=True,
+        samesite="lax",
+    )
     return response
 
 
@@ -258,7 +263,7 @@ def logout(accounts: Service, account: SignedIn) -> Response:
     """Sign out of every browser."""
     if account:
         accounts.store.end_sessions(account.id)
-    return _signed_out()
+    return _signed_out(accounts)
 
 
 @router.get("/account", responses=ACCOUNT_ERRORS)
@@ -280,7 +285,7 @@ def get_account(account: CurrentAccount) -> AccountInfo:
 def delete_account(accounts: Service, account: CurrentAccount) -> Response:
     """Delete your account and revoke its keys."""
     accounts.delete_account(account.id)
-    return _signed_out()
+    return _signed_out(accounts)
 
 
 @router.post(

@@ -58,7 +58,7 @@ def add_entry(changes: list[DataChanges], entry: DataChanges) -> list[DataChange
             entry = DataChanges(
                 downloaded_at=entry.downloaded_at,
                 added=_join(old.added, entry.added),
-                changed=_join(old.changed, entry.changed),
+                changed=_join_edited(old.changed, entry.changed),
                 removed=_join(old.removed, entry.removed),
             )
         else:
@@ -66,8 +66,19 @@ def add_entry(changes: list[DataChanges], entry: DataChanges) -> list[DataChange
     return [entry, *others]
 
 
-def _join[T: ChangedRecord](old: list[T], new: list[T]) -> list[T]:
+def _join(old: list[ChangedRecord], new: list[ChangedRecord]) -> list[ChangedRecord]:
     records = {(record.resource, record.id): record for record in [*old, *new]}
+    return [records[key] for key in sorted(records)]
+
+
+def _join_edited(old: list[EditedRecord], new: list[EditedRecord]) -> list[EditedRecord]:
+    records = {(record.resource, record.id): record for record in old}
+    for record in new:
+        key = (record.resource, record.id)
+        if previous := records.get(key):
+            fields = list(dict.fromkeys([*previous.fields, *record.fields]))
+            record = record.model_copy(update={"fields": fields})
+        records[key] = record
     return [records[key] for key in sorted(records)]
 
 

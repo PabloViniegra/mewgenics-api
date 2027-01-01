@@ -106,6 +106,7 @@ Connect a Streamable HTTP MCP client to `http://127.0.0.1:8000/mcp` locally or t
 - Use `get_record` with the resource path segment from the [endpoint list](#endpoints) and the
   exact `record_id` from a search result.
 - Use `catalog_info` for the Mewgenics Wiki source, CC BY-SA 4.0 license, snapshot date and counts.
+- Use `list_changes` for what each weekly wiki refresh added, changed or removed, the latest first.
 
 Try a local instance with accounts disabled.
 

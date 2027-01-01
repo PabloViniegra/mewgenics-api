@@ -10,7 +10,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from mewgenics_api.app import create_app
-from mewgenics_api.catalog.models import ChangedRecord, DataChanges
+from mewgenics_api.catalog.models import ChangedRecord, DataChanges, EditedRecord
 from mewgenics_api.ingest import cli
 from mewgenics_api.ingest.build import build
 from mewgenics_api.ingest.changes import add_entry
@@ -130,13 +130,23 @@ def test_a_logged_removal_is_accepted_in_older_databases(
 
 
 def test_a_snapshot_keeps_one_entry_with_all_its_changes() -> None:
-    def entry(record_id: str) -> DataChanges:
+    def entry(record_id: str, fields: list[str] | None = None) -> DataChanges:
+        if fields is not None:
+            edited = EditedRecord(resource="items", id=record_id, name=record_id, fields=fields)
+            return DataChanges(downloaded_at=LATER, added=[], changed=[edited], removed=[])
         record = ChangedRecord(resource="items", id=record_id, name=record_id)
         return DataChanges(downloaded_at=LATER, added=[record], changed=[], removed=[])
 
     [joined] = add_entry(add_entry([], entry("b")), entry("a"))
     assert [record.id for record in joined.added] == ["a", "b"]
     assert add_entry([joined], entry("a")) == [joined]
+
+    [merged] = add_entry(
+        add_entry([], entry("a", ["description", "rarity"])), entry("a", ["rarity", "slot"])
+    )
+    assert merged.changed == [
+        EditedRecord(resource="items", id="a", name="a", fields=["description", "rarity", "slot"])
+    ]
 
 
 def test_changes_are_paged_from_the_latest(raw: Path, tmp_path: Path, log: Path) -> None:

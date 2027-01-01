@@ -91,6 +91,7 @@ class Accounts:
 
     def close(self) -> None:
         self.per_day.save_all()
+        self.store.close()
         self.http.close()
 
 

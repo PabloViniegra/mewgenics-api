@@ -5,6 +5,7 @@ The Firestore half needs its emulator: set FIRESTORE_EMULATOR_HOST to run it.
 
 import os
 import uuid
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime
 from unittest.mock import Mock
@@ -43,11 +44,14 @@ emulator = pytest.mark.skipif(
 
 
 @pytest.fixture(params=["memory", pytest.param("firestore", marks=emulator)])
-def store(request: pytest.FixtureRequest) -> AccountStore:
+def store(request: pytest.FixtureRequest) -> Iterator[AccountStore]:
     if request.param == "memory":
-        return MemoryStore()
-    # A project per test keeps their data apart.
-    return FirestoreStore(f"test-{uuid.uuid4().hex[:12]}")
+        instance: AccountStore = MemoryStore()
+    else:
+        # A project per test keeps their data apart.
+        instance = FirestoreStore(f"test-{uuid.uuid4().hex[:12]}")
+    yield instance
+    instance.close()
 
 
 def digest(number: int) -> str:
@@ -209,3 +213,13 @@ def test_an_outage_is_logged_without_its_message(caplog: pytest.LogCaptureFixtur
     with pytest.raises(StoreUnavailable), _available():
         raise RetryError("accounts/github:7", None) from ServiceUnavailable("keys/abc")  # type: ignore[no-untyped-call]
     assert caplog.messages == ["Firestore is unavailable: RetryError from ServiceUnavailable"]
+
+
+def test_closing_the_firestore_store_closes_its_client(
+    firestore_api: tuple[FirestoreStore, Mock], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    store, _ = firestore_api
+    close = Mock()
+    monkeypatch.setattr(store._db, "close", close)
+    store.close()
+    close.assert_called_once()

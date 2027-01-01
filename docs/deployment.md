@@ -176,11 +176,9 @@ _Refresh data_ workflow, to deploy for the first time.
 
 ## Content policy
 
-`firebase.json` sends a `Content-Security-Policy-Report-Only` header: browsers write what it would
-refuse in their console, and refuse nothing. The browser tests already enforce it on the website.
-After checking the console of the live pages, `/docs` included, move its value to
-`Content-Security-Policy`, together with `frame-ancestors 'none'`. The two tests that read the
-header, `tests/test_hosting.py` and `web/e2e/site.ts`, need the new name.
+`firebase.json` enforces a `Content-Security-Policy` header that refuses inline scripts except for
+the hashed Swagger UI bootstrap in `docs.py`, and blocks framing with `frame-ancestors 'none'`.
+Both `tests/test_hosting.py` and the browser tests in `web/e2e/site.ts` verify it.
 
 ## When something fails
 

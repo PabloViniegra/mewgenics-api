@@ -1,8 +1,10 @@
 import asyncio
+import json
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from itertools import product
 from pathlib import Path
+from typing import Any
 
 import httpx2
 import pytest
@@ -16,6 +18,7 @@ from mewgenics_api.accounts.limits import Limiter
 from mewgenics_api.accounts.service import Accounts
 from mewgenics_api.accounts.settings import OAuthClient, Settings
 from mewgenics_api.app import create_app
+from mewgenics_api.ingest.build import build
 
 RESOURCES = (
     "abilities",
@@ -64,6 +67,7 @@ def test_agent_can_discover_and_query_catalog(database: Path) -> None:
             tools = {tool.name: tool for tool in await client.list_tools()}
             assert tools.keys() == {
                 "catalog_info",
+                "list_changes",
                 "get_record",
                 *(f"search_{r.replace('-', '_')}" for r in RESOURCES),
             }
@@ -192,5 +196,31 @@ def test_mcp_uses_api_keys_and_shares_rest_quota(database: Path) -> None:
                 assert accounts.revoke_key("github:7", stored.id)
                 with pytest.raises(ToolError, match="401"):
                     await client.call_tool("catalog_info")
+
+    asyncio.run(check())
+
+
+def test_mcp_list_changes_matches_rest(raw: Path, tmp_path: Path) -> None:
+    log = tmp_path / "changes.json"
+    entry: dict[str, Any] = {"added": [], "changed": [], "removed": []}
+    log.write_text(json.dumps([entry | {"downloaded_at": f"2027-01-0{day}"} for day in (1, 3, 2)]))
+    db = tmp_path / "changes.sqlite"
+    build(raw, db, changes_file=log)
+
+    async def check() -> None:
+        app = create_app(db)
+        async with (
+            app.router.lifespan_context(app),
+            connected(app) as client,
+            httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url=BASE_URL) as rest,
+        ):
+            for arguments, params in (
+                ({}, {}),
+                ({"query": {"limit": 2, "offset": 1}}, {"limit": 2, "offset": 1}),
+            ):
+                result = await client.call_tool("list_changes", arguments)
+                expected = await rest.get("/v1/changes", params=params)
+                assert expected.status_code == 200
+                assert result.structured_content == expected.json()
 
     asyncio.run(check())

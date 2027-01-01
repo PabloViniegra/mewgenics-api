@@ -118,6 +118,9 @@ class FirestoreStore:
     def __init__(self, project: str) -> None:
         self._db = firestore.Client(project=project)
 
+    def close(self) -> None:
+        self._db.close()  # type: ignore[no-untyped-call]
+
     def _account_ref(self, account_id: str) -> Any:
         return self._db.collection("accounts").document(account_id)
 

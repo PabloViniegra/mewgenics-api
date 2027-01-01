@@ -243,7 +243,10 @@ def test_session_expires_and_cannot_be_forged(client: TestClient, clock: Clock) 
 def test_logout(client: TestClient) -> None:
     sign_in(client)
     assert client.post("/auth/logout").status_code == 403
-    assert client.post("/auth/logout", headers=ORIGIN).status_code == 204
+    logged_out = client.post("/auth/logout", headers=ORIGIN)
+    assert logged_out.status_code == 204
+    cookie = logged_out.headers["set-cookie"]
+    assert all(flag in cookie for flag in ("HttpOnly", "Secure", "SameSite=lax"))
     assert client.get("/auth/account").status_code == 401
     assert client.post("/auth/logout", headers=ORIGIN).status_code == 204
 
@@ -555,6 +558,7 @@ def test_usage_is_saved_in_batches_and_on_shutdown(
         assert store.used[saved] == SAVE_EVERY
         call(client, key)
     assert store.used[saved] == SAVE_EVERY + 1
+    assert store.closed
 
 
 def test_usage_is_kept_when_the_database_fails(store: MemoryStore, clock: Clock) -> None:

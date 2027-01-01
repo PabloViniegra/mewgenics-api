@@ -20,6 +20,7 @@ class MemoryStore:
         self.key_reads = 0
         self.usage_writes = 0
         self.down = False
+        self.closed = False
 
     def _check(self) -> None:
         if self.down:
@@ -79,3 +80,6 @@ class MemoryStore:
         self.usage_writes += 1
         self._check()
         self.used[subject, day] += requests
+
+    def close(self) -> None:
+        self.closed = True

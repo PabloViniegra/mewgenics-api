@@ -10,10 +10,10 @@ const { hosting }: Hosting = JSON.parse(
 );
 const policy = hosting.headers
   .flatMap(({ headers }) => headers)
-  .find(({ key }) => key === "Content-Security-Policy-Report-Only")?.value;
-if (!policy) throw new Error("firebase.json has no Content-Security-Policy-Report-Only");
+  .find(({ key }) => key === "Content-Security-Policy")?.value;
+if (!policy) throw new Error("firebase.json has no Content-Security-Policy");
 
-/** Pages served as in Hosting, with the policy on trial already enforced. */
+/** Pages served as in Hosting, with its content policy enforced. */
 export const test = base.extend({
   page: async ({ page }, use) => {
     const refused: string[] = [];

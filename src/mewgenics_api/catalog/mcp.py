@@ -17,6 +17,7 @@ from mewgenics_api.accounts.service import Accounts
 from mewgenics_api.accounts.store import StoreUnavailable
 from mewgenics_api.catalog.filters import (
     AbilityFilters,
+    ChangesQuery,
     ClassFilters,
     DisorderFilters,
     EnemyFilters,
@@ -29,6 +30,7 @@ from mewgenics_api.catalog.filters import (
 from mewgenics_api.catalog.models import (
     Ability,
     CharacterClass,
+    DataChanges,
     Disorder,
     Enemy,
     Item,
@@ -140,6 +142,18 @@ def add_catalog_tools(app: FastAPI, store: CatalogStore, accounts: Accounts | No
     def info() -> CatalogInfo:
         """Get the catalog source, license, snapshot date and record counts."""
         return catalog_info(store)
+
+    @mcp.tool(annotations=read_only)
+    def list_changes(query: ChangesQuery | None = None) -> Page[DataChanges]:
+        """List what each weekly wiki refresh added, changed or removed, the latest first."""
+        params = query or ChangesQuery.model_validate({})
+        documents, total = store.changes(params.limit, params.offset)
+        return Page[DataChanges].model_validate(
+            {
+                "data": [json.loads(document) for document in documents],
+                "pagination": {"total": total, "limit": params.limit, "offset": params.offset},
+            }
+        )
 
     @mcp.tool(annotations=read_only)
     def get_record(
