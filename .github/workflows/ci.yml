@@ -25,25 +25,70 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv sync --locked
       # A pull request is checked merged into its base, which is the first parent.
-      - name: Check that no published id disappears
+      - name: Run checks, unit tests and start the Firestore emulator
         env:
           BEFORE: ${{ github.event.before }}
         run: |
-          if [ -n "$BEFORE" ]; then git fetch --depth=1 origin "$BEFORE"; fi
-          git worktree add --detach "$RUNNER_TEMP/base" "${BEFORE:-HEAD^1}"
-          uv run --directory "$RUNNER_TEMP/base" --locked --no-dev mewgenics-ingest build \
-            --database "$GITHUB_WORKSPACE/data/mewgenics.sqlite"
-          uv run mewgenics-ingest build --allow-shrink
-      - run: uv run ruff check
-      - run: uv run ruff format --check
-      - run: uv run mypy
-      - name: Start the Firestore emulator
-        run: >
-          docker run --detach --publish 127.0.0.1:8080:8080
-          gcr.io/google.com/cloudsdktool/google-cloud-cli:596.0.2-emulators
-          gcloud emulators firestore start --host-port=0.0.0.0:8080
+          logs="$RUNNER_TEMP/checks-logs"
+          mkdir -p "$logs"
+
+          (
+            docker run --detach --publish 127.0.0.1:8080:8080 \
+              gcr.io/google.com/cloudsdktool/google-cloud-cli:596.0.2-emulators \
+              gcloud emulators firestore start --host-port=0.0.0.0:8080
+          ) >"$logs/firestore.log" 2>&1 &
+          pid_firestore=$!
+
+          (
+            if [ -n "$BEFORE" ]; then git fetch --depth=1 origin "$BEFORE"; fi
+            git worktree add --detach "$RUNNER_TEMP/base" "${BEFORE:-HEAD^1}"
+            uv run --directory "$RUNNER_TEMP/base" --locked --no-dev mewgenics-ingest build \
+              --database "$GITHUB_WORKSPACE/data/mewgenics.sqlite"
+            uv run --no-sync mewgenics-ingest build --allow-shrink
+          ) >"$logs/id-check.log" 2>&1 &
+          pid_id=$!
+
+          (
+            uv run --no-sync ruff check
+            uv run --no-sync ruff format --check
+            uv run --no-sync mypy
+          ) >"$logs/lint.log" 2>&1 &
+          pid_lint=$!
+
+          (
+            uv run --no-sync pytest -p no:cacheprovider tests/test_changes.py
+          ) >"$logs/pytest-changes.log" 2>&1 &
+          pid_changes=$!
+
+          (
+            uv run --no-sync pytest -p no:cacheprovider \
+              --ignore=tests/test_changes.py --ignore=tests/test_account_store.py
+          ) >"$logs/pytest-unit.log" 2>&1 &
+          pid_unit=$!
+
+          failed=0
+          for entry in \
+            "id-check:$pid_id" \
+            "lint:$pid_lint" \
+            "pytest-changes:$pid_changes" \
+            "pytest-unit:$pid_unit" \
+            "firestore:$pid_firestore"; do
+            name="${entry%%:*}"
+            pid="${entry#*:}"
+            if wait "$pid"; then
+              echo "::group::$name"
+              cat "$logs/$name.log"
+              echo "::endgroup::"
+            else
+              echo "::error::$name failed"
+              cat "$logs/$name.log"
+              failed=1
+            fi
+          done
+          exit "$failed"
       - run: curl --silent --show-error --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080
-      - run: uv run pytest
+      - name: Run account store tests against Firestore
+        run: uv run --no-sync pytest -p no:cacheprovider tests/test_account_store.py
         env:
           FIRESTORE_EMULATOR_HOST: 127.0.0.1:8080
 
@@ -55,7 +100,6 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      - run: uv run --locked --no-dev mewgenics-ingest build
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -63,16 +107,61 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           package_json_file: web/package.json
-      - run: pnpm install --frozen-lockfile
-        working-directory: web
-      - run: pnpm check
-        working-directory: web
-      - run: pnpm test
-        working-directory: web
-      - run: pnpm build
-        working-directory: web
-      - run: pnpm exec playwright install --with-deps --only-shell chromium
-        working-directory: web
+      - name: Build catalog and install web dependencies
+        run: |
+          logs="$RUNNER_TEMP/web-setup-logs"
+          mkdir -p "$logs"
+
+          (uv run --locked --no-dev mewgenics-ingest build) >"$logs/ingest.log" 2>&1 &
+          pid_ingest=$!
+
+          (cd web && pnpm install --frozen-lockfile) >"$logs/pnpm-install.log" 2>&1 &
+          pid_install=$!
+
+          failed=0
+          for entry in "ingest:$pid_ingest" "pnpm-install:$pid_install"; do
+            name="${entry%%:*}"
+            pid="${entry#*:}"
+            if wait "$pid"; then
+              echo "::group::$name"
+              cat "$logs/$name.log"
+              echo "::endgroup::"
+            else
+              echo "::error::$name failed"
+              cat "$logs/$name.log"
+              failed=1
+            fi
+          done
+          exit "$failed"
+      - name: Check, test, build web and install Playwright
+        run: |
+          logs="$RUNNER_TEMP/web-logs"
+          mkdir -p "$logs"
+
+          (cd web && pnpm check && pnpm build) >"$logs/check-build.log" 2>&1 &
+          pid_build=$!
+
+          (cd web && pnpm test) >"$logs/test.log" 2>&1 &
+          pid_test=$!
+
+          (cd web && pnpm exec playwright install --with-deps --only-shell chromium) >"$logs/playwright.log" 2>&1 &
+          pid_pw=$!
+
+          failed=0
+          for entry in "check-build:$pid_build" "test:$pid_test" "playwright:$pid_pw"; do
+            name="${entry%%:*}"
+            pid="${entry#*:}"
+            if wait "$pid"; then
+              echo "::group::$name"
+              cat "$logs/$name.log"
+              echo "::endgroup::"
+            else
+              echo "::error::$name failed"
+              cat "$logs/$name.log"
+              failed=1
+            fi
+          done
+          exit "$failed"
       - run: pnpm test:e2e
         working-directory: web
 

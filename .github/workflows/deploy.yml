@@ -36,7 +36,6 @@ jobs:
           ref: ${{ inputs.ref }}
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      - run: uv run --locked --no-dev mewgenics-ingest build
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -44,21 +43,54 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           package_json_file: web/package.json
-      - run: pnpm install --frozen-lockfile
-        working-directory: web
-      - run: pnpm build --site "$PUBLIC_URL"
-        working-directory: web
-        env:
-          PUBLIC_API_KEY_REQUIRED: "true"
-      # Several manifests per image would each count as a version for the cleanup policy.
-      - run: docker build --provenance=false --tag "$IMAGE" .
       - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
         with:
           project_id: ${{ vars.GCP_PROJECT }}
           workload_identity_provider: ${{ vars.GCP_WORKLOAD_PROVIDER }}
           service_account: deploy@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com
-      - run: gcloud auth configure-docker europe-west1-docker.pkg.dev --quiet
-      - run: docker push "$IMAGE"
+      # Several manifests per image would each count as a version for the cleanup policy.
+      - name: Build the image, build the website and fetch registry credentials
+        run: |
+          logs="$RUNNER_TEMP/deploy-build-logs"
+          mkdir -p "$logs"
+          token_file="$RUNNER_TEMP/registry-token"
+          install -m 600 /dev/null "$token_file"
+
+          (docker build --provenance=false --tag "$IMAGE" .) >"$logs/docker-build.log" 2>&1 &
+          pid_docker=$!
+
+          (
+            uv run --locked --no-dev mewgenics-ingest build
+            cd web
+            pnpm install --frozen-lockfile
+            PUBLIC_API_KEY_REQUIRED=true pnpm build --site "$PUBLIC_URL"
+          ) >"$logs/web-build.log" 2>&1 &
+          pid_web=$!
+
+          (gcloud auth print-access-token >"$token_file") >"$logs/gcloud-token.log" 2>&1 &
+          pid_token=$!
+
+          failed=0
+          for entry in "docker-build:$pid_docker" "web-build:$pid_web" "gcloud-token:$pid_token"; do
+            name="${entry%%:*}"
+            pid="${entry#*:}"
+            if wait "$pid"; then
+              echo "::group::$name"
+              cat "$logs/$name.log"
+              echo "::endgroup::"
+            else
+              echo "::error::$name failed"
+              cat "$logs/$name.log"
+              failed=1
+            fi
+          done
+          exit "$failed"
+      - name: Push the API image
+        run: |
+          token_file="$RUNNER_TEMP/registry-token"
+          trap 'rm -f "$token_file"' EXIT
+          docker login -u oauth2accesstoken --password-stdin europe-west1-docker.pkg.dev <"$token_file"
+          docker push "$IMAGE"
       - name: Deploy the API without traffic
         id: candidate
         run: |
@@ -90,8 +122,9 @@ jobs:
           fi
           uv run --locked --no-dev fastmcp list "$CANDIDATE_URL/mcp"
       - name: Send the traffic to the new version
+        id: promote
         run: >
-          gcloud run services update-traffic mewgenics-api --to-latest
+          gcloud run services update-traffic mewgenics-api --to-latest --remove-tags candidate
           --region europe-west1 --project "$PROJECT" --quiet
       - run: >
           pnpm dlx firebase-tools@16.0.1 deploy --only hosting
@@ -103,7 +136,7 @@ jobs:
       - name: Check MCP discovery through Firebase Hosting
         run: uv run --locked --no-dev fastmcp list "${PUBLIC_URL%/}/mcp"
       - name: Close the address of the candidate
-        if: always() && steps.candidate.outcome != 'skipped'
+        if: always() && steps.candidate.outcome != 'skipped' && steps.promote.outcome != 'success'
         run: >
           gcloud run services update-traffic mewgenics-api --remove-tags candidate
           --region europe-west1 --project "$PROJECT" --quiet
