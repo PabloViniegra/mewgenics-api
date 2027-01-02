@@ -25,17 +25,24 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv sync --locked
       # A pull request is checked merged into its base, which is the first parent.
-      - name: Run checks, unit tests and start the Firestore emulator
+      - name: Run checks and tests
         env:
+          # Version and checksum from downloadableEmulatorInfo.json of firebase-tools.
+          EMULATOR_URL: https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v1.23.0.jar
+          EMULATOR_SHA256: 05fc86a1b77fd2c2cb145b54a23755a48fdd990699aff2916b8d560bff55867a
           BEFORE: ${{ github.event.before }}
         run: |
           logs="$RUNNER_TEMP/checks-logs"
           mkdir -p "$logs"
 
           (
-            docker run --detach --publish 127.0.0.1:8080:8080 \
-              gcr.io/google.com/cloudsdktool/google-cloud-cli:596.0.2-emulators \
-              gcloud emulators firestore start --host-port=0.0.0.0:8080
+            jar="$RUNNER_TEMP/firestore-emulator.jar"
+            curl --fail --silent --show-error --retry 3 --output "$jar" "$EMULATOR_URL"
+            echo "$EMULATOR_SHA256  $jar" | sha256sum --check
+            "$JAVA_HOME_25_X64/bin/java" -jar "$jar" --host 127.0.0.1 --port 8080 &
+            curl --silent --show-error --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080
+            FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 \
+              uv run --no-sync pytest -p no:cacheprovider tests/test_account_store.py
           ) >"$logs/firestore.log" 2>&1 &
           pid_firestore=$!
 
@@ -86,11 +93,6 @@ jobs:
             fi
           done
           exit "$failed"
-      - run: curl --silent --show-error --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080
-      - name: Run account store tests against Firestore
-        run: uv run --no-sync pytest -p no:cacheprovider tests/test_account_store.py
-        env:
-          FIRESTORE_EMULATOR_HOST: 127.0.0.1:8080
 
   web:
     runs-on: ubuntu-latest
@@ -144,7 +146,7 @@ jobs:
           (cd web && pnpm test) >"$logs/test.log" 2>&1 &
           pid_test=$!
 
-          (cd web && pnpm exec playwright install --with-deps --only-shell chromium) >"$logs/playwright.log" 2>&1 &
+          (cd web && pnpm exec playwright install --only-shell chromium) >"$logs/playwright.log" 2>&1 &
           pid_pw=$!
 
           failed=0

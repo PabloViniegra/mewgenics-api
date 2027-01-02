@@ -27,8 +27,8 @@ The website reads `data/mewgenics.sqlite` when it is built, so run `mewgenics-in
 
 Before handing over a change, tests, `ruff check`, `ruff format --check` and `mypy` must pass. If
 you touched `ingest/` or `catalog/`, run `build` too. If you touched `accounts/`, start the Firestore
-emulator (see `ci.yml`) and run the tests with `FIRESTORE_EMULATOR_HOST` set; without it they skip
-Firestore.
+emulator (see `ci.yml`; it needs Java 25) and run the tests with `FIRESTORE_EMULATOR_HOST` set;
+without it they skip Firestore.
 
 ## Git workflow
 

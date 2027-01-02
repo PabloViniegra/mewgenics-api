@@ -1,6 +1,7 @@
 """Turn the wiki's rendered HTML and leftover wikitext into plain text."""
 
 import re
+from functools import cache
 from html.parser import HTMLParser
 
 _FILE_LINK = re.compile(r"\[\[File:([^|\]]*)[^\]]*\]\]")
@@ -80,6 +81,7 @@ def icon_names(markup: str) -> list[str]:
     return [_icon_label(name) for name in _FILE_LINK.findall(markup)]
 
 
+@cache
 def plain_text(markup: str, *, icons_as_text: bool = True) -> str:
     if not icons_as_text:
         markup = _FILE_LINK.sub("", markup)

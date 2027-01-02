@@ -30,6 +30,7 @@ jobs:
       IMAGE: europe-west1-docker.pkg.dev/${{ vars.GCP_PROJECT }}/mewgenics-api/api:${{ inputs.ref }}
       PROJECT: ${{ vars.GCP_PROJECT }}
       PUBLIC_URL: ${{ vars.PUBLIC_URL }}
+      FIREBASE_TOOLS: firebase-tools@16.0.1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -49,7 +50,7 @@ jobs:
           workload_identity_provider: ${{ vars.GCP_WORKLOAD_PROVIDER }}
           service_account: deploy@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com
       # Several manifests per image would each count as a version for the cleanup policy.
-      - name: Build the image, build the website and fetch registry credentials
+      - name: Build the image and the website, and fetch credentials and tools
         run: |
           logs="$RUNNER_TEMP/deploy-build-logs"
           mkdir -p "$logs"
@@ -70,8 +71,12 @@ jobs:
           (gcloud auth print-access-token >"$token_file") >"$logs/gcloud-token.log" 2>&1 &
           pid_token=$!
 
+          (pnpm dlx "$FIREBASE_TOOLS" --version) >"$logs/firebase-tools.log" 2>&1 &
+          pid_firebase=$!
+
           failed=0
-          for entry in "docker-build:$pid_docker" "web-build:$pid_web" "gcloud-token:$pid_token"; do
+          for entry in "docker-build:$pid_docker" "web-build:$pid_web" "gcloud-token:$pid_token" \
+            "firebase-tools:$pid_firebase"; do
             name="${entry%%:*}"
             pid="${entry#*:}"
             if wait "$pid"; then
@@ -127,7 +132,7 @@ jobs:
           gcloud run services update-traffic mewgenics-api --to-latest --remove-tags candidate
           --region europe-west1 --project "$PROJECT" --quiet
       - run: >
-          pnpm dlx firebase-tools@16.0.1 deploy --only hosting
+          pnpm dlx "$FIREBASE_TOOLS" deploy --only hosting
           --project "$PROJECT" --non-interactive
       - name: Check that the website reaches the API
         run: >
