@@ -45,6 +45,7 @@ function problem(response: Response): string {
 class AccountDesk extends HTMLElement {
   /** Id of the key that can still be copied. */
   #created = "";
+  #view: View = "loading";
 
   connectedCallback() {
     this.#returnLink();
@@ -110,6 +111,7 @@ class AccountDesk extends HTMLElement {
   }
 
   #show(view: View) {
+    this.#view = view;
     if (view === "signed-out") {
       try {
         sessionStorage.removeItem(API_KEY_STORAGE);
@@ -220,6 +222,8 @@ class AccountDesk extends HTMLElement {
       return;
     }
     const { key, ...stored } = (await response.json()) as Key & { key: string };
+    // The visitor may have logged out before the answer, and the key must not stay in the page.
+    if (this.#view !== "signed-in") return;
     this.#created = stored.id;
     this.#find("[data-key]").textContent = key;
     this.#find("[data-keys]").append(this.#row(stored));

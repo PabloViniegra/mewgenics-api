@@ -274,6 +274,49 @@ def test_logout_ends_every_session(browser: Callable[[], TestClient], store: Mem
     assert browser().get("/auth/account", headers=old).status_code == 401
 
 
+def test_an_abandoned_sign_in_keeps_the_session(client: TestClient, clock: Clock) -> None:
+    sign_in(client)
+    clock.time += 86_400
+    started = client.get("/auth/github/login")
+    assert f"Max-Age={6 * 86_400};" in started.headers["set-cookie"]
+    assert client.get("/auth/account").status_code == 200
+
+    client.get("/auth/github/callback", params={"error": "access_denied"})
+    clock.time += 601
+    assert client.get("/auth/account").status_code == 200
+    client.get("/auth/discord/login")
+    assert client.get("/auth/account").json()["name"] == "tom"
+
+    # Starting a sign-in does not make the session last longer.
+    clock.time += 6 * 86_400 - 601
+    assert client.get("/auth/account").status_code == 401
+
+
+def test_a_sign_in_has_its_full_time_when_the_session_is_about_to_expire(
+    client: TestClient, clock: Clock
+) -> None:
+    sign_in(client)
+    clock.time += 7 * 86_400 - 30
+    started = client.get("/auth/github/login")
+    assert "Max-Age=600;" in started.headers["set-cookie"]
+
+
+def test_a_sign_in_replaces_the_session_it_started_with(client: TestClient) -> None:
+    sign_in(client)
+    sign_in(client, "discord")
+    assert client.get("/auth/account").json()["name"] == "Ann"
+
+
+def test_logout_during_a_sign_in_ends_every_session(browser: Callable[[], TestClient]) -> None:
+    client, other = browser(), browser()
+    sign_in(client)
+    sign_in(other)
+    client.get("/auth/github/login")
+    assert client.post("/auth/logout", headers=ORIGIN).status_code == 204
+    assert client.get("/auth/account").status_code == 401
+    assert other.get("/auth/account").status_code == 401
+
+
 def test_sessions_from_before_they_had_a_value(
     client: TestClient, store: MemoryStore, clock: Clock
 ) -> None:

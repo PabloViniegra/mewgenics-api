@@ -116,3 +116,19 @@ for (const [action, status, signedOut] of [
     assert.equal(storage.has("api-key"), !signedOut);
   });
 }
+
+test("a key created while logging out does not reach the page", async () => {
+  const desk = new AccountDesk();
+  desk.connectedCallback();
+  await answer(Response.json({ name: "Ana", keys: [] }));
+  desk.querySelector("[data-create]")!.dispatchEvent(new Event("submit"));
+  const created = answers.shift()!;
+  desk.querySelector("[data-log-out]")!.dispatchEvent(new Event("click"));
+  await answer(new Response(null, { status: 204 }));
+  assert.deepEqual(desk.shown, ["signed-out"]);
+
+  const key = { id: "k", name: "bot", hint: "wxyz", created_at: "2026-12-28T10:00:00Z", key: "whole-key" };
+  created(Response.json(key, { status: 201 }));
+  await settle();
+  assert.equal((desk.querySelector("[data-key]") as unknown as HTMLElement).textContent, "");
+});

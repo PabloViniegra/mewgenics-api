@@ -19,8 +19,9 @@ from mewgenics_api.accounts.settings import OAuthClient
 from mewgenics_api.accounts.store import Account, AccountMissing, Key, KeyLimitReached
 from mewgenics_api.errors import ErrorResponse
 
-# Firebase Hosting forwards only this cookie, so the sign-in in progress shares it.
+# Firebase Hosting forwards only this cookie, so the session and the sign-in in progress share it.
 COOKIE = "__session"
+COOKIE_SEPARATOR = "~"
 SIGN_IN_SECONDS = 600
 SESSION_SECONDS = 7 * 86_400
 # Page of the website that shows the account.
@@ -123,10 +124,7 @@ def _callback_url(accounts: Accounts, provider: ProviderName) -> str:
     return f"{accounts.settings.public_url}/auth/{provider}/callback"
 
 
-def _set_cookie(
-    response: Response, accounts: Accounts, purpose: str, content: dict[str, str], seconds: int
-) -> None:
-    value = tokens.sign(accounts.settings.secret, purpose, content, accounts.clock() + seconds)
+def _set_cookie(response: Response, accounts: Accounts, value: str, seconds: int) -> None:
     response.set_cookie(
         COOKIE,
         value,
@@ -138,19 +136,28 @@ def _set_cookie(
 
 
 def _read_cookie(request: Request, accounts: Accounts, purpose: str) -> dict[str, str] | None:
-    value = request.cookies.get(COOKIE, "")
-    return tokens.verify(accounts.settings.secret, purpose, value, accounts.clock())
+    for token in request.cookies.get(COOKIE, "").split(COOKIE_SEPARATOR, 1):
+        if content := tokens.verify(accounts.settings.secret, purpose, token, accounts.clock()):
+            return content
+    return None
 
 
 @router.get("/{provider}/login", include_in_schema=False)
-def login(accounts: Service, provider: ProviderName) -> Response:
+def login(request: Request, accounts: Service, provider: ProviderName) -> Response:
     state, verifier = secrets.token_urlsafe(32), oauth.new_verifier()
     url = oauth.authorize_url(
         provider, _client(accounts, provider), _callback_url(accounts, provider), state, verifier
     )
     response = RedirectResponse(url, 303)
     content = {"provider": provider, "state": state, "verifier": verifier}
-    _set_cookie(response, accounts, "sign-in", content, SIGN_IN_SECONDS)
+    secret, now, seconds = accounts.settings.secret, accounts.clock(), SIGN_IN_SECONDS
+    value = tokens.sign(secret, "sign-in", content, now + seconds)
+    if session := _read_cookie(request, accounts, "session"):
+        # An abandoned sign-in must not end the session, nor hide it from the logout.
+        expires_at = int(session["exp"])
+        value += COOKIE_SEPARATOR + tokens.sign(secret, "session", session, expires_at)
+        seconds = max(seconds, int(expires_at - now))
+    _set_cookie(response, accounts, value, seconds)
     return response
 
 
@@ -190,7 +197,9 @@ def callback(
     account = accounts.store.save_login(identity.account_id, identity.name, accounts.now())
     response = RedirectResponse(page, 303)
     content = {"account": account.id, "session": account.session}
-    _set_cookie(response, accounts, "session", content, SESSION_SECONDS)
+    expires_at = accounts.clock() + SESSION_SECONDS
+    value = tokens.sign(accounts.settings.secret, "session", content, expires_at)
+    _set_cookie(response, accounts, value, SESSION_SECONDS)
     return response
 
 
