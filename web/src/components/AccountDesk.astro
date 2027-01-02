@@ -6,7 +6,9 @@ import Notice from "./Notice.astro";
 import ServiceIcon from "./ServiceIcon.astro";
 import Sheet from "./Sheet.astro";
 import { resourcePages } from "../data/resources";
+import { paws, toes } from "../drawings/cat";
 import styles from "./AccountDesk.module.css";
+import catStyles from "./Cat.module.css";
 
 const requestPaths = ["/", ...resourcePages.map(({ slug }) => `/${slug}`)];
 ---
@@ -16,12 +18,17 @@ const requestPaths = ["/", ...resourcePages.map(({ slug }) => `/${slug}`)];
   <div class={styles.loading} data-view="loading">
     <p role="status">The cat is looking for your keys</p>
     <div class={styles.pockets} aria-hidden="true">
-      <svg class={styles.cat} viewBox="0 0 190 140">
-        <CatHead />
+      <div class={styles.inside}>
+        <svg class={styles.cat} viewBox="10 0 144 142">
+          <CatHead />
+        </svg>
+      </div>
+      <span class={styles.pocket}></span>
+      <span class={styles.pocket}></span>
+      <span class={styles.pocket}></span>
+      <svg class={styles.paws} viewBox="0 0 132 34">
+        <path d={paws}></path><path class={catStyles.fine} d={toes}></path>
       </svg>
-      <span class={styles.pocket}></span>
-      <span class={styles.pocket}></span>
-      <span class={styles.pocket}></span>
     </div>
   </div>
   <noscript><p>This page needs JavaScript to show your keys.</p></noscript>

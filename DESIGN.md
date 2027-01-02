@@ -330,7 +330,7 @@ The title ribbon over its paper sheet. The sheet leaves 6rem at the top, so the 
 
 ### Account loading
 
-Three empty pockets, one for each key that an account can have, and the cat looking out of them in turn while the API answers. The sheet starts as high as the sign-in view on a wide screen and grows down with the answer. The sitting cat and the footer wait hidden, for 5 seconds at most, so that they appear in their final place instead of moving. With reduced motion the cat stays in the middle pocket.
+Three empty pockets, one for each key that an account can have, and the cat looking out of them in turn while the API answers. It holds the edge with its paws, looks to one side and then to the other, eyes before head, and ducks to change pocket: 1.6s in each one. The sheet starts as high as the sign-in view on a wide screen and grows down with the answer. The sitting cat and the footer wait hidden, for 5 seconds at most, so that they appear in their final place instead of moving. With reduced motion the cat stays in the middle pocket.
 
 ### Label
 
