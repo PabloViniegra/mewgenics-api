@@ -146,7 +146,7 @@ jobs:
           (cd web && pnpm test) >"$logs/test.log" 2>&1 &
           pid_test=$!
 
-          (cd web && pnpm exec playwright install --with-deps --only-shell chromium) >"$logs/playwright.log" 2>&1 &
+          (cd web && pnpm exec playwright install --only-shell chromium) >"$logs/playwright.log" 2>&1 &
           pid_pw=$!
 
           failed=0
